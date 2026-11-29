@@ -45,7 +45,7 @@ public class Comentario {
     @OneToMany(mappedBy = "parent", fetch = FetchType.LAZY, cascade = CascadeType.REMOVE, orphanRemoval = true)
     private List<Comentario> replies = new ArrayList<>();
 
-    @OneToMany(mappedBy = "comentario", fetch = FetchType.LAZY,
+    @OneToMany(mappedBy = "id.comentario", fetch = FetchType.LAZY,
             cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REMOVE}, orphanRemoval = true)
     private List<VotoComentario> votes = new ArrayList<>();
 

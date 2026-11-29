@@ -34,12 +34,12 @@ public class Usuario implements UserDetails {
     @ManyToMany(fetch = FetchType.LAZY)
     @JoinTable(
             name = "USUARIOSEGUIDORES",
-            joinColumns = @JoinColumn(name = "usuario", referencedColumnName = "ID"),
-            inverseJoinColumns = @JoinColumn(name = "siguidor", referencedColumnName = "ID")
+            joinColumns = @JoinColumn(name = "usuario", referencedColumnName = "USERNAME"),
+            inverseJoinColumns = @JoinColumn(name = "siguidor", referencedColumnName = "USERNAME")
     )
     private List<Usuario> seguidores = new ArrayList<>();
 
-    @ManyToMany(fetch = FetchType.LAZY, mappedBy = "siguidores")
+    @ManyToMany(fetch = FetchType.LAZY, mappedBy = "seguidores")
     private List<Usuario> siguiendo = new ArrayList<>();
 
     public Usuario() {
