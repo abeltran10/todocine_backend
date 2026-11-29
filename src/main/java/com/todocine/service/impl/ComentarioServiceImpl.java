@@ -106,30 +106,31 @@ public class ComentarioServiceImpl extends BaseServiceImpl implements Comentario
                 throw new BadRequestException(COMMENT_WRONG_THREAD);
             }
 
-        } else if (comentarioReqDTO.getParentId() == null
+        }
+
+        if ((comentarioReqDTO.getParentId() == null
                 && comentarioDAO.existsByUsuario_UsernameAndMovie_IdAndParentIsNull(
-                getCurrentUsername(), movie.getId())) {
+                getCurrentUsername(), movie.getId())) || (comentarioReqDTO.getParentId() != null &&
+                comentarioDAO.existsByUsuario_UsernameAndMovie_IdAndParent_Id(getCurrentUsername(),
+                        movie.getId(), comentarioReqDTO.getParentId()))) {
             throw new ConflictException(ALREADY_ADDED_COMMENT);
         }
 
-        try {
-            Comentario comentario = new Comentario();
-            comentario.setMovie(movie);
-            comentario.setUsuario(new Usuario(getCurrentUsername()));
-            comentario.setContenido(comentarioReqDTO.getContenido());
-            comentario.setParent(parent);
-            comentario.setFechaCreacion(LocalDateTime.now());
+        Comentario comentario = new Comentario();
+        comentario.setMovie(movie);
+        comentario.setUsuario(new Usuario(getCurrentUsername()));
+        comentario.setContenido(comentarioReqDTO.getContenido());
+        comentario.setParent(parent);
+        comentario.setFechaCreacion(LocalDateTime.now());
 
-            comentarioDAO.save(comentario);
+        comentarioDAO.save(comentario);
 
-            actividadService.guardarActividad(new Usuario(getCurrentUsername()), TipoActividad.POST_COMENTARIO,
-                    comentario.getId(), movie.getTitle(),
-                    movie.getPosterPath(), "Comentario en la película " + movie.getId().toString());
+        actividadService.guardarActividad(new Usuario(getCurrentUsername()), TipoActividad.POST_COMENTARIO,
+                comentario.getId(), movie.getTitle(),
+                movie.getPosterPath(), "Comentario en la película " + movie.getId().toString());
 
-            return ComentarioMapper.toDTO(comentario);
-        } catch (DataIntegrityViolationException ex) {
-            throw new ConflictException(ALREADY_ADDED_COMMENT);
-        }
+        return ComentarioMapper.toDTO(comentario);
+
     }
 
     private ComentarioDTO updateComentario(ComentarioReqDTO comentarioReqDTO) {
