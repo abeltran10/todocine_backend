@@ -17,7 +17,7 @@ public class ComentarioMapper {
         comentarioDTO.setMovieId(comentario.getMovie().getId());
         comentarioDTO.setContenido(comentario.getContenido());
 
-        DateTimeFormatter formato = DateTimeFormatter.ofPattern("yyyy-MM-dd");
+        DateTimeFormatter formato = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
         String fecha = comentario.getFechaCreacion().format(formato);
         comentarioDTO.setFecha(fecha);
 
