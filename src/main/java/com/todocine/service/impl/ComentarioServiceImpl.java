@@ -9,10 +9,7 @@ import com.todocine.dto.response.MovieDTO;
 import com.todocine.entities.*;
 import com.todocine.enums.TipoActividad;
 import com.todocine.enums.TipoVoto;
-import com.todocine.exceptions.BadGatewayException;
-import com.todocine.exceptions.BadRequestException;
-import com.todocine.exceptions.ForbiddenException;
-import com.todocine.exceptions.NotFoudException;
+import com.todocine.exceptions.*;
 import com.todocine.service.ActividadService;
 import com.todocine.service.ComentarioService;
 import com.todocine.service.TMDBService;
@@ -20,6 +17,7 @@ import com.todocine.utils.Constants;
 import com.todocine.utils.mapper.ComentarioMapper;
 import com.todocine.utils.mapper.MovieMapper;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -108,22 +106,30 @@ public class ComentarioServiceImpl extends BaseServiceImpl implements Comentario
                 throw new BadRequestException(COMMENT_WRONG_THREAD);
             }
 
+        } else if (comentarioReqDTO.getParentId() == null
+                && comentarioDAO.existsByUsuario_UsernameAndMovie_IdAndParentIsNull(
+                getCurrentUsername(), movie.getId())) {
+            throw new ConflictException(ALREADY_ADDED_COMMENT);
         }
 
-        Comentario comentario = new Comentario();
-        comentario.setMovie(movie);
-        comentario.setUsuario(new Usuario(getCurrentUsername()));
-        comentario.setContenido(comentarioReqDTO.getContenido());
-        comentario.setParent(parent);
-        comentario.setFechaCreacion(LocalDateTime.now());
+        try {
+            Comentario comentario = new Comentario();
+            comentario.setMovie(movie);
+            comentario.setUsuario(new Usuario(getCurrentUsername()));
+            comentario.setContenido(comentarioReqDTO.getContenido());
+            comentario.setParent(parent);
+            comentario.setFechaCreacion(LocalDateTime.now());
 
-        comentarioDAO.save(comentario);
+            comentarioDAO.save(comentario);
 
-        actividadService.guardarActividad(new Usuario(getCurrentUsername()), TipoActividad.POST_COMENTARIO,
-                comentario.getId(), movie.getTitle(),
-                movie.getPosterPath(), "Comentario en la película " + movie.getId().toString());
+            actividadService.guardarActividad(new Usuario(getCurrentUsername()), TipoActividad.POST_COMENTARIO,
+                    comentario.getId(), movie.getTitle(),
+                    movie.getPosterPath(), "Comentario en la película " + movie.getId().toString());
 
-        return ComentarioMapper.toDTO(comentario);
+            return ComentarioMapper.toDTO(comentario);
+        } catch (DataIntegrityViolationException ex) {
+            throw new ConflictException(ALREADY_ADDED_COMMENT);
+        }
     }
 
     private ComentarioDTO updateComentario(ComentarioReqDTO comentarioReqDTO) {
@@ -197,7 +203,7 @@ public class ComentarioServiceImpl extends BaseServiceImpl implements Comentario
 
         actividadService.guardarActividad(comentario.getUsuario(), TipoActividad.BORRAR_COMENTARIO, comentarioId,
                 comentario.getMovie().getTitle(), comentario.getMovie().getPosterPath(),
-                "Comentario eliminado " + comentario.getContenido().substring(0, 10));
+                "Comentario eliminado " + comentario.getContenido());
 
         comentarioDAO.delete(comentario);
     }

@@ -168,7 +168,7 @@ public class ListaServiceImpl extends BaseServiceImpl implements ListaService {
             case PUBLICAR_LISTA -> dto.getPublica() ? "Lista " + existing.getNombre() + " publicada" : "Lista " + existing.getNombre() + " ocultada";
             case NOMBRE_DESC_LISTA -> "Editado el nombre y la descripción de la lista " + existing.getNombre() + " a " + dto.getNombre();
             case NOMBRE_LISTA -> "Editado el nombre de la lista " + existing.getNombre() + " a " + dto.getNombre();
-            case DESCRIPCION_LISTA -> "Editada la descripción de la lista " + existing.getNombre() + ": " + dto.getDescripcion().substring(0, 10);
+            case DESCRIPCION_LISTA -> "Editada la descripción de la lista " + existing.getNombre() + ": " + dto.getDescripcion();
             default -> "";
         };
     }

@@ -31,7 +31,7 @@ public class ComentarioController {
 
 
     @PutMapping("/{id}/votos")
-    private ResponseEntity<ComentarioDTO> votarComentario(@NotNull @PathVariable("id") Long id,
+    public ResponseEntity<ComentarioDTO> votarComentario(@NotNull @PathVariable("id") Long id,
                                                           @Valid @RequestBody VotoComentarioDTO votoComentarioDTO) {
         return new ResponseEntity<>(comentarioService.votarComentario(id, votoComentarioDTO), HttpStatus.OK);
     }

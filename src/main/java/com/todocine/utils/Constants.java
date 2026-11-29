@@ -50,6 +50,8 @@ public class Constants {
 
     public static final String COMMENT_WRONG_THREAD = "La respuesta no está dentro del hilo de la película";
 
+    public static final String ALREADY_ADDED_COMMENT = "No puedes volver a comentar la película o responder al mismo mensaje";
+
 
     //FILTERS FAVORITOS
 
