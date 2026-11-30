@@ -16,9 +16,9 @@ For creating new users it is implemented [Google reCaptchaV3](https://docs.cloud
 
 
 ## Last release
-- [v7.0.1](https://github.com/abeltran10/todocine_backend/releases/tag/v7.0.1)
+- [v8.0.0](https://github.com/abeltran10/todocine_backend/releases/tag/v8.0.0)
 
-## Version: v7.0.1
+## Version: v8.0.0
 
 ### Available authorizations
 #### BearerAuth (HTTP, bearer)
@@ -187,8 +187,6 @@ Returns a paginated list of all movie lists created by a specific user.
 | --------------- | ------ |
 | BearerAuth |  |
 
----
-
 ### [GET] /listas
 **Get public lists of movies**
 
@@ -321,38 +319,6 @@ Permanently removes the list from the user's profile.
 | Security Schema | Scopes |
 | --------------- | ------ |
 | BearerAuth |  |
-
----
-
-### [GET] /listas/{id}/movies
-**Get paginated movies from the list**
-
-Returns paginated movies from the list.
-
-#### Parameters
-
-| Name | Located in | Description | Required | Schema |
-| ---- | ---------- | ----------- | -------- | ------ |
-| orderBy | query | Sorting field (e.g., title) | No | string |
-| direction | query | Sorting direction (e.g., asc) | No | string |
-| page | query | Requested page number | Yes | integer |
-| id | path | Unique identifier of the specific list of movies | Yes | long |
-
-#### Responses
-
-| Code | Description | Schema |
-| ---- | ----------- | ------ |
-| 200 | Movies from the list retrieved successfully | **application/json**: [Paginator](#paginator)<br> |
-| 400 | Invalid data. |  |
-| 403 | Access denied. |  |
-| 404 | Not found. |  |
-
-##### Security
-
-| Security Schema | Scopes |
-| --------------- | ------ |
-| BearerAuth |  |
-
 
 ### [POST] /listas/{listaId}/movies/{movieId}
 **Add movie to list**
@@ -645,6 +611,147 @@ Updates or posts an opinion about the list
 | BearerAuth |  |
 
 ---
+
+### [GET] /movies/{id}/comentarios
+**Get root comments of the movie**
+
+#### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ------ |
+| id | path | Unique identifier of the movie | Yes | long |
+
+#### Responses
+
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 200 | List of root comments of the movie | **application/json**: [ [ComentarioDTO](#comentariodto) ]<br> |
+| 400 | Invalid data. |  |
+
+##### Security
+
+| Security Schema | Scopes |
+| --------------- | ------ |
+| BearerAuth |  |
+
+### [PUT] /movies/{id}/comentarios
+**Post or update a comment or a response**
+
+#### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ------ |
+| id | path | Unique identifier of the movie | Yes | long |
+
+#### Request Body
+
+| Required | Schema |
+| -------- | ------ |
+|  Yes | **application/json**: [ComentarioReqDTO](#comentarioreqdto)<br> |
+
+#### Responses
+
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 200 | Comment saved or updated successfully | **application/json**: [ComentarioDTO](#comentariodto)<br> |
+| 400 | Invalid data. |  |
+| 403 | Access denied. |  |
+| 404 | Not found. |  |
+| 409 | Resource already exists. |  |
+| 502 | External server error. |  |
+
+##### Security
+
+| Security Schema | Scopes |
+| --------------- | ------ |
+| BearerAuth |  |
+
+---
+
+### [GET] /comentarios/{id}/replies
+**Get responses to a comment**
+
+#### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ------ |
+| id | path | Unique identifier of the comment | Yes | long |
+
+#### Responses
+
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 200 | List of responses to a comment | **application/json**: [ [ComentarioDTO](#comentariodto) ]<br> |
+
+##### Security
+
+| Security Schema | Scopes |
+| --------------- | ------ |
+| BearerAuth |  |
+
+---
+
+### [PUT] /comentarios/{id}/votos
+**Like or Dislike**
+
+Like or dislike the comment
+
+#### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ------ |
+| id | path | Unique identifier of the comment | Yes | long |
+
+#### Request Body
+
+| Required | Schema |
+| -------- | ------ |
+|  Yes | **application/json**: [VotoComentarioDTO](#votocomentariodto)<br> |
+
+#### Responses
+
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 200 | Vote added successfully | **application/json**: [ComentarioDTO](#comentariodto)<br> |
+| 400 | Invalid data. |  |
+| 403 | Access denied. |  |
+| 404 | Not found. |  |
+
+##### Security
+
+| Security Schema | Scopes |
+| --------------- | ------ |
+| BearerAuth |  |
+
+---
+
+### [DELETE] /comentarios/{comentarioId}
+**Delete a comment**
+
+Delete a comment by comment ID
+
+#### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ------ |
+| comentarioId | path | Unique identifier of the comment | Yes | long |
+
+#### Responses
+
+| Code | Description |
+| ---- | ----------- |
+| 204 | Comment removed successfully |
+| 400 | Invalid data. |
+| 403 | Access denied. |
+| 404 | Not found. |
+
+##### Security
+
+| Security Schema | Scopes |
+| --------------- | ------ |
+| BearerAuth |  |
+
+---
 ### Schemas
 
 #### UsuarioReqDTO
@@ -714,12 +821,12 @@ Updates or posts an opinion about the list
 #### UsuarioMovieDTO
 
 | Name | Type | Description | Required |
-| ---- | ---- | ----------- |----------|
-| username | string | Username | Yes      |
-| movieId | long | Movie ID | Yes      |
-| favoritos | boolean | Favorite status | Yes      |
-| vista | boolean | Watch status | Yes      |
-| voto | double | Personal score | No       |
+| ---- | ---- | ----------- | -------- |
+| username | string | Username | Yes |
+| movieId | long | Movie ID | Yes |
+| favoritos | boolean | Favorite status | Yes |
+| vista | boolean | Watch status | Yes |
+| voto | double | Personal score | No |
 
 #### MovieDTO
 
@@ -831,7 +938,36 @@ Updates or posts an opinion about the list
 | username | string | Opinion owner | Yes |
 | fecha | string | Opinion creation date | No |
 
+#### VotoComentarioDTO
 
+| Name | Type | Description | Required |
+| ---- | ---- | ----------- | -------- |
+| username | string | Username | Yes |
+| comentarioId | long | Comment unique ID | Yes |
+| voto | integer | Type of vote (0 = DISLIKE, 1 = LIKE) | Yes |
+
+#### ComentarioDTO
+
+| Name | Type | Description | Required |
+| ---- | ---- | ----------- | -------- |
+| id | long | Comment unique identifier | Yes |
+| username | string | Username | Yes |
+| movieId | long | Movie unique identifier | Yes |
+| contenido | string | Comment about a movie or response to comment | Yes |
+| fecha | string | Post creation date | Yes |
+| hasReplies | boolean | Wether there are response to this comment or not | Yes |
+| parentId | long | Comment parent unique identifier | No |
+| votes | [ [VotoComentarioDTO](#votocomentariodto) ] |  | No |
+
+#### ComentarioReqDTO
+
+| Name | Type | Description | Required |
+| ---- | ---- | ----------- | -------- |
+| id | long | Comment unique identifier | No |
+| username | string | Username | Yes |
+| movieId | long | Movie unique identifier | Yes |
+| contenido | string | Comment about a movie or response to comment | Yes |
+| parentId | long | Comment parent unique identifier | No |
 
 
 ## Entity-Relation Diagram
