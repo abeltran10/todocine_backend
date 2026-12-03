@@ -187,6 +187,8 @@ Returns a paginated list of all movie lists created by a specific user.
 | --------------- | ------ |
 | BearerAuth |  |
 
+---
+
 ### [GET] /listas
 **Get public lists of movies**
 
@@ -522,7 +524,6 @@ Get award by unique identifier
 | Security Schema | Scopes |
 | --------------- | ------ |
 | BearerAuth |  |
-
 
 ### [GET] /premios/{id}/categorias
 **Get categories for a specific award**
