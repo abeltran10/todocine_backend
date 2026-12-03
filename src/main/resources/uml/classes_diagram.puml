@@ -13,6 +13,8 @@ package "Controllers" {
     class UsuarioMovieController
     class UsuarioListaController
     class ListaController
+    class ComentarioController
+    class MovieComentarioController
 }
 
 package "Services (Interfaces)" {
@@ -26,6 +28,8 @@ package "Services (Interfaces)" {
     interface ListaService
     interface ValoracionListaService
     interface CaptchaService
+    interface ComentarioService
+    interface ActividadService
 }
 
 package "Service Implementations" {
@@ -39,6 +43,8 @@ package "Service Implementations" {
     class ListaServiceImpl
     class ValoracionListaServiceImpl
     class CaptchaServiceImpl
+    class ComentarioServiceImpl
+    class ActividadServiceImpl
 }
 
 package "DAOs / Repositories" {
@@ -55,6 +61,8 @@ package "DAOs / Repositories" {
     interface ValoracionListaDAO
     class ListaRepoImpl
     interface ListaRepo
+    interface ComentarioDAO
+    interface ActividadDAO
 }
 
 package "Entities" {
@@ -67,6 +75,10 @@ package "Entities" {
     class UsuarioMovie
     class Lista
     class ValoracionLista
+    class Comentario
+    class VotoComentario
+    class VotoComentarioId
+    class Actividad
 }
 
 package "DTOs" {
@@ -84,6 +96,8 @@ package "DTOs" {
     class MovieListaDTO
     class ValoracionListaReqDTO
     class ValoracionListaDTO
+    class ComentarioDTO
+    class VOtoComentarioDTO
 }
 
 ' -------------------------
@@ -107,6 +121,10 @@ ListaDAO --|> ListaRepo
 
 CaptchaServiceImpl ..|> CaptchaService
 
+ComentarioServiceImpl ..|> ComentarioService
+
+ActividadServiceImpl ..|> ActividadService
+
 ' -------------------------
 ' CONTROLLER -> SERVICE
 ' -------------------------
@@ -120,6 +138,8 @@ UsuarioMovieController --> UsuarioMovieService
 UsuarioListaController --> ListaService
 ListaController --> ListaService
 ListaController --> ValoracionListaService
+ComentarioController -> ComentarioService
+MovieComentarioController -> ComentarioService
 
 ' -------------------------
 ' SERVICE IMPL -> DAO
@@ -140,6 +160,9 @@ ListaServiceImpl --> ValoracionListaDAO
 ValoracionListaServiceImpl --> ListaDAO
 ValoracionListaServiceImpl --> ValoracionListaDAO
 ValoracionListaServiceImpl --> UsuarioDAO
+ComentarioServiceImpl --> ComentarioDAO
+ComentarioServiceImpl --> MovieDAO
+
 
 ' -------------------------
 ' SERVICE IMPL -> DTO
@@ -164,6 +187,10 @@ ListaServiceImpl ..> MovieListaDTO: returns
 ValoracionListaServiceImpl ..> ValoracionListaReqDTO: handles
 ValoracionListaServiceImpl ..> ValoracionListaDTO: returns
 
+ComentarioServiceImpl ..> ComentarioReqDTO: handles
+ComentarioServiceImpl ..> ComentarioDTO: returns
+ComentarioServiceImpl ..> VotoComentario: handles
+
 ' -------------------------
 ' ENTITY RELATIONSHIPS (ORM)
 ' -------------------------
@@ -177,6 +204,14 @@ Usuario "1" *-- "many" Lista
 Lista "many"  *-- "many" Movie
 Lista "1" *-- "many" ValoracionLista
 Usuario "1" *-- "many" ValoracionLista
+Comentario "1" *-- "many" Comentario
+Comentario "1" *-- "many" VotoComentario
+Usuario "1" *-- "many" VotoComentario
+Comentario "1" *-- "many" Usuario
+Usuario "1" *-- "many" Comentario
+Movie "1" *-- "many" Comentario
+Usuario "1" *-- "many" Actividad
+
 
 ' -------------------------
 ' SERVICE -> SERVICE
@@ -184,6 +219,13 @@ Usuario "1" *-- "many" ValoracionLista
 MovieServiceImpl --> TMDBService : uses
 UsuarioMovieServiceImpl --> TMDBService : uses
 ListaServiceImpl --> TMDBService: uses
+ListaServiceImpl --> ActividadService: uses
 UsuarioServiceImpl --> CaptchaService: uses
+ComentarioServiceImpl --> TMDBService: uses
+ComentarioServiceImpl --> ActividadService: uses
+UsuarioMovieServiceImpl --> ActividadService: uses
+ValoracionListaServiceImpl --> ActividadService: uses
+
+
 
 @enduml

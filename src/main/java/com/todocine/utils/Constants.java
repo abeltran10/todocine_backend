@@ -42,6 +42,16 @@ public class Constants {
 
     public static final String USER_PASSWORD_BLANK_SPACES_ERROR = "El username o la password no puede contener espacios en blanco";
 
+    public static final String PARENT_COMMENT_NOTEXISTS = "El comentario padre no existe";
+
+    public static final String COMMENT_NOTEXISTS = "El comentario no existe";
+
+    public static final String COMMENT_WRONG_MOVIE = "El comentario no pertenece a esa película";
+
+    public static final String COMMENT_WRONG_THREAD = "La respuesta no está dentro del hilo de la película";
+
+    public static final String ALREADY_ADDED_COMMENT = "No puedes volver a comentar la película o responder al mismo mensaje";
+
 
     //FILTERS FAVORITOS
 

@@ -15,7 +15,7 @@ public class OpenApiConfig {
         return new OpenAPI()
                 .info(new Info()
                         .title("API Todo Cine")
-                        .version("v7.0.1")
+                        .version("v8.0.0")
                         .description("API documentation with JWT"))
                 .addSecurityItem(new SecurityRequirement().addList("BearerAuth"))
                 .components(new Components()

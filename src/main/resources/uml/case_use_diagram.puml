@@ -26,6 +26,11 @@ rectangle "Todo Cine System" {
         U -- (Rate Movie)
         U -- (View Personal Favorite)
         (View Personal Favorite) ..> (Filter by Watched/Rated) : <<extend>>
+        U -- (View Comments)
+        U -- (Add Comments)
+        U -- (Edit Comments)
+        U -- (Delete Comments)
+        U -- (Vote Comments)
 
     }
 
