@@ -36,10 +36,8 @@ public class UserServiceImpl extends BaseServiceImpl implements UsuarioService {
     @Autowired
     private CaptchaService captchaService;
 
-
-    private PasswordEncoder passwordEncoder() {
-        return new BCryptPasswordEncoder();
-    }
+    @Autowired
+    private PasswordEncoder passwordEncoder;
 
     @Override
     @Transactional(readOnly = true)
@@ -65,9 +63,15 @@ public class UserServiceImpl extends BaseServiceImpl implements UsuarioService {
             Usuario usuario = usuarioDAO.findById(usuarioReqDTO.getUsername()).orElse(null);
 
             if (usuario == null) {
+                if ((usuarioReqDTO.getPassword() != null && usuarioReqDTO.getPassword().contains(" ")) ||
+                        (usuarioReqDTO.getUsername() != null && usuarioReqDTO.getUsername().contains(" "))) {
+                    throw new BadRequestException(USER_PASSWORD_BLANK_SPACES_ERROR);
+                }
+
                 usuario = new Usuario();
                 usuario.setUsername(usuarioReqDTO.getUsername());
-                usuario.setPassword(passwordEncoder().encode(usuarioReqDTO.getPassword()));
+
+                usuario.setPassword(passwordEncoder.encode(usuarioReqDTO.getPassword()));
                 usuario.setEnabled(true);
                 usuario.setCredentialsNonExpired(true);
                 usuario.setAccountNonLocked(true);
@@ -96,11 +100,15 @@ public class UserServiceImpl extends BaseServiceImpl implements UsuarioService {
         if (!username.equals(usuarioReqDTO.getUsername()))
             throw new BadRequestException(ID_NOT_MATCH);
 
+        if (usuarioReqDTO.getPassword() != null && usuarioReqDTO.getPassword().contains(" ")) {
+            throw new BadRequestException(USER_PASSWORD_BLANK_SPACES_ERROR);
+        }
+
         if (getCurrentUsername().equals(usuarioReqDTO.getUsername())) {
             try {
                 usuario = usuarioDAO.findById(username).get();
 
-                usuario.setPassword(passwordEncoder().encode(usuarioReqDTO.getPassword()));
+                usuario.setPassword(passwordEncoder.encode(usuarioReqDTO.getPassword()));
 
                 usuarioDAO.save(usuario);
 
