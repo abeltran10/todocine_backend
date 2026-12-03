@@ -35,7 +35,7 @@ public class Usuario implements UserDetails {
     @JoinTable(
             name = "USUARIOSEGUIDORES",
             joinColumns = @JoinColumn(name = "usuario", referencedColumnName = "USERNAME"),
-            inverseJoinColumns = @JoinColumn(name = "siguidor", referencedColumnName = "USERNAME")
+            inverseJoinColumns = @JoinColumn(name = "seguidor", referencedColumnName = "USERNAME")
     )
     private List<Usuario> seguidores = new ArrayList<>();
 
