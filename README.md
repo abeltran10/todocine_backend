@@ -683,6 +683,7 @@ Updates or posts an opinion about the list
 | Code | Description | Schema |
 | ---- | ----------- | ------ |
 | 200 | List of responses to a comment | **application/json**: [ [ComentarioDTO](#comentariodto) ]<br> |
+| 400 | Invalid data. |  |
 
 ##### Security
 

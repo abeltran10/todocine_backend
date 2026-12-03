@@ -778,6 +778,8 @@ paths:
                 type: array
                 items:
                   $ref: '#/components/schemas/ComentarioDTO'
+        '400':
+          $ref: '#/components/responses/BadRequest'
 
   /comentarios/{id}/votos:
     parameters:
