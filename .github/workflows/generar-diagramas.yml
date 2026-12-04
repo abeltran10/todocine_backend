@@ -31,7 +31,7 @@ jobs:
       # 4. Ejecuta el comando para renderizar todos los archivos .puml de tu carpeta
       - name: Generar imágenes de los diagramas
         run: |
-          java -jar plantuml.jar -tpng src/main/resources/uml/*.puml
+          java -jar plantuml.jar -tpng src/main/resources/uml/case_use_diagram.puml
 
       # 5. Guarda y sube las imágenes generadas a tu repositorio
       - name: Subir imágenes generadas al repositorio
