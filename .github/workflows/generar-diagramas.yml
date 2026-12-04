@@ -26,12 +26,12 @@ jobs:
 
       - name: Generar imágenes de los diagramas
         run: |
-          java -jar plantuml.jar -tpng -tsvg "src/main/resources/uml/*.puml"
+          java -jar plantuml.jar -tpng "src/main/resources/uml/*.puml"
 
       - name: Subir imágenes generadas al repositorio
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          git add src/main/resources/uml/*.png src/main/resources/uml/*.svg
+          git add src/main/resources/uml/*.png 
           git diff-index --quiet HEAD || git commit -m "Bot: Actualización automática de diagramas UML [skip ci]"
           git push origin HEAD:${{ github.ref_name }}
