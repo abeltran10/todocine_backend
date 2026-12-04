@@ -1,9 +1,12 @@
 name: Generador de Diagramas UML
 
-# El robot se activará cada vez que hagas un push a la rama 'main'
+# El robot se activará solo cada vez que hagas un push a la rama 'development'
 on:
   push:
-    branches: [ "master" ]
+    branches: [ "development" ]
+
+permissions:
+  contents: write
 
 jobs:
   render-uml:
@@ -38,4 +41,4 @@ jobs:
           git add src/main/resources/uml/*.png
           # Solo hace commit si realmente cambiaron los diagramas para evitar errores
           git diff-index --quiet HEAD || git commit -m "Bot: Actualización automática de diagramas UML [skip ci]"
-          git push
+          git push origin HEAD:${{ github.ref_name }}

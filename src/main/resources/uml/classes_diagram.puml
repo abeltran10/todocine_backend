@@ -77,7 +77,6 @@ package "Entities" {
     class ValoracionLista
     class Comentario
     class VotoComentario
-    class VotoComentarioId
     class Actividad
 }
 
@@ -97,7 +96,7 @@ package "DTOs" {
     class ValoracionListaReqDTO
     class ValoracionListaDTO
     class ComentarioDTO
-    class VOtoComentarioDTO
+    class VotoComentarioDTO
 }
 
 ' -------------------------
@@ -207,7 +206,6 @@ Usuario "1" *-- "many" ValoracionLista
 Comentario "1" *-- "many" Comentario
 Comentario "1" *-- "many" VotoComentario
 Usuario "1" *-- "many" VotoComentario
-Comentario "1" *-- "many" Usuario
 Usuario "1" *-- "many" Comentario
 Movie "1" *-- "many" Comentario
 Usuario "1" *-- "many" Actividad
