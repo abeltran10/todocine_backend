@@ -1,9 +1,4 @@
 @startuml
-skinparam ClassBackgroundColor white
-skinparam ClassBorderColor #005580
-skinparam RelationshipColor #005580
-skinparam ArrowColor #005580
-hide circle
 
 package "Controllers" {
     class GanadorController
@@ -97,6 +92,7 @@ package "DTOs" {
     class ValoracionListaDTO
     class ComentarioDTO
     class VotoComentarioDTO
+    class ComentarioReqDTO
 }
 
 ' -------------------------
@@ -188,7 +184,7 @@ ValoracionListaServiceImpl ..> ValoracionListaDTO: returns
 
 ComentarioServiceImpl ..> ComentarioReqDTO: handles
 ComentarioServiceImpl ..> ComentarioDTO: returns
-ComentarioServiceImpl ..> VotoComentario: handles
+ComentarioServiceImpl ..> VotoComentarioDTO: handles
 
 ' -------------------------
 ' ENTITY RELATIONSHIPS (ORM)
