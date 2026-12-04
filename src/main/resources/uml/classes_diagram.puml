@@ -23,7 +23,7 @@ package "Services (Interfaces)" {
     interface MovieService
     interface PremioService
     interface TMDBService
-    interface UserService
+    interface UsuarioService
     interface UsuarioMovieService
     interface ListaService
     interface ValoracionListaService
@@ -38,7 +38,7 @@ package "Service Implementations" {
     class MovieServiceImpl
     class PremioServiceImpl
     class TMDBServiceImpl
-    class UserServiceImpl
+    class UsuarioServiceImpl
     class UsuarioMovieServiceImpl
     class ListaServiceImpl
     class ValoracionListaServiceImpl
@@ -107,7 +107,7 @@ GanadorServiceImpl ..|> GanadorService
 MovieServiceImpl ..|> MovieService
 PremioServiceImpl ..|> PremioService
 TMDBServiceImpl ..|> TMDBService
-UserServiceImpl ..|> UserService
+UsuarioServiceImpl ..|> UsuarioService
 UsuarioMovieServiceImpl ..|> UsuarioMovieService
 ListaServiceImpl ..|> ListaService
 ValoracionListaServiceImpl ..|> ValoracionListaService
@@ -131,7 +131,7 @@ GanadorController --> GanadorService
 MovieController --> MovieService
 PremioController --> PremioService
 PremioController --> CategoriaPremioService
-UsuarioController --> UserService
+UsuarioController --> UsuarioService
 UsuarioController --> UsuarioMovieService
 UsuarioMovieController --> UsuarioMovieService
 UsuarioListaController --> ListaService
@@ -148,7 +148,7 @@ GanadorServiceImpl --> CategoriaDAO
 MovieServiceImpl --> MovieDAO
 MovieServiceImpl --> UsuarioMovieDAO
 PremioServiceImpl --> PremioDAO
-UserServiceImpl --> UsuarioDAO
+UsuarioServiceImpl --> UsuarioDAO
 UsuarioMovieServiceImpl --> UsuarioMovieDAO
 UsuarioMovieServiceImpl --> MovieDAO
 CategoriaPremioServiceImpl --> CategoriaPremioDAO
@@ -166,8 +166,8 @@ ComentarioServiceImpl --> MovieDAO
 ' -------------------------
 ' SERVICE IMPL -> DTO
 ' -------------------------
-UserServiceImpl ..> UsuarioReqDTO : handles
-UserServiceImpl ..> UsuarioDTO : returns
+UsuarioServiceImpl ..> UsuarioReqDTO : handles
+UsuarioServiceImpl ..> UsuarioDTO : returns
 
 MovieServiceImpl ..> MovieDetailDTO : returns
 MovieServiceImpl ..> MovieDTO : returns

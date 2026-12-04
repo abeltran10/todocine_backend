@@ -5,7 +5,7 @@ import com.todocine.dto.request.UsuarioReqDTO;
 import com.todocine.dto.response.UsuarioDTO;
 import com.todocine.entities.Usuario;
 import com.todocine.exceptions.ConflictException;
-import com.todocine.service.impl.UserServiceImpl;
+import com.todocine.service.impl.UsuarioServiceImpl;
 import com.todocine.utils.mapper.UserMapper;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
@@ -42,7 +42,7 @@ public class CheckUsuarioUnitTest {
     private UsuarioDAO usuarioDAO;
 
     @InjectMocks
-    private UserServiceImpl usuarioService;
+    private UsuarioServiceImpl usuarioService;
 
     @Autowired
     private PasswordEncoder passwordEncoder;
