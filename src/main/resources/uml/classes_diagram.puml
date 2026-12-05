@@ -155,6 +155,7 @@ ListaServiceImpl --> ValoracionListaDAO
 ValoracionListaServiceImpl --> ListaDAO
 ValoracionListaServiceImpl --> ValoracionListaDAO
 ValoracionListaServiceImpl --> UsuarioDAO
+ActividadServiceImpl --> ActividadDAO
 ComentarioServiceImpl --> ComentarioDAO
 ComentarioServiceImpl --> MovieDAO
 
