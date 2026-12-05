@@ -8,15 +8,7 @@ import java.util.List;
 import java.util.Objects;
 
 @Entity
-@Table(
-        name = "COMENTARIO",
-        uniqueConstraints = {
-                // Restricción: Un usuario solo puede tener UN comentario raíz por película de TMDB.
-                // (Nota: En SQL puro se suele filtrar por parent_id IS NULL, pero con uniqueConstraint
-                // aseguramos la unicidad base y lo validamos en el servicio).
-                @UniqueConstraint(columnNames = {"usuario", "movie", "parent"})
-        }
-)
+@Table(name = "COMENTARIO")
 public class Comentario {
 
     @Id
