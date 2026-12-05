@@ -66,7 +66,7 @@ public class UsuarioMovieServiceImpl extends BaseServiceImpl implements UsuarioM
                             Movie movie = usuarioMovie.getId().getMovie();
 
                             MovieDetailDTO movieDetailDTO = new MovieDetailDTO(MovieMapper.toDTO(movie),
-                                    true, usuarioMovie.getVoto(), usuarioMovie.getVista().equals("S"));
+                                    true, usuarioMovie.getVoto(), usuarioMovie.getVista());
 
                             return movieDetailDTO;
                         }).toList();
@@ -131,9 +131,9 @@ public class UsuarioMovieServiceImpl extends BaseServiceImpl implements UsuarioM
 
             return new MovieDetailDTO(
                     movieDTO,
-                    "S".equals(usuarioMovie.getFavoritos()),
+                    usuarioMovie.getFavoritos(),
                     usuarioMovie.getVoto(),
-                    "S".equals(usuarioMovie.getVista())
+                    usuarioMovie.getVista()
             );
         } catch (IOException ex) {
             throw new BadGatewayException(TMDB_ERROR);
@@ -178,8 +178,8 @@ public class UsuarioMovieServiceImpl extends BaseServiceImpl implements UsuarioM
             return TipoActividad.PUNTUACION_PELICULA;
         }
 
-        boolean prevFav = "S".equals(existing.getFavoritos());
-        boolean prevVista = "S".equals(existing.getVista());
+        boolean prevFav = existing.getFavoritos();
+        boolean prevVista = existing.getVista();
 
         if (favDto != prevFav) return TipoActividad.FAVORITO_PELICULA;
         if (vistaDto != prevVista) return TipoActividad.VISTA_PELICULA;
@@ -190,8 +190,8 @@ public class UsuarioMovieServiceImpl extends BaseServiceImpl implements UsuarioM
         if (existing == null) {
             return UsuarioMovieMapper.toEntity(dto);
         }
-        existing.setFavoritos(dto.getFavoritos() ? "S" : "N");
-        existing.setVista(dto.getVista() ? "S" : "N");
+        existing.setFavoritos(dto.getFavoritos());
+        existing.setVista(dto.getVista());
         if (dto.getVoto() != null) {
             existing.setVoto(dto.getVoto());
         }

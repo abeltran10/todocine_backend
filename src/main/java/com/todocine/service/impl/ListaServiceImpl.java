@@ -111,7 +111,7 @@ public class ListaServiceImpl extends BaseServiceImpl implements ListaService {
         lista.setNombre(listaDTO.getNombre());
         lista.setDescripcion(listaDTO.getDescripcion());
         lista.setUsuario(usuario);
-        lista.setPublica("N");
+        lista.setPublica(false);
 
         listaDAO.save(lista);
 
@@ -141,7 +141,7 @@ public class ListaServiceImpl extends BaseServiceImpl implements ListaService {
 
         listaExistente.setNombre(listaDTO.getNombre());
         listaExistente.setDescripcion(listaDTO.getDescripcion());
-        listaExistente.setPublica(listaDTO.getPublica() != null && listaDTO.getPublica() ? "S" : "N");
+        listaExistente.setPublica(listaDTO.getPublica() != null && listaDTO.getPublica());
 
         listaDAO.save(listaExistente);
 

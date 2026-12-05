@@ -1,5 +1,7 @@
 package com.todocine.entities;
 
+import com.todocine.utils.BooleanToSiNoConverter;
+import jakarta.persistence.Convert;
 import jakarta.persistence.EmbeddedId;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
@@ -13,9 +15,11 @@ public class UsuarioMovie {
     @EmbeddedId
     private UserMovieId id;
 
-    private String favoritos;
+    @Convert(converter = BooleanToSiNoConverter.class)
+    private Boolean favoritos;
 
-    private String vista;
+    @Convert(converter = BooleanToSiNoConverter.class)
+    private Boolean vista;
 
     private Double voto;
 
@@ -34,19 +38,19 @@ public class UsuarioMovie {
         this.id = id;
     }
 
-    public String getFavoritos() {
+    public Boolean getFavoritos() {
         return favoritos;
     }
 
-    public void setFavoritos(String favoritos) {
+    public void setFavoritos(Boolean favoritos) {
         this.favoritos = favoritos;
     }
 
-    public String getVista() {
+    public Boolean getVista() {
         return vista;
     }
 
-    public void setVista(String vista) {
+    public void setVista(Boolean vista) {
         this.vista = vista;
     }
 

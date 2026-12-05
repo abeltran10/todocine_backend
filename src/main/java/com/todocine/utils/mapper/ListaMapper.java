@@ -10,7 +10,7 @@ public class ListaMapper {
         listaDTO.setNombre(lista.getNombre());
         listaDTO.setDescripcion(lista.getDescripcion());
         listaDTO.setUsername(lista.getUsuario().getUsername());
-        listaDTO.setPublica("S".equals(lista.getPublica()));
+        listaDTO.setPublica(lista.getPublica());
 
         return listaDTO;
     }
