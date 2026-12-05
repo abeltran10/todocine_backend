@@ -256,7 +256,7 @@ public class ListaServiceImpl extends BaseServiceImpl implements ListaService {
         Paginator<ListaDTO> paginator = new Paginator<>();
 
         Pageable pageable = PageRequest.of(page - 1, LISTAS_PAGE_SIZE);
-        Page<Lista> listasPage = listaDAO.findByPublica("S", pageable);
+        Page<Lista> listasPage = listaDAO.findByPublica(true, pageable);
 
         if (listasPage.hasContent()) {
             List<ListaDTO> results = listasPage.getContent().stream()

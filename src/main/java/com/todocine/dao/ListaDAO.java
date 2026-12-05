@@ -9,6 +9,6 @@ public interface ListaDAO extends JpaRepository<Lista, Long>, ListaRepo {
 
     Page<Lista> findByUsuarioUsername(String username, Pageable pageable);
 
-    Page<Lista> findByPublica(String publica, Pageable pageable);
+    Page<Lista> findByPublica(Boolean publica, Pageable pageable);
 
 }
