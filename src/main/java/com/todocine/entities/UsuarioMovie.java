@@ -1,6 +1,6 @@
 package com.todocine.entities;
 
-import com.todocine.utils.BooleanToSiNoConverter;
+import com.abeltran.utils.BooleanToSiNoConverter;
 import jakarta.persistence.Convert;
 import jakarta.persistence.EmbeddedId;
 import jakarta.persistence.Entity;

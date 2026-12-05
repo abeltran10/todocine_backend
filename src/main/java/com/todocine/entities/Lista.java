@@ -1,9 +1,8 @@
 package com.todocine.entities;
 
-import com.todocine.utils.BooleanToSiNoConverter;
+import com.abeltran.utils.BooleanToSiNoConverter;
 import jakarta.persistence.*;
 
-import java.security.Identity;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;

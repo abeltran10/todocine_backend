@@ -1,6 +1,7 @@
 package com.todocine.service.impl;
 
 
+import com.abeltran.service.impl.BaseServiceImpl;
 import com.todocine.dao.ComentarioDAO;
 import com.todocine.dao.MovieDAO;
 import com.todocine.dao.UsuarioMovieDAO;

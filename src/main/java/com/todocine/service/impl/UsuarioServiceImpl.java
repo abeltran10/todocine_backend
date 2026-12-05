@@ -1,5 +1,6 @@
 package com.todocine.service.impl;
 
+import com.abeltran.service.impl.BaseServiceImpl;
 import com.todocine.dao.UsuarioDAO;
 import com.todocine.dto.request.UsuarioReqDTO;
 import com.todocine.dto.response.UsuarioDTO;
