@@ -86,8 +86,8 @@ public class CheckUserMovieUnitTest {
         Movie movie = MovieMapper.toEntity(movieDTO);
 
         UsuarioMovie usuarioMovie = new UsuarioMovie(new UserMovieId(new Usuario(usuarioDTO.getUsername()), movie));
-        usuarioMovie.setVista("N");
-        usuarioMovie.setFavoritos("S");
+        usuarioMovie.setVista(false);
+        usuarioMovie.setFavoritos(true);
         usuarioMovie.setVoto(null);
 
         Paginator<UsuarioMovie> usuarioMovies = new Paginator<>();

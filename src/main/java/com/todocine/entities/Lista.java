@@ -1,5 +1,6 @@
 package com.todocine.entities;
 
+import com.todocine.utils.BooleanToSiNoConverter;
 import jakarta.persistence.*;
 
 import java.security.Identity;
@@ -31,7 +32,8 @@ public class Lista {
     @JoinColumn(name = "usuario", referencedColumnName = "USERNAME")
     private Usuario usuario;
 
-    private String publica;
+    @Convert(converter = BooleanToSiNoConverter.class)
+    private Boolean publica;
 
     @OneToMany(fetch = FetchType.LAZY, cascade = {CascadeType.REMOVE}, mappedBy = "id.lista")
     private List<ValoracionLista> valoraciones = new ArrayList<>();
@@ -83,11 +85,11 @@ public class Lista {
         this.usuario = usuario;
     }
 
-    public String getPublica() {
+    public Boolean getPublica() {
         return publica;
     }
 
-    public void setPublica(String publica) {
+    public void setPublica(Boolean publica) {
         this.publica = publica;
     }
 

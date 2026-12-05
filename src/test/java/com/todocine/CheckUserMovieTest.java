@@ -72,8 +72,8 @@ public class CheckUserMovieTest {
                 , "El 13 de octubre de 1972, el vuelo 571 de la Fuerza Aérea Uruguaya, fl…", LocalDate.of(2023, 12, 13)
                 , 1284.858, 467, 8.158, "es",  0, 0D);
         UsuarioMovie usuarioMovie = new UsuarioMovie(new UserMovieId(usuario, movie));
-        usuarioMovie.setVista("N");
-        usuarioMovie.setFavoritos("S");
+        usuarioMovie.setVista(false);
+        usuarioMovie.setFavoritos(true);
         usuarioMovie.setVoto(null);
 
         movie = movieDAO.save(movie);

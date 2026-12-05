@@ -13,8 +13,8 @@ public class UsuarioMovieMapper {
         Movie movie = new Movie(usuarioMovieDTO.getMovieId());
 
         UsuarioMovie usuarioMovie = new UsuarioMovie(new UserMovieId(usuario, movie));
-        usuarioMovie.setFavoritos(usuarioMovieDTO.getFavoritos() ? "S" : "N");
-        usuarioMovie.setVista(usuarioMovieDTO.getVista() ? "S" : "N");
+        usuarioMovie.setFavoritos(usuarioMovieDTO.getFavoritos());
+        usuarioMovie.setVista(usuarioMovieDTO.getVista());
         usuarioMovie.setVoto(usuarioMovieDTO.getVoto());
 
         return usuarioMovie;
@@ -22,8 +22,8 @@ public class UsuarioMovieMapper {
 
     public static UsuarioMovieDTO toDTO(UsuarioMovie usuarioMovie) {
         UsuarioMovieDTO usuarioMovieDTO = new UsuarioMovieDTO(usuarioMovie.getId().getUsuario().getUsername(), usuarioMovie.getId().getMovie().getId());
-        usuarioMovieDTO.setFavoritos(usuarioMovie.getFavoritos().equals("S"));
-        usuarioMovieDTO.setVista(usuarioMovie.getVista().equals("S"));
+        usuarioMovieDTO.setFavoritos(usuarioMovie.getFavoritos());
+        usuarioMovieDTO.setVista(usuarioMovie.getVista());
         usuarioMovieDTO.setVoto(usuarioMovie.getVoto());
 
         return usuarioMovieDTO;

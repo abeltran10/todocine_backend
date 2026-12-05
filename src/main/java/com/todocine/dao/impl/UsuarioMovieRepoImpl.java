@@ -28,15 +28,15 @@ public class UsuarioMovieRepoImpl extends BaseRepoImpl implements UsuarioMovieRe
         JPAQueryFactory queryFactory = new JPAQueryFactory(JPQLTemplates.DEFAULT, entityManager);
 
         JPAQuery<UsuarioMovie> q =  queryFactory.selectFrom(usuarioMovie)
-                .where(usuarioMovie.id.usuario.username.eq(username).and(usuarioMovie.favoritos.equalsIgnoreCase("s")));
+                .where(usuarioMovie.id.usuario.username.eq(username).and(usuarioMovie.favoritos.eq(true)));
         JPAQuery<Long> count = queryFactory.select(usuarioMovie.count())
                 .from(usuarioMovie)
-                .where(usuarioMovie.id.usuario.username.eq(username).and(usuarioMovie.favoritos.equalsIgnoreCase("s")));
+                .where(usuarioMovie.id.usuario.username.eq(username).and(usuarioMovie.favoritos.eq(true)));
 
         if ("s".equalsIgnoreCase(filters.get(Constants.VISTA_FILTER)) || "n".equalsIgnoreCase(filters.get(Constants.VISTA_FILTER))) {
-            count = count.where(usuarioMovie.vista.equalsIgnoreCase(filters.get(Constants.VISTA_FILTER)));
+            count = count.where(usuarioMovie.vista.eq("s".equalsIgnoreCase(filters.get(Constants.VISTA_FILTER))));
 
-            q = q.where(usuarioMovie.vista.equalsIgnoreCase(filters.get(Constants.VISTA_FILTER)));
+            q = q.where(usuarioMovie.vista.eq("s".equalsIgnoreCase(filters.get(Constants.VISTA_FILTER))));
         }
 
         if ("s".equalsIgnoreCase(filters.get(Constants.VOTADA_FILTER))) {
