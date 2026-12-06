@@ -14,11 +14,25 @@ application.properties loads properties from three files, one per environment (p
 
 For creating new users it is implemented [Google reCaptchaV3](https://docs.cloud.google.com/recaptcha/docs/overview?hl=en).
 
+## pom.xml
+
+To maintain configurations shared across multiple projects, as well as core services, I have added them to a library called [com.abeltran.commons](https://github.com/abeltran10/commons); this way, the "Todo Cine" project contains only what is specific to the project itself.
+
+```
+
+<dependency>
+  <groupId>com.abeltran</groupId>
+  <artifactId>commons</artifactId>
+  <version>3.8-SNAPSHOT</version>
+</dependency>
+
+```
+
 
 ## Last release
-- [v8.0.0](https://github.com/abeltran10/todocine_backend/releases/tag/v8.0.0)
+- [v8.1.0](https://github.com/abeltran10/todocine_backend/releases/tag/v8.1.0)
 
-## Version: v8.0.0
+## Version: v8.1.0
 
 ### Available authorizations
 #### BearerAuth (HTTP, bearer)
