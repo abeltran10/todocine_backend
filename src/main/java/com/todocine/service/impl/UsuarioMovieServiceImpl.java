@@ -12,10 +12,7 @@ import com.todocine.entities.UserMovieId;
 import com.todocine.entities.Usuario;
 import com.todocine.entities.UsuarioMovie;
 import com.todocine.enums.TipoActividad;
-import com.todocine.exceptions.BadGatewayException;
-import com.todocine.exceptions.BadRequestException;
-import com.todocine.exceptions.ForbiddenException;
-import com.todocine.exceptions.NotFoudException;
+import com.abeltran.exceptions.*;
 import com.todocine.service.ActividadService;
 import com.todocine.service.TMDBService;
 import com.todocine.service.UsuarioMovieService;
@@ -144,7 +141,7 @@ public class UsuarioMovieServiceImpl extends BaseServiceImpl implements UsuarioM
     private MovieDTO fetchMovieDTO(Long movieId) throws IOException {
         MovieDTO movieDTO = tmdbService.getMovieById(movieId);
         if (movieDTO == null) {
-            throw new NotFoudException(MOVIE_NOTFOUND);
+            throw new NotFoundException(MOVIE_NOTFOUND);
         }
         return movieDTO;
     }

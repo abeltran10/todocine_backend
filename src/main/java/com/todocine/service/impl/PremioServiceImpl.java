@@ -4,7 +4,7 @@ import com.todocine.dao.GanadorDAO;
 import com.todocine.dao.PremioDAO;
 import com.todocine.dto.response.PremioDTO;
 import com.todocine.entities.Premio;
-import com.todocine.exceptions.NotFoudException;
+import com.abeltran.exceptions.NotFoundException;
 import com.todocine.service.PremioService;
 import com.todocine.utils.mapper.PremioMapper;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -32,7 +32,7 @@ public class PremioServiceImpl implements PremioService {
 
     @Override
     public PremioDTO getPremioById(Long id) {
-        Premio premio = premioDAO.findById(id).orElseThrow(() -> new NotFoudException(PREMIO_NOTFOUND));
+        Premio premio = premioDAO.findById(id).orElseThrow(() -> new NotFoundException(PREMIO_NOTFOUND));
 
         List<Integer> anyos = ganadorDAO.findAnyosByPremioId(id);
 

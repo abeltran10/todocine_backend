@@ -11,9 +11,7 @@ import com.todocine.entities.Usuario;
 import com.todocine.entities.ValoracionLista;
 import com.todocine.entities.ValoracionListaId;
 import com.todocine.enums.TipoActividad;
-import com.todocine.exceptions.BadRequestException;
-import com.todocine.exceptions.ForbiddenException;
-import com.todocine.exceptions.NotFoudException;
+import com.abeltran.exceptions.*;
 import com.todocine.service.ActividadService;
 import com.todocine.service.ValoracionListaService;
 import com.todocine.utils.mapper.ValoracionMapper;
@@ -54,7 +52,7 @@ public class ValoracionListaServiceImpl extends BaseServiceImpl implements Valor
 
         if (usuario != null && getCurrentUsername().equals(usuario.getUsername())) {
 
-            Lista lista = listaDAO.findById(valoracionListaReqDTO.getListaId()).orElseThrow(() -> new NotFoudException(LISTA_NOT_FOUND));
+            Lista lista = listaDAO.findById(valoracionListaReqDTO.getListaId()).orElseThrow(() -> new NotFoundException(LISTA_NOT_FOUND));
 
             ValoracionListaId id = new ValoracionListaId(usuario, lista);
             valoracionLista = valoracionListaDAO.findById(id).orElse(null);
@@ -81,7 +79,7 @@ public class ValoracionListaServiceImpl extends BaseServiceImpl implements Valor
 
     @Override
     public List<ValoracionListaDTO> getListaValoraciones(Long listaId) {
-        Lista lista = listaDAO.findById(listaId).orElseThrow(() -> new NotFoudException(LISTA_NOT_FOUND));
+        Lista lista = listaDAO.findById(listaId).orElseThrow(() -> new NotFoundException(LISTA_NOT_FOUND));
 
         if (!getCurrentUsername().equals(lista.getUsuario().getUsername()) && !"S".equals(lista.getPublica()))
             throw new ForbiddenException(USER_FORBIDDEN);

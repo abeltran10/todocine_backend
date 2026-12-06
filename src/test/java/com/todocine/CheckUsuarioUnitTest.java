@@ -4,7 +4,7 @@ import com.todocine.dao.UsuarioDAO;
 import com.todocine.dto.request.UsuarioReqDTO;
 import com.todocine.dto.response.UsuarioDTO;
 import com.todocine.entities.Usuario;
-import com.todocine.exceptions.ConflictException;
+import com.abeltran.exceptions.ConflictException;
 import com.todocine.service.impl.UsuarioServiceImpl;
 import com.todocine.utils.mapper.UserMapper;
 import org.junit.jupiter.api.BeforeAll;
