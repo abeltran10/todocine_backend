@@ -6,9 +6,7 @@ import com.todocine.dto.response.GanadorDTO;
 import com.todocine.dto.response.MovieDTO;
 import com.todocine.dto.response.Paginator;
 import com.todocine.entities.*;
-import com.todocine.exceptions.BadGatewayException;
-import com.todocine.exceptions.ConflictException;
-import com.todocine.exceptions.NotFoudException;
+import com.abeltran.exceptions.*;
 import com.todocine.service.GanadorService;
 import com.todocine.service.TMDBService;
 import com.todocine.utils.mapper.GanadorMapper;
@@ -94,7 +92,7 @@ public class GanadorServiceImpl implements GanadorService {
             categoriaPremio = categoriaPremioDAO.findById(categoriaPremioId).orElse(null);
 
             if (categoriaPremio == null) {
-                throw new NotFoudException(PREMIO_NOTFOUND);
+                throw new NotFoundException(PREMIO_NOTFOUND);
             }
 
             movie = movieDAO.findById(ganadorReqDTO.getMovieId()).orElse(null);
@@ -104,7 +102,7 @@ public class GanadorServiceImpl implements GanadorService {
                     movieDTO = tmdbService.getMovieById(ganadorReqDTO.getMovieId());
 
                     if (movieDTO == null)
-                        throw new NotFoudException(MOVIE_NOTFOUND);
+                        throw new NotFoundException(MOVIE_NOTFOUND);
 
                     movie = MovieMapper.toEntity(movieDTO);
 

@@ -3,7 +3,7 @@ package com.todocine.service.impl;
 import com.todocine.dao.CategoriaPremioDAO;
 import com.todocine.dto.response.CategoriaDTO;
 import com.todocine.entities.CategoriaPremio;
-import com.todocine.exceptions.NotFoudException;
+import com.abeltran.exceptions.NotFoundException;
 import com.todocine.service.CategoriaPremioService;
 import com.todocine.utils.mapper.CategoriaMapper;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -25,7 +25,7 @@ public class CategoriaPremioServiceImpl implements CategoriaPremioService {
         List<CategoriaPremio> categoriasPremio = categoriaPremioDAO.findById_Premio_Id(premioId);
 
         if (categoriasPremio.isEmpty())
-            throw new NotFoudException(PREMIO_NOTFOUND);
+            throw new NotFoundException(PREMIO_NOTFOUND);
 
         return categoriasPremio.stream().map(cp -> CategoriaMapper.toDTO(cp.getId().getCategoria())).toList();
     }

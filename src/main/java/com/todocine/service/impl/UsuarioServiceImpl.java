@@ -6,10 +6,7 @@ import com.todocine.dao.UsuarioDAO;
 import com.todocine.dto.request.UsuarioReqDTO;
 import com.todocine.dto.response.UsuarioDTO;
 import com.todocine.entities.Usuario;
-import com.todocine.exceptions.BadRequestException;
-import com.todocine.exceptions.ConflictException;
-import com.todocine.exceptions.ForbiddenException;
-import com.todocine.exceptions.NotFoudException;
+import com.abeltran.exceptions.*;
 import com.todocine.service.UsuarioService;
 import com.todocine.utils.mapper.UserMapper;
 import org.slf4j.Logger;
@@ -114,7 +111,7 @@ public class UsuarioServiceImpl extends BaseServiceImpl implements UsuarioServic
 
                 return UserMapper.toDTO(usuario);
             } catch (NoSuchElementException ex) {
-                throw new NotFoudException(USER_NOTFOUND);
+                throw new NotFoundException(USER_NOTFOUND);
             }
 
         } else {
@@ -127,7 +124,7 @@ public class UsuarioServiceImpl extends BaseServiceImpl implements UsuarioServic
     @Override
     public UsuarioDTO getUsuarioById(String username) {
         if (getCurrentUsername().equals(username)) {
-            Usuario usuario = usuarioDAO.findById(username).orElseThrow(() -> new NotFoudException(USER_NOTFOUND));
+            Usuario usuario = usuarioDAO.findById(username).orElseThrow(() -> new NotFoundException(USER_NOTFOUND));
             return UserMapper.toDTO(usuario);
         } else {
             throw new ForbiddenException(USER_FORBIDDEN);
