@@ -10,7 +10,7 @@ import com.todocine.dto.response.MovieDTO;
 import com.todocine.entities.*;
 import com.todocine.enums.TipoActividad;
 import com.todocine.enums.TipoVoto;
-import com.todocine.exceptions.*;
+import com.abeltran.exceptions.*;
 import com.todocine.service.ActividadService;
 import com.todocine.service.ComentarioService;
 import com.todocine.service.TMDBService;
@@ -88,7 +88,7 @@ public class ComentarioServiceImpl extends BaseServiceImpl implements Comentario
                 MovieDTO movieDTO = tmdbService.getMovieById(comentarioReqDTO.getMovieId());
 
                 if (movieDTO == null) {
-                    throw new NotFoudException(Constants.MOVIE_NOTFOUND);
+                    throw new NotFoundException(Constants.MOVIE_NOTFOUND);
                 }
 
                 movie = movieDAO.save(MovieMapper.toEntity(movieDTO));
@@ -101,7 +101,7 @@ public class ComentarioServiceImpl extends BaseServiceImpl implements Comentario
 
         if (comentarioReqDTO.getParentId() != null) {
             parent = comentarioDAO.findById(comentarioReqDTO.getParentId())
-                    .orElseThrow(() -> new NotFoudException(PARENT_COMMENT_NOTEXISTS));
+                    .orElseThrow(() -> new NotFoundException(PARENT_COMMENT_NOTEXISTS));
 
             if (!parent.getMovie().getId().equals(comentarioReqDTO.getMovieId())) {
                 throw new BadRequestException(COMMENT_WRONG_THREAD);
@@ -135,7 +135,7 @@ public class ComentarioServiceImpl extends BaseServiceImpl implements Comentario
     }
 
     private ComentarioDTO updateComentario(ComentarioReqDTO comentarioReqDTO) {
-        Comentario comentario = comentarioDAO.findById(comentarioReqDTO.getId()).orElseThrow(() -> new NotFoudException(COMMENT_NOTEXISTS));
+        Comentario comentario = comentarioDAO.findById(comentarioReqDTO.getId()).orElseThrow(() -> new NotFoundException(COMMENT_NOTEXISTS));
 
         if (!getCurrentUsername().equals(comentario.getUsuario().getUsername()))
             throw new ForbiddenException(Constants.USER_FORBIDDEN);
@@ -166,7 +166,7 @@ public class ComentarioServiceImpl extends BaseServiceImpl implements Comentario
         }
 
         Comentario comentario = comentarioDAO.findById(votoComentarioDTO.getComentarioId())
-                .orElseThrow(() -> new NotFoudException(COMMENT_NOTEXISTS));
+                .orElseThrow(() -> new NotFoundException(COMMENT_NOTEXISTS));
 
         TipoVoto nuevoTipo = TipoVoto.LIKE.getValue() == votoComentarioDTO.getVoto()
                 ? TipoVoto.LIKE
@@ -198,7 +198,7 @@ public class ComentarioServiceImpl extends BaseServiceImpl implements Comentario
     @Override
     @Transactional
     public void deleteComenatario(Long comentarioId) {
-        Comentario comentario = comentarioDAO.findById(comentarioId).orElseThrow(() -> new NotFoudException(COMMENT_NOTEXISTS));
+        Comentario comentario = comentarioDAO.findById(comentarioId).orElseThrow(() -> new NotFoundException(COMMENT_NOTEXISTS));
 
         if (!getCurrentUsername().equals(comentario.getUsuario().getUsername()))
             throw new ForbiddenException(USER_FORBIDDEN);

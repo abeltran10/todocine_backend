@@ -5,17 +5,13 @@ import com.abeltran.service.impl.BaseServiceImpl;
 import com.todocine.dao.ComentarioDAO;
 import com.todocine.dao.MovieDAO;
 import com.todocine.dao.UsuarioMovieDAO;
-import com.todocine.dto.response.ComentarioDTO;
 import com.todocine.dto.response.MovieDTO;
 import com.todocine.dto.response.MovieDetailDTO;
 import com.todocine.dto.response.Paginator;
 import com.todocine.entities.*;
-import com.todocine.exceptions.BadGatewayException;
-import com.todocine.exceptions.BadRequestException;
-import com.todocine.exceptions.NotFoudException;
+import com.abeltran.exceptions.*;
 import com.todocine.service.MovieService;
 import com.todocine.service.TMDBService;
-import com.todocine.utils.mapper.ComentarioMapper;
 import com.todocine.utils.mapper.MovieMapper;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -79,7 +75,7 @@ public class MovieServiceImpl extends BaseServiceImpl implements MovieService {
                 return new MovieDetailDTO(movieDTO, favorito, voto, vista);
 
             } else {
-                throw new NotFoudException(MOVIE_NOTFOUND);
+                throw new NotFoundException(MOVIE_NOTFOUND);
             }
         } catch (IOException ex) {
             throw new BadGatewayException(TMDB_ERROR);

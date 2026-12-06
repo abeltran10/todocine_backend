@@ -13,10 +13,7 @@ import com.todocine.entities.Lista;
 import com.todocine.entities.Movie;
 import com.todocine.entities.Usuario;
 import com.todocine.enums.TipoActividad;
-import com.todocine.exceptions.BadGatewayException;
-import com.todocine.exceptions.BadRequestException;
-import com.todocine.exceptions.ForbiddenException;
-import com.todocine.exceptions.NotFoudException;
+import com.abeltran.exceptions.*;
 import com.todocine.service.ActividadService;
 import com.todocine.service.ListaService;
 import com.todocine.service.TMDBService;
@@ -84,7 +81,7 @@ public class ListaServiceImpl extends BaseServiceImpl implements ListaService {
     public ListaDTO getListaById(Long id) {
 
         Lista lista = listaDAO.findById(id)
-                .orElseThrow(() -> new NotFoudException(LISTA_NOT_FOUND));
+                .orElseThrow(() -> new NotFoundException(LISTA_NOT_FOUND));
 
         Usuario usuario = lista.getUsuario();
 
@@ -135,7 +132,7 @@ public class ListaServiceImpl extends BaseServiceImpl implements ListaService {
         }
 
         Lista listaExistente = listaDAO.findById(id)
-                .orElseThrow(() -> new NotFoudException(LISTA_NOT_FOUND));
+                .orElseThrow(() -> new NotFoundException(LISTA_NOT_FOUND));
 
         TipoActividad tipoActividad = getTipoActividad(listaExistente, listaDTO);
         String detalleExtra = buildDetalleExtra(listaExistente, listaDTO, tipoActividad);
@@ -178,7 +175,7 @@ public class ListaServiceImpl extends BaseServiceImpl implements ListaService {
     @Transactional
     public void deleteLista(Long id) {
         Lista lista = listaDAO.findById(id)
-                .orElseThrow(() -> new NotFoudException(LISTA_NOT_FOUND));
+                .orElseThrow(() -> new NotFoundException(LISTA_NOT_FOUND));
 
         if (!lista.getUsuario().getUsername().equals(getCurrentUsername()))
             throw new ForbiddenException(USER_FORBIDDEN);
@@ -194,7 +191,7 @@ public class ListaServiceImpl extends BaseServiceImpl implements ListaService {
     public MovieListaDTO addMovieToList(Long listaId, Long movieId) {
 
         Lista lista = listaDAO.findById(listaId)
-                .orElseThrow(() -> new NotFoudException(LISTA_NOT_FOUND));
+                .orElseThrow(() -> new NotFoundException(LISTA_NOT_FOUND));
 
         if (getCurrentUsername().equals(lista.getUsuario().getUsername())) {
             Movie movie = movieDAO.findById(movieId).orElse(null);
@@ -204,7 +201,7 @@ public class ListaServiceImpl extends BaseServiceImpl implements ListaService {
                     MovieDTO movieDTO = tmdbService.getMovieById(movieId);
 
                     if (movieDTO.getId() == null) {
-                        throw new NotFoudException(MOVIE_NOTFOUND);
+                        throw new NotFoundException(MOVIE_NOTFOUND);
                     }
 
                     movie = movieDAO.save(MovieMapper.toEntity(movieDTO));
@@ -235,13 +232,13 @@ public class ListaServiceImpl extends BaseServiceImpl implements ListaService {
     @Transactional
     public void deleteMovieFromList(Long listaId, Long movieId) {
         Lista lista = listaDAO.findById(listaId)
-                .orElseThrow(() -> new NotFoudException(LISTA_NOT_FOUND));
+                .orElseThrow(() -> new NotFoundException(LISTA_NOT_FOUND));
 
         if (getCurrentUsername().equals(lista.getUsuario().getUsername())) {
             Movie movie = lista.getMovies().stream().filter(m -> m.getId().equals(movieId)).findFirst().orElse(null);
 
             if (movie != null) lista.getMovies().remove(movie);
-            else throw new NotFoudException(MOVIE_NOTFOUND);
+            else throw new NotFoundException(MOVIE_NOTFOUND);
 
             actividadService.guardarActividad(lista.getUsuario(), TipoActividad.MOVIE_LISTA, lista.getId(), movie.getTitle(),
                     movie.getPosterPath(), "Pelicula eliminada de la lista " + lista.getNombre());
@@ -280,7 +277,7 @@ public class ListaServiceImpl extends BaseServiceImpl implements ListaService {
         List<MovieListaDTO> movieListaDTOS = new ArrayList<>();
 
         Lista lista = listaDAO.findById(listaId)
-                .orElseThrow(() -> new NotFoudException(LISTA_NOT_FOUND));
+                .orElseThrow(() -> new NotFoundException(LISTA_NOT_FOUND));
 
         if (getCurrentUsername().equals(lista.getUsuario().getUsername()) || "S".equals(lista.getPublica())) {
 
