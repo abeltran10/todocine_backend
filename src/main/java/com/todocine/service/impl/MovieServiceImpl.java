@@ -1,6 +1,7 @@
 package com.todocine.service.impl;
 
 
+import com.abeltran.service.impl.BaseServiceImpl;
 import com.todocine.dao.ComentarioDAO;
 import com.todocine.dao.MovieDAO;
 import com.todocine.dao.UsuarioMovieDAO;
@@ -70,8 +71,8 @@ public class MovieServiceImpl extends BaseServiceImpl implements MovieService {
                 UsuarioMovie usuarioMovie = usuarioMovieDAO.findById(userMovieId).orElse(null);
 
                 if (usuarioMovie != null) {
-                    favorito = usuarioMovie.getFavoritos().equals("S");
-                    vista = usuarioMovie.getVista().equals("S");
+                    favorito = usuarioMovie.getFavoritos();
+                    vista = usuarioMovie.getVista();
                     voto = usuarioMovie.getVoto();
                 }
 

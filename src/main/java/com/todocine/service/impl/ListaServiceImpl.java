@@ -1,5 +1,6 @@
 package com.todocine.service.impl;
 
+import com.abeltran.service.impl.BaseServiceImpl;
 import com.todocine.dao.ListaDAO;
 import com.todocine.dao.MovieDAO;
 import com.todocine.dao.UsuarioDAO;
@@ -111,7 +112,7 @@ public class ListaServiceImpl extends BaseServiceImpl implements ListaService {
         lista.setNombre(listaDTO.getNombre());
         lista.setDescripcion(listaDTO.getDescripcion());
         lista.setUsuario(usuario);
-        lista.setPublica("N");
+        lista.setPublica(false);
 
         listaDAO.save(lista);
 
@@ -141,7 +142,7 @@ public class ListaServiceImpl extends BaseServiceImpl implements ListaService {
 
         listaExistente.setNombre(listaDTO.getNombre());
         listaExistente.setDescripcion(listaDTO.getDescripcion());
-        listaExistente.setPublica(listaDTO.getPublica() != null && listaDTO.getPublica() ? "S" : "N");
+        listaExistente.setPublica(listaDTO.getPublica() != null && listaDTO.getPublica());
 
         listaDAO.save(listaExistente);
 
@@ -256,7 +257,7 @@ public class ListaServiceImpl extends BaseServiceImpl implements ListaService {
         Paginator<ListaDTO> paginator = new Paginator<>();
 
         Pageable pageable = PageRequest.of(page - 1, LISTAS_PAGE_SIZE);
-        Page<Lista> listasPage = listaDAO.findByPublica("S", pageable);
+        Page<Lista> listasPage = listaDAO.findByPublica(true, pageable);
 
         if (listasPage.hasContent()) {
             List<ListaDTO> results = listasPage.getContent().stream()

@@ -6,12 +6,7 @@ import jakarta.persistence.*;
 import java.util.Objects;
 
 @Entity
-@Table(
-        name = "VOTOCOMENTARIO",
-        uniqueConstraints = {
-                @UniqueConstraint(columnNames = {"comentario", "usuario"}) // Un usuario solo vota 1 vez por comentario
-        }
-)
+@Table(name = "VOTOCOMENTARIO")
 public class VotoComentario {
 
     @EmbeddedId

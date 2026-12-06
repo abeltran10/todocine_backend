@@ -1,5 +1,6 @@
 package com.todocine.dao.impl;
 
+import com.abeltran.repository.impl.BaseRepoImpl;
 import com.querydsl.jpa.JPQLTemplates;
 import com.querydsl.jpa.impl.JPAQuery;
 import com.querydsl.jpa.impl.JPAQueryFactory;
