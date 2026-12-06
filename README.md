@@ -23,7 +23,7 @@ To maintain configurations shared across multiple projects, as well as core serv
 <dependency>
   <groupId>com.abeltran</groupId>
   <artifactId>commons</artifactId>
-  <version>4.0-SNAPSHOT</version>
+  <version>4.1-SNAPSHOT</version>
 </dependency>
 
 ```
