@@ -2,10 +2,26 @@
 FROM maven:3.9.6-eclipse-temurin-17 AS build
 WORKDIR /app
 
+# Variables de entorno configuradas en Render para autenticar en GitHub Packages
+ARG GITHUB_USERNAME
+ARG GITHUB_TOKEN
+
+# Configurar Maven para descargar dependencias desde GitHub Packages
+RUN mkdir -p /root/.m2 && printf '%s\n' \
+  '<settings>' \
+  '  <servers>' \
+  '    <server>' \
+  '      <id>github</id>' \
+  "      <username>${GITHUB_USERNAME}</username>" \
+  "      <password>${GITHUB_TOKEN}</password>" \
+  '    </server>' \
+  '  </servers>' \
+  '</settings>' > /root/.m2/settings.xml
+
 # Copiar el archivo de configuración de dependencias
 COPY pom.xml .
 
-# Descargar las dependencias (se queda en caché si no cambia el pom.xml)
+# Descargar las dependencias (se queda en caché si no cambia el pom.xml y el settings.xml)
 RUN mvn dependency:go-offline -B
 
 # Copiar el código fuente del proyecto
