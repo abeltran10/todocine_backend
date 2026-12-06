@@ -23,16 +23,16 @@ To maintain configurations shared across multiple projects, as well as core serv
 <dependency>
   <groupId>com.abeltran</groupId>
   <artifactId>commons</artifactId>
-  <version>3.8-SNAPSHOT</version>
+  <version>4.0-SNAPSHOT</version>
 </dependency>
 
 ```
 
 
 ## Last release
-- [v8.1.0](https://github.com/abeltran10/todocine_backend/releases/tag/v8.1.0)
+- [v8.1.1](https://github.com/abeltran10/todocine_backend/releases/tag/v8.1.1)
 
-## Version: v8.1.0
+## Version: v8.1.1
 
 ### Available authorizations
 #### BearerAuth (HTTP, bearer)
