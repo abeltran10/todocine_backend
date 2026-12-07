@@ -39,7 +39,7 @@ public class ComentarioController {
 
     @PostMapping
     public ResponseEntity<ComentarioDTO> guardarComentario(@Valid @RequestBody ComentarioReqDTO comentarioReqDTO) {
-        return new ResponseEntity<>(comentarioService.insertarComentario(comentarioReqDTO), HttpStatus.OK);
+        return new ResponseEntity<>(comentarioService.insertarComentario(comentarioReqDTO), HttpStatus.CREATED);
     }
 
     @PutMapping("/{id}")
