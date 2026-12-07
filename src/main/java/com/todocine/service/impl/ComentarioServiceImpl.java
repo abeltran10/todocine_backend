@@ -47,14 +47,33 @@ public class ComentarioServiceImpl extends BaseServiceImpl implements Comentario
     @Override
     @Transactional(readOnly = true)
     public List<ComentarioDTO> getComentariosByMovie(Long id) {
-        return comentarioDAO.findByMovieIdAndParentIsNullOrderByFechaCreacionDesc(id)
+        MovieDTO movieDTO = null;
+        Movie movie = movieDAO.findById(id).orElse(null);
+
+        if (movie == null) {
+            try {
+                movieDTO = tmdbService.getMovieById(id);
+
+                if (movieDTO != null)
+                    movie = MovieMapper.toEntity(movieDTO);
+                else
+                    throw new NotFoundException(MOVIE_NOTFOUND);
+            } catch (IOException ex) {
+                throw new BadGatewayException(TMDB_ERROR);
+            }
+        }
+
+        return comentarioDAO.findByMovieIdAndParentIsNullOrderByFechaCreacionDesc(movie.getId())
                 .stream().map(ComentarioMapper::toDTO).toList();
     }
 
     @Override
     @Transactional(readOnly = true)
     public List<ComentarioDTO> getComentarioReplies(Long id) {
-        return comentarioDAO.findByParentIdOrderByFechaCreacionDesc(id).stream().map(ComentarioMapper::toDTO).toList();
+        Comentario comentario = comentarioDAO.findById(id).orElseThrow(() -> new NotFoundException(COMMENT_NOTEXISTS));
+
+        return comentarioDAO.findByParentIdOrderByFechaCreacionDesc(comentario.getId()).stream()
+                .map(ComentarioMapper::toDTO).toList();
     }
 
     @Override

@@ -724,6 +724,11 @@ paths:
                   $ref: '#/components/schemas/ComentarioDTO'
         '400':
           $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '502':
+          $ref: '#/components/responses/BadGateway'
+
     put:
       tags: ["Comments of the movie"]
       summary: "Post or update a comment or a response"
@@ -780,6 +785,8 @@ paths:
                   $ref: '#/components/schemas/ComentarioDTO'
         '400':
           $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
 
   /comentarios/{id}/votos:
     parameters:

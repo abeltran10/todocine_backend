@@ -642,6 +642,8 @@ Updates or posts an opinion about the list
 | ---- | ----------- | ------ |
 | 200 | List of root comments of the movie | **application/json**: [ [ComentarioDTO](#comentariodto) ]<br> |
 | 400 | Invalid data. |  |
+| 404 | Not found. |  |
+| 502 | External server error. |  |
 
 ##### Security
 
@@ -698,6 +700,7 @@ Updates or posts an opinion about the list
 | ---- | ----------- | ------ |
 | 200 | List of responses to a comment | **application/json**: [ [ComentarioDTO](#comentariodto) ]<br> |
 | 400 | Invalid data. |  |
+| 404 | Not found. |  |
 
 ##### Security
 
