@@ -729,8 +729,9 @@ paths:
         '502':
           $ref: '#/components/responses/BadGateway'
 
-    put:
-      tags: ["Comments of the movie"]
+  /comentarios:
+    post:
+      tags: [ "Comments of the movie" ]
       summary: "Post or update a comment or a response"
       description: "Post or update a comment or a response"
       security:
@@ -743,7 +744,7 @@ paths:
               $ref: '#/components/schemas/ComentarioReqDTO'
       responses:
         '200':
-          description: "Comment saved or updated successfully"
+          description: "Comment saved uccessfully"
           content:
             application/json:
               schema:
@@ -757,7 +758,43 @@ paths:
         '502':
           $ref: '#/components/responses/BadGateway'
         '409':
-            $ref: '#/components/responses/Conflict'
+          $ref: '#/components/responses/Conflict'
+
+  /comentarios/{id}:
+    parameters:
+      - name: "id"
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+        description: "Unique identifier of the comment"
+
+    put:
+      tags: [ "Comments of the movie" ]
+      summary: "Update a comment or a response"
+      description: "Update a comment or a response"
+      security:
+        - BearerAuth: [ ]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ComentarioReqDTO'
+      responses:
+        '200':
+          description: "Comment updated successfully"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ComentarioDTO'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
 
   /comentarios/{id}/replies:
     parameters:

@@ -651,14 +651,10 @@ Updates or posts an opinion about the list
 | --------------- | ------ |
 | BearerAuth |  |
 
-### [PUT] /movies/{id}/comentarios
+---
+
+### [POST] /comentarios
 **Post or update a comment or a response**
-
-#### Parameters
-
-| Name | Located in | Description | Required | Schema |
-| ---- | ---------- | ----------- | -------- | ------ |
-| id | path | Unique identifier of the movie | Yes | long |
 
 #### Request Body
 
@@ -670,7 +666,7 @@ Updates or posts an opinion about the list
 
 | Code | Description | Schema |
 | ---- | ----------- | ------ |
-| 200 | Comment saved or updated successfully | **application/json**: [ComentarioDTO](#comentariodto)<br> |
+| 200 | Comment saved successfully | **application/json**: [ComentarioDTO](#comentariodto)<br> |
 | 400 | Invalid data. |  |
 | 403 | Access denied. |  |
 | 404 | Not found. |  |
@@ -683,7 +679,63 @@ Updates or posts an opinion about the list
 | --------------- | ------ |
 | BearerAuth |  |
 
----
+### [PUT] /comentarios/{id}
+**Update a comment or a response**
+
+#### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ------ |
+| id | path | Unique identifier of the comment | Yes | long |
+
+#### Request Body
+
+| Required | Schema |
+| -------- | ------ |
+|  Yes | **application/json**: [ComentarioReqDTO](#comentarioreqdto)<br> |
+
+#### Responses
+
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 200 | Comment updated successfully | **application/json**: [ComentarioDTO](#comentariodto)<br> |
+| 400 | Invalid data. |  |
+| 403 | Access denied. |  |
+| 404 | Not found. |  |
+
+##### Security
+
+| Security Schema | Scopes |
+| --------------- | ------ |
+| BearerAuth |  |
+
+
+### [DELETE] /comentarios/{comentarioId}
+**Delete a comment**
+
+Delete a comment by comment ID
+
+#### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ------ |
+| comentarioId | path | Unique identifier of the comment | Yes | long |
+
+#### Responses
+
+| Code | Description |
+| ---- | ----------- |
+| 204 | Comment removed successfully |
+| 400 | Invalid data. |
+| 403 | Access denied. |
+| 404 | Not found. |
+
+##### Security
+
+| Security Schema | Scopes |
+| --------------- | ------ |
+| BearerAuth |  |
+
 
 ### [GET] /comentarios/{id}/replies
 **Get responses to a comment**
@@ -707,8 +759,6 @@ Updates or posts an opinion about the list
 | Security Schema | Scopes |
 | --------------- | ------ |
 | BearerAuth |  |
-
----
 
 ### [PUT] /comentarios/{id}/votos
 **Like or Dislike**
@@ -735,34 +785,6 @@ Like or dislike the comment
 | 400 | Invalid data. |  |
 | 403 | Access denied. |  |
 | 404 | Not found. |  |
-
-##### Security
-
-| Security Schema | Scopes |
-| --------------- | ------ |
-| BearerAuth |  |
-
----
-
-### [DELETE] /comentarios/{comentarioId}
-**Delete a comment**
-
-Delete a comment by comment ID
-
-#### Parameters
-
-| Name | Located in | Description | Required | Schema |
-| ---- | ---------- | ----------- | -------- | ------ |
-| comentarioId | path | Unique identifier of the comment | Yes | long |
-
-#### Responses
-
-| Code | Description |
-| ---- | ----------- |
-| 204 | Comment removed successfully |
-| 400 | Invalid data. |
-| 403 | Access denied. |
-| 404 | Not found. |
 
 ##### Security
 
