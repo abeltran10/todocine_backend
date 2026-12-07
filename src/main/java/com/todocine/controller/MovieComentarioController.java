@@ -28,11 +28,6 @@ public class MovieComentarioController {
 
     }
 
-    @PutMapping
-    public ResponseEntity<ComentarioDTO> guardarComentario(@NotNull @PathVariable("id") Long id,
-                                                           @Valid @RequestBody ComentarioReqDTO comentarioReqDTO) {
-        return new ResponseEntity<>(comentarioService.guardarComentario(id, comentarioReqDTO), HttpStatus.OK);
 
-    }
 
 }

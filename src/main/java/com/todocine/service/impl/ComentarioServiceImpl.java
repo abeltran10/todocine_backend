@@ -68,45 +68,16 @@ public class ComentarioServiceImpl extends BaseServiceImpl implements Comentario
 
     @Override
     @Transactional
-    public ComentarioDTO guardarComentario(Long movieId, ComentarioReqDTO comentarioReqDTO) {
-        ComentarioDTO comentarioDTO = null;
-
-        if (!movieId.equals(comentarioReqDTO.getMovieId())) {
-            throw new BadRequestException(ID_NOT_MATCH);
-        }
-
-        if (!getCurrentUsername().equals(comentarioReqDTO.getUsername())) {
-            throw new ForbiddenException(Constants.USER_FORBIDDEN);
-        }
-
-        if (comentarioReqDTO.getId() == null) {
-            comentarioDTO = insertarComentario(comentarioReqDTO);
-        } else {
-            comentarioDTO = updateComentario(comentarioReqDTO);
-        }
-
-        return comentarioDTO;
-    }
-
-
-    private ComentarioDTO insertarComentario(ComentarioReqDTO comentarioReqDTO) {
-        Movie movie = movieDAO.findById(comentarioReqDTO.getMovieId()).orElse(null);
-
-        if (movie == null) {
-            try {
-                MovieDTO movieDTO = tmdbService.getMovieById(comentarioReqDTO.getMovieId());
-
-                if (movieDTO == null) {
-                    throw new NotFoundException(Constants.MOVIE_NOTFOUND);
-                }
-
-                movie = movieDAO.save(MovieMapper.toEntity(movieDTO));
-            } catch (IOException ex) {
-                throw new BadGatewayException(Constants.TMDB_ERROR);
-            }
-        }
-
+    public ComentarioDTO insertarComentario(ComentarioReqDTO comentarioReqDTO) {
         Comentario parent = null;
+
+        if (!getCurrentUsername().equals(comentarioReqDTO.getUsername()))
+            throw new ForbiddenException(USER_FORBIDDEN);
+
+        Movie movie = getMovie(comentarioReqDTO.getMovieId());
+
+        if (movie == null)
+                throw new NotFoundException(MOVIE_NOTFOUND);
 
         if (comentarioReqDTO.getParentId() != null) {
             parent = comentarioDAO.findById(comentarioReqDTO.getParentId())
@@ -115,7 +86,6 @@ public class ComentarioServiceImpl extends BaseServiceImpl implements Comentario
             if (!parent.getMovie().getId().equals(comentarioReqDTO.getMovieId())) {
                 throw new BadRequestException(COMMENT_WRONG_THREAD);
             }
-
         }
 
         if ((comentarioReqDTO.getParentId() == null
@@ -143,7 +113,13 @@ public class ComentarioServiceImpl extends BaseServiceImpl implements Comentario
 
     }
 
-    private ComentarioDTO updateComentario(ComentarioReqDTO comentarioReqDTO) {
+    @Override
+    @Transactional
+    public ComentarioDTO updateComentario(Long comentarioId, ComentarioReqDTO comentarioReqDTO) {
+        if (!comentarioId.equals(comentarioReqDTO.getId())) {
+            throw new BadRequestException(ID_NOT_MATCH);
+        }
+
         Comentario comentario = comentarioDAO.findById(comentarioReqDTO.getId()).orElseThrow(() -> new NotFoundException(COMMENT_NOTEXISTS));
 
         if (!getCurrentUsername().equals(comentario.getUsuario().getUsername()))
