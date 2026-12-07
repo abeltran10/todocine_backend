@@ -1,6 +1,7 @@
 package com.todocine.controller;
 
 import com.todocine.dto.VotoComentarioDTO;
+import com.todocine.dto.request.ComentarioReqDTO;
 import com.todocine.dto.response.ComentarioDTO;
 import com.todocine.service.ComentarioService;
 import jakarta.validation.Valid;
@@ -34,6 +35,18 @@ public class ComentarioController {
     public ResponseEntity<ComentarioDTO> votarComentario(@NotNull @PathVariable("id") Long id,
                                                           @Valid @RequestBody VotoComentarioDTO votoComentarioDTO) {
         return new ResponseEntity<>(comentarioService.votarComentario(id, votoComentarioDTO), HttpStatus.OK);
+    }
+
+    @PostMapping
+    public ResponseEntity<ComentarioDTO> guardarComentario(@Valid @RequestBody ComentarioReqDTO comentarioReqDTO) {
+        return new ResponseEntity<>(comentarioService.insertarComentario(comentarioReqDTO), HttpStatus.CREATED);
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<ComentarioDTO> updateComentario(@NotNull @PathVariable("id") Long id,
+                                                           @Valid @RequestBody ComentarioReqDTO comentarioReqDTO) {
+        return new ResponseEntity<>(comentarioService.updateComentario(id, comentarioReqDTO), HttpStatus.OK);
+
     }
 
     @DeleteMapping("/{comentarioId}")
