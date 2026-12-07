@@ -47,20 +47,10 @@ public class ComentarioServiceImpl extends BaseServiceImpl implements Comentario
     @Override
     @Transactional(readOnly = true)
     public List<ComentarioDTO> getComentariosByMovie(Long id) {
-        MovieDTO movieDTO = null;
-        Movie movie = movieDAO.findById(id).orElse(null);
+        Movie movie = getMovie(id);
 
         if (movie == null) {
-            try {
-                movieDTO = tmdbService.getMovieById(id);
-
-                if (movieDTO != null)
-                    movie = MovieMapper.toEntity(movieDTO);
-                else
-                    throw new NotFoundException(MOVIE_NOTFOUND);
-            } catch (IOException ex) {
-                throw new BadGatewayException(TMDB_ERROR);
-            }
+            throw new NotFoundException(MOVIE_NOTFOUND);
         }
 
         return comentarioDAO.findByMovieIdAndParentIsNullOrderByFechaCreacionDesc(movie.getId())
@@ -227,6 +217,19 @@ public class ComentarioServiceImpl extends BaseServiceImpl implements Comentario
                 "Comentario eliminado " + comentario.getContenido());
 
         comentarioDAO.delete(comentario);
+    }
+
+    private Movie getMovie(Long movieId) {
+        return movieDAO.findById(movieId)
+                .orElseGet(() -> {
+                    try {
+                        MovieDTO movieDTO = tmdbService.getMovieById(movieId);
+
+                        return movieDTO != null ? MovieMapper.toEntity(movieDTO) : null;
+                    } catch (IOException e) {
+                        throw new BadGatewayException(TMDB_ERROR);
+                    }
+                });
     }
 
 
