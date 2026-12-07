@@ -54,7 +54,10 @@ public class ComentarioServiceImpl extends BaseServiceImpl implements Comentario
     @Override
     @Transactional(readOnly = true)
     public List<ComentarioDTO> getComentarioReplies(Long id) {
-        return comentarioDAO.findByParentIdOrderByFechaCreacionDesc(id).stream().map(ComentarioMapper::toDTO).toList();
+        Comentario comentario = comentarioDAO.findById(id).orElseThrow(() -> new NotFoundException(COMMENT_NOTEXISTS));
+
+        return comentarioDAO.findByParentIdOrderByFechaCreacionDesc(comentario.getId()).stream()
+                .map(ComentarioMapper::toDTO).toList();
     }
 
     @Override
