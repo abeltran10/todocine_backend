@@ -22,7 +22,6 @@ package "Services (Interfaces)" {
     interface UsuarioMovieService
     interface ListaService
     interface ValoracionListaService
-    interface CaptchaService
     interface ComentarioService
     interface ActividadService
 }
@@ -37,7 +36,6 @@ package "Service Implementations" {
     class UsuarioMovieServiceImpl
     class ListaServiceImpl
     class ValoracionListaServiceImpl
-    class CaptchaServiceImpl
     class ComentarioServiceImpl
     class ActividadServiceImpl
 }
@@ -113,8 +111,6 @@ ListaRepoImpl ..|> ListaRepo
 
 UsuarioMovieDAO --|> UsuarioMovieRepo
 ListaDAO --|> ListaRepo
-
-CaptchaServiceImpl ..|> CaptchaService
 
 ComentarioServiceImpl ..|> ComentarioService
 
@@ -215,7 +211,6 @@ MovieServiceImpl --> TMDBService : uses
 UsuarioMovieServiceImpl --> TMDBService : uses
 ListaServiceImpl --> TMDBService: uses
 ListaServiceImpl --> ActividadService: uses
-UsuarioServiceImpl --> CaptchaService: uses
 ComentarioServiceImpl --> TMDBService: uses
 ComentarioServiceImpl --> ActividadService: uses
 UsuarioMovieServiceImpl --> ActividadService: uses
