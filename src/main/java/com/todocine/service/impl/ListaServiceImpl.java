@@ -85,14 +85,11 @@ public class ListaServiceImpl extends BaseServiceImpl implements ListaService {
 
         Usuario usuario = lista.getUsuario();
 
-        if ((usuario != null && getCurrentUsername().equals(usuario.getUsername())) || lista.getPublica()) {
-
-            return ListaMapper.toDTO(lista);
-
-        } else {
+        if (!(usuario != null && getCurrentUsername().equals(usuario.getUsername())) && !lista.getPublica()) {
             throw new ForbiddenException(USER_FORBIDDEN);
         }
 
+        return ListaMapper.toDTO(lista);
 
     }
 
@@ -279,7 +276,7 @@ public class ListaServiceImpl extends BaseServiceImpl implements ListaService {
         Lista lista = listaDAO.findById(listaId)
                 .orElseThrow(() -> new NotFoundException(LISTA_NOT_FOUND));
 
-        if (getCurrentUsername().equals(lista.getUsuario().getUsername()) || "S".equals(lista.getPublica())) {
+        if (getCurrentUsername().equals(lista.getUsuario().getUsername()) || lista.getPublica()) {
 
             Paginator<Movie> moviePage = listaDAO.getMoviesByListaId(listaId, orderBy, direction, MOVIELIST_PAGE_SIZE, pagina);
 
