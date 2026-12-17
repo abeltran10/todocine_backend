@@ -164,7 +164,8 @@ public class UsuarioMovieServiceImpl extends BaseServiceImpl implements UsuarioM
         return movieDAO.findById(movieId)
                 .orElseGet(() -> {
                     Movie nuevaMovie = MovieMapper.toEntity(movieDTO);
-                    return movieDAO.save(nuevaMovie);
+                    movieDAO.insertIfAbsent(nuevaMovie);
+                    return movieDAO.findById(nuevaMovie.getId()).get();
                 });
     }
 

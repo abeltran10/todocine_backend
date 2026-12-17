@@ -85,7 +85,7 @@ public class ListaServiceImpl extends BaseServiceImpl implements ListaService {
 
         Usuario usuario = lista.getUsuario();
 
-        if ((usuario != null && getCurrentUsername().equals(usuario.getUsername())) || "S".equals(lista.getPublica())) {
+        if ((usuario != null && getCurrentUsername().equals(usuario.getUsername())) || lista.getPublica()) {
 
             return ListaMapper.toDTO(lista);
 
@@ -204,7 +204,7 @@ public class ListaServiceImpl extends BaseServiceImpl implements ListaService {
                         throw new NotFoundException(MOVIE_NOTFOUND);
                     }
 
-                    movie = movieDAO.save(MovieMapper.toEntity(movieDTO));
+                    movie = createMovie(movieDTO);
 
                 } catch (IOException e) {
                     throw new BadGatewayException(TMDB_ERROR);
@@ -301,5 +301,12 @@ public class ListaServiceImpl extends BaseServiceImpl implements ListaService {
         } else {
             throw new ForbiddenException(USER_FORBIDDEN);
         }
+    }
+
+    private Movie createMovie(MovieDTO movieDTO) {
+        Movie nuevaMovie = MovieMapper.toEntity(movieDTO);
+        movieDAO.insertIfAbsent(nuevaMovie);
+        return movieDAO.findById(nuevaMovie.getId()).get();
+
     }
 }
