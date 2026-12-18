@@ -81,7 +81,7 @@ public class ValoracionListaServiceImpl extends BaseServiceImpl implements Valor
     public List<ValoracionListaDTO> getListaValoraciones(Long listaId) {
         Lista lista = listaDAO.findById(listaId).orElseThrow(() -> new NotFoundException(LISTA_NOT_FOUND));
 
-        if (!getCurrentUsername().equals(lista.getUsuario().getUsername()) && !"S".equals(lista.getPublica()))
+        if (!getCurrentUsername().equals(lista.getUsuario().getUsername()) && !lista.getPublica())
             throw new ForbiddenException(USER_FORBIDDEN);
 
         List<ValoracionLista> valoracionListaList = valoracionListaDAO.findByIdListaId(lista.getId());

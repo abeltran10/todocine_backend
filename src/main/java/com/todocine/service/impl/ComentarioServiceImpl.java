@@ -96,6 +96,8 @@ public class ComentarioServiceImpl extends BaseServiceImpl implements Comentario
             throw new ConflictException(ALREADY_ADDED_COMMENT);
         }
 
+        movie = this.insertIfAbsent(movie);
+
         Comentario comentario = new Comentario();
         comentario.setMovie(movie);
         comentario.setUsuario(new Usuario(getCurrentUsername()));
@@ -206,6 +208,12 @@ public class ComentarioServiceImpl extends BaseServiceImpl implements Comentario
                         throw new BadGatewayException(TMDB_ERROR);
                     }
                 });
+    }
+
+    private Movie insertIfAbsent(Movie movie) {
+        movieDAO.insertIfAbsent(movie);
+        return movieDAO.findById(movie.getId()).get();
+
     }
 
 
