@@ -30,9 +30,9 @@ To maintain configurations shared across multiple projects, as well as core serv
 
 
 ## Last release
-- [v8.1.2](https://github.com/abeltran10/todocine_backend/releases/tag/v8.1.2)
+- [v8.1.3](https://github.com/abeltran10/todocine_backend/releases/tag/v8.1.3)
 
-## Version: v8.1.2
+## Version: v8.1.3
 
 ### Available authorizations
 #### BearerAuth (HTTP, bearer)
