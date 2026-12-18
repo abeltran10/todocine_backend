@@ -26,9 +26,14 @@ rectangle "Todo Cine System" {
         U -- (Rate Movie)
         U -- (View Personal Favorite)
         (View Personal Favorite) ..> (Filter by Watched/Rated) : <<extend>>
-        U -- (Manage Comments)
-        U -- (Vote Comments)
 
+        U -- (Manage Comments)
+        (Manage Comments) ..> (View Comments) : <<include>>
+        (Manage Comments) ..> (Post Comments) : <<include>>
+        (Manage Comments) ..> (Edit Comments) : <<include>>
+        (Manage Comments) ..> (Delete Comments) : <<include>>
+
+        U -- (Vote Comments)
     }
 
     package "Awards & History" {
@@ -38,9 +43,21 @@ rectangle "Todo Cine System" {
 
     package "Custom lists" {
         U -- (Manage Custom Lists)
+        (Manage Custom Lists) ..> (Post Lists) : <<include>>
+        (Manage Custom Lists) ..> (Update Lists) : <<include>>
+        (Manage Custom Lists) ..> (Delete Lists) : <<include>>
+
         U -- (View Lists)
-        U -- (Manage List Movies)
-        U -- (Manage List Opinions)
+        (View Lists) ..> (View Own Lists) : <<include>>
+        (View Lists) ..> (View Public Lists) : <<include>>
+
+        U -- (Manage Lists of Movies)
+        (Manage Lists of Movies) ..> (Add Movie To List) : <<include>>
+        (Manage Lists of Movies) ..> (Delete Movie From List) : <<include>>
+
+        U -- (Manage Opinions About Lists)
+        (Manage Opinions About Lists) ..> (View Opinions About a List) : <<include>>
+        (Manage Opinions About Lists) ..> (Post & Update Opinions About a List) : <<include>>
     }
 }
 

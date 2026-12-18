@@ -95,23 +95,29 @@ public class UsuarioMovieServiceImpl extends BaseServiceImpl implements UsuarioM
             throw new ForbiddenException(USER_FORBIDDEN);
         }
 
-        Usuario usuario = new Usuario(username);
-
         try {
             MovieDTO movieDTO = fetchMovieDTO(movieId);
             Movie movie = getOrCreateMovie(movieId, movieDTO);
 
+            Usuario usuario = new Usuario(getCurrentUsername());
             UserMovieId userMovieId = new UserMovieId(usuario, movie);
-            UsuarioMovie usuarioMovie = usuarioMovieDAO.findById(userMovieId).orElse(null);
+            UsuarioMovie existingUsuarioMovie = usuarioMovieDAO.findById(userMovieId).orElse(null);
 
-            boolean votoModificado = updateRatingIfNeeded(movie, usuarioMovie, usuarioMovieDTO.getVoto());
-            if (votoModificado) {
-                movieDAO.save(movie);
-            }
+            boolean votoHaCambiado = haCambiadoElVoto(existingUsuarioMovie, usuarioMovieDTO.getVoto());
 
-            TipoActividad tipoActividad = resolveTipoActividad(usuarioMovie, usuarioMovieDTO);
-            usuarioMovie = upsertUsuarioMovie(usuarioMovie, usuarioMovieDTO);
+            TipoActividad tipoActividad = resolveTipoActividad(existingUsuarioMovie, usuarioMovieDTO);
+            UsuarioMovie usuarioMovie = upsertUsuarioMovie(existingUsuarioMovie, usuarioMovieDTO);
             usuarioMovieDAO.save(usuarioMovie);
+
+            if (votoHaCambiado) {
+                int updated = movieDAO.recalcularEstadisticasAtomico(movie.getId());
+                if (updated > 0) {
+                    movieDAO.findById(movie.getId()).ifPresent(m -> {
+                        movie.setTotalVotosTC(m.getTotalVotosTC());
+                        movie.setVotosMediaTC(m.getVotosMediaTC());
+                    });
+                }
+            }
 
             movieDTO.setVotosMediaTC(movie.getVotosMediaTC());
             movieDTO.setTotalVotosTC(movie.getTotalVotosTC());
@@ -138,6 +144,14 @@ public class UsuarioMovieServiceImpl extends BaseServiceImpl implements UsuarioM
         }
     }
 
+    private boolean haCambiadoElVoto(UsuarioMovie existing, Double nuevoVoto) {
+        if (nuevoVoto == null || nuevoVoto.equals(0.0D)) {
+            return false;
+        }
+        Double votoAnterior = (existing != null) ? existing.getVoto() : null;
+        return !nuevoVoto.equals(votoAnterior);
+    }
+
     private MovieDTO fetchMovieDTO(Long movieId) throws IOException {
         MovieDTO movieDTO = tmdbService.getMovieById(movieId);
         if (movieDTO == null) {
@@ -150,20 +164,9 @@ public class UsuarioMovieServiceImpl extends BaseServiceImpl implements UsuarioM
         return movieDAO.findById(movieId)
                 .orElseGet(() -> {
                     Movie nuevaMovie = MovieMapper.toEntity(movieDTO);
-                    return movieDAO.save(nuevaMovie);
+                    movieDAO.insertIfAbsent(nuevaMovie);
+                    return movieDAO.findById(nuevaMovie.getId()).get();
                 });
-    }
-
-    private boolean updateRatingIfNeeded(Movie movie, UsuarioMovie existing, Double nuevoVoto) {
-        if (nuevoVoto == null || nuevoVoto.equals(0.0D)) {
-            return false;
-        }
-        if (existing != null && existing.getVoto() != null) {
-            actualizarMediaVotos(movie, nuevoVoto, existing.getVoto());
-        } else {
-            calcularMediaVotos(movie, nuevoVoto);
-        }
-        return true;
     }
 
     private TipoActividad resolveTipoActividad(UsuarioMovie existing, UsuarioMovieDTO dto) {
@@ -207,24 +210,6 @@ public class UsuarioMovieServiceImpl extends BaseServiceImpl implements UsuarioM
             case PUNTUACION_PELICULA -> "Puntuación " + dto.getVoto() + "/5";
             default -> "";
         };
-    }
-
-    private void actualizarMediaVotos(Movie movieEntity, Double newVote, Double oldVoto) {
-        Double total = movieEntity.getVotosMediaTC() * movieEntity.getTotalVotosTC();
-        Double totalOld = total - oldVoto;
-
-        Double votosMedia = Math.round(((totalOld + newVote) / movieEntity.getTotalVotosTC()) * 10.0) / 10.0;
-        movieEntity.setVotosMediaTC(votosMedia);
-    }
-
-    private void calcularMediaVotos(Movie movieEntity, Double voto) {
-        Integer totalVotosTC = movieEntity.getTotalVotosTC();
-        Double total = movieEntity.getVotosMediaTC() * totalVotosTC;
-
-        ++totalVotosTC;
-        movieEntity.setTotalVotosTC(totalVotosTC);
-        Double votosMedia = Math.round(((total + voto) / totalVotosTC) * 10.0) / 10.0;
-        movieEntity.setVotosMediaTC(votosMedia);
     }
 
 }

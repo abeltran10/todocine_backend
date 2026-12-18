@@ -69,19 +69,22 @@ public class CheckUserMovieUnitTest {
 
     }
 
+    private void mockAuthenticatedUser(Usuario principal) {
+        Authentication authentication = Mockito.mock(Authentication.class);
+        Mockito.lenient().when(authentication.getPrincipal()).thenReturn(principal);
+        Mockito.lenient().when(authentication.getName()).thenReturn(principal != null ? principal.getUsername() : null);
+
+        SecurityContext securityContext = Mockito.mock(SecurityContext.class);
+        Mockito.lenient().when(securityContext.getAuthentication()).thenReturn(authentication);
+
+        SecurityContextHolder.setContext(securityContext);
+    }
+
     @Test
     void findUserFavs() {
         LOG.info("findUserFavs");
 
-        Authentication authentication = Mockito.mock(Authentication.class);
-        Mockito.when(authentication.getPrincipal()).thenReturn(UserMapper.toEntity(usuarioDTO));
-
-        // Mock del SecurityContext
-        SecurityContext securityContext = Mockito.mock(SecurityContext.class);
-        Mockito.when(securityContext.getAuthentication()).thenReturn(authentication);
-
-        // Setear el contexto de seguridad
-        SecurityContextHolder.setContext(securityContext);
+        mockAuthenticatedUser(UserMapper.toEntity(usuarioDTO));
 
         Movie movie = MovieMapper.toEntity(movieDTO);
 
