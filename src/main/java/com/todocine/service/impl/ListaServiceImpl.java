@@ -85,7 +85,7 @@ public class ListaServiceImpl extends BaseServiceImpl implements ListaService {
 
         Usuario usuario = lista.getUsuario();
 
-        if ((usuario != null && getCurrentUsername().equals(usuario.getUsername())) || "S".equals(lista.getPublica())) {
+        if ((usuario != null && getCurrentUsername().equals(usuario.getUsername())) || lista.getPublica()) {
 
             return ListaMapper.toDTO(lista);
 

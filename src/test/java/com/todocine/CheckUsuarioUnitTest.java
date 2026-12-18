@@ -56,6 +56,17 @@ public class CheckUsuarioUnitTest {
         usuarioDTO = new UsuarioDTO("test", "1234");
     }
 
+    private void mockAuthenticatedUser(Usuario principal) {
+        Authentication authentication = Mockito.mock(Authentication.class);
+        Mockito.lenient().when(authentication.getPrincipal()).thenReturn(principal);
+        Mockito.lenient().when(authentication.getName()).thenReturn(principal != null ? principal.getUsername() : null);
+
+        SecurityContext securityContext = Mockito.mock(SecurityContext.class);
+        Mockito.lenient().when(securityContext.getAuthentication()).thenReturn(authentication);
+
+        SecurityContextHolder.setContext(securityContext);
+    }
+
     @Test
     void createSameUser() {
         LOG.info("createSameUser");
@@ -84,20 +95,11 @@ public class CheckUsuarioUnitTest {
         Usuario usuario = UserMapper.toEntity(usuarioDTO);
         usuario.setPassword(passwordEncoder.encode(usuarioDTO.getPassword()));
 
-        Authentication authentication = Mockito.mock(Authentication.class);
-        Mockito.when(authentication.getPrincipal()).thenReturn(usuario);
-
-        // Mock del SecurityContext
-        SecurityContext securityContext = Mockito.mock(SecurityContext.class);
-        Mockito.when(securityContext.getAuthentication()).thenReturn(authentication);
-
-        // Setear el contexto de seguridad
-        SecurityContextHolder.setContext(securityContext);
+        mockAuthenticatedUser(usuario);
 
         Mockito.when(usuarioDAO.findById(usuarioDTO.getUsername())).thenReturn(Optional.of(usuario));
 
         UsuarioReqDTO usuarioReqDTO = new UsuarioReqDTO(usuarioDTO.getUsername(), "abcd");
-        usuarioReqDTO.setUsername(usuarioDTO.getUsername());
 
         UsuarioDTO usuarioDTO1 = usuarioService.updateUsuario(usuarioReqDTO.getUsername(), usuarioReqDTO);
 
