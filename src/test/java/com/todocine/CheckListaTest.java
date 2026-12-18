@@ -97,8 +97,8 @@ public class CheckListaTest {
         favoritosDAO.deleteAll();
         valoracionListaDAO.deleteAll();
         listaDAO.deleteAll();
-        movieDAO.deleteAll();
         comentarioDAO.deleteAll();
+        movieDAO.deleteAll();
 
         Movie movie = null;
 
