@@ -8,6 +8,7 @@ import com.todocine.entities.Usuario;
 import com.todocine.service.TMDBService;
 import com.todocine.service.impl.MovieServiceImpl;
 import com.todocine.utils.Constants;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestInstance;
@@ -52,27 +53,40 @@ public class CheckMoviesUnitTest {
 
     private static MovieDTO movieDTO;
 
+    private static Usuario usuario;
+
     @BeforeAll
     static void setUp() {
         LOG.info("setUp");
 
         movieDTO = new MovieDTO(13L, "Fantasía");
 
+        usuario = new Usuario("abeltran", "1234");
+        usuario.setRol("USUARIO");
+    }
+
+    @AfterEach
+    void tearDown() {
+        SecurityContextHolder.clearContext();
+    }
+
+    private void mockAuthenticatedUser(Usuario principal) {
+        Authentication authentication = Mockito.mock(Authentication.class);
+        Mockito.lenient().when(authentication.getPrincipal()).thenReturn(principal);
+        Mockito.lenient().when(authentication.getName()).thenReturn(principal != null ? principal.getUsername() : null);
+
+        SecurityContext securityContext = Mockito.mock(SecurityContext.class);
+        Mockito.lenient().when(securityContext.getAuthentication()).thenReturn(authentication);
+
+        SecurityContextHolder.setContext(securityContext);
     }
 
     @Test
     void findMovieById() {
         LOG.info("findMovieById");
 
-        Authentication authentication = Mockito.mock(Authentication.class);
-        Mockito.when(authentication.getPrincipal()).thenReturn(new Usuario("abeltran"));
 
-        // Mock del SecurityContext
-        SecurityContext securityContext = Mockito.mock(SecurityContext.class);
-        Mockito.when(securityContext.getAuthentication()).thenReturn(authentication);
-
-        // Setear el contexto de seguridad
-        SecurityContextHolder.setContext(securityContext);
+        mockAuthenticatedUser(usuario);
 
         MovieDTO movieDTO = new MovieDTO();
         movieDTO.setId(13L);
