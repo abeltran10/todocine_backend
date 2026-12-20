@@ -103,21 +103,14 @@ public class UsuarioMovieServiceImpl extends BaseServiceImpl implements UsuarioM
             UserMovieId userMovieId = new UserMovieId(usuario, movie);
             UsuarioMovie existingUsuarioMovie = usuarioMovieDAO.findById(userMovieId).orElse(null);
 
-            boolean votoHaCambiado = haCambiadoElVoto(existingUsuarioMovie, usuarioMovieDTO.getVoto());
-
             TipoActividad tipoActividad = resolveTipoActividad(existingUsuarioMovie, usuarioMovieDTO);
             UsuarioMovie usuarioMovie = upsertUsuarioMovie(existingUsuarioMovie, usuarioMovieDTO);
-            usuarioMovieDAO.save(usuarioMovie);
 
-            if (votoHaCambiado) {
-                int updated = movieDAO.recalcularEstadisticasAtomico(movie.getId());
-                if (updated > 0) {
-                    movieDAO.findById(movie.getId()).ifPresent(m -> {
-                        movie.setTotalVotosTC(m.getTotalVotosTC());
-                        movie.setVotosMediaTC(m.getVotosMediaTC());
-                    });
-                }
-            }
+            // Dispara el trigger AFTER INSERT OR UPDATE en la misma transacción
+            usuarioMovieDAO.saveAndFlush(usuarioMovie);
+
+            // Refresca la entidad movie para leer total_votostc y votos_mediatc calculados por el trigger
+            movieDAO.getEntityManager().refresh(movie);
 
             movieDTO.setVotosMediaTC(movie.getVotosMediaTC());
             movieDTO.setTotalVotosTC(movie.getTotalVotosTC());
@@ -142,14 +135,6 @@ public class UsuarioMovieServiceImpl extends BaseServiceImpl implements UsuarioM
         } catch (IOException ex) {
             throw new BadGatewayException(TMDB_ERROR);
         }
-    }
-
-    private boolean haCambiadoElVoto(UsuarioMovie existing, Double nuevoVoto) {
-        if (nuevoVoto == null || nuevoVoto.equals(0.0D)) {
-            return false;
-        }
-        Double votoAnterior = (existing != null) ? existing.getVoto() : null;
-        return !nuevoVoto.equals(votoAnterior);
     }
 
     private MovieDTO fetchMovieDTO(Long movieId) throws IOException {
