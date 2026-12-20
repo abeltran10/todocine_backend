@@ -1,2 +1,0 @@
-ALTER TABLE USUARIOSEGUIDORES
-    ADD PRIMARY KEY (usuario, seguidor);

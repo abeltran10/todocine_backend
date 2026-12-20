@@ -214,7 +214,7 @@ public class CheckComentarioUnitTest {
         verify(comentarioDAO).save(comentario);
         verify(actividadService).guardarActividad(
                 any(Usuario.class),
-                eq(TipoActividad.VOTAR_COMENTARIO),
+                eq(TipoActividad.VOTO_COMENTARIO),
                 eq(10L),
                 eq("La sociedad de la nieve"),
                 eq("/poster.jpg"),

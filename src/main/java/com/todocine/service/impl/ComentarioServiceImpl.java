@@ -175,7 +175,7 @@ public class ComentarioServiceImpl extends BaseServiceImpl implements Comentario
 
         comentarioDAO.save(comentario);
 
-        actividadService.guardarActividad(new Usuario(getCurrentUsername()), TipoActividad.VOTAR_COMENTARIO,
+        actividadService.guardarActividad(new Usuario(getCurrentUsername()), TipoActividad.VOTO_COMENTARIO,
                 comentario.getId(), comentario.getMovie().getTitle(),
                 comentario.getMovie().getPosterPath(), "Voto para el comentario " + nuevoTipo.getName());
 
