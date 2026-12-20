@@ -3,7 +3,7 @@ CREATE TABLE lista (
                        usuario     VARCHAR(255) NOT NULL,
                        nombre      VARCHAR(255) NOT NULL,
                        descripcion VARCHAR(255),
-                       publica     VARCHAR(1),
+                       publica     VARCHAR(1) DEFAULT 'N',
 
                        CONSTRAINT fk_lista_usuario
                            FOREIGN KEY (usuario) REFERENCES usuario (username)

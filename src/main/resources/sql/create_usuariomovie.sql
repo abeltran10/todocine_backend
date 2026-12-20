@@ -1,8 +1,8 @@
 CREATE TABLE usuariomovie (
                               usuario   VARCHAR(255)     NOT NULL,
                               movie     BIGINT           NOT NULL,
-                              favoritos VARCHAR(1),
-                              vista     VARCHAR(1),
+                              favoritos VARCHAR(1) DEFAULT 'N',
+                              vista     VARCHAR(1) DEFAULT 'N',
                               voto      DOUBLE PRECISION,
 
                               CONSTRAINT usuariomovie_pkey
@@ -17,7 +17,7 @@ CREATE TABLE usuariomovie (
                                       ON DELETE CASCADE,
 
                               CONSTRAINT chk_usuariomovie_voto_range
-                                  CHECK (voto IS NULL OR (voto >= 0 AND voto <= 10))
+                                  CHECK (voto IS NULL OR (voto >= 0 AND voto <= 5))
 );
 
 CREATE INDEX idx_usuariomovie_usuario_favoritos
