@@ -13,7 +13,7 @@ CREATE TABLE ganador (
 
                          CONSTRAINT fk_ganador_movie
                              FOREIGN KEY (movie) REFERENCES movie (id)
-                                 ON DELETE CASCADE
+                                 ON DELETE RESTRICT
 );
 
 CREATE INDEX idx_ganador_categoria_premio_anyo

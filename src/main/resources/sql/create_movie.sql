@@ -15,17 +15,8 @@ CREATE TABLE movie (
                        CONSTRAINT movie_pkey
                            PRIMARY KEY (id),
 
-                       CONSTRAINT chk_movie_popularity_non_neg
-                           CHECK (popularity >= 0),
-
-                       CONSTRAINT chk_movie_vote_average_range
-                           CHECK (vote_average >= 0 AND vote_average <= 10),
-
-                       CONSTRAINT chk_movie_vote_count_non_neg
-                           CHECK (vote_count >= 0),
-
                        CONSTRAINT chk_movie_votos_mediatc_range
-                           CHECK (votos_mediatc >= 0 AND votos_mediatc <= 10),
+                           CHECK (votos_mediatc >= 0 AND votos_mediatc <= 5),
 
                        CONSTRAINT chk_movie_total_votostc_non_neg
                            CHECK (total_votostc >= 0)
