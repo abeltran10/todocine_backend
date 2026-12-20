@@ -106,7 +106,9 @@ public class GanadorServiceImpl implements GanadorService {
 
                     movie = MovieMapper.toEntity(movieDTO);
 
-                    movieDAO.save(movie);
+                    movieDAO.insertIfAbsent(movie);
+                    movie = movieDAO.findById(movie.getId()).get();
+
                 } catch (IOException e) {
                     throw new BadGatewayException(TMDB_ERROR);
                 }
