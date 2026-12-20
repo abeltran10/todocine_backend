@@ -95,23 +95,11 @@ public class GanadorServiceImpl implements GanadorService {
                 throw new NotFoundException(PREMIO_NOTFOUND);
             }
 
-            movie = movieDAO.findById(ganadorReqDTO.getMovieId()).orElse(null);
-
-            if (movie == null) {
-                try {
-                    movieDTO = tmdbService.getMovieById(ganadorReqDTO.getMovieId());
-
-                    if (movieDTO == null)
-                        throw new NotFoundException(MOVIE_NOTFOUND);
-
-                    movie = MovieMapper.toEntity(movieDTO);
-
-                    movieDAO.insertIfAbsent(movie);
-                    movie = movieDAO.findById(movie.getId()).get();
-
-                } catch (IOException e) {
-                    throw new BadGatewayException(TMDB_ERROR);
-                }
+            try {
+                movieDTO = fetchMovieDTO(ganadorReqDTO.getMovieId());
+                movie = getOrCreateMovie(movieDTO);
+            } catch (IOException e) {
+                throw new BadGatewayException(TMDB_ERROR);
             }
 
             Premio premio = premioDAO.findById(ganadorReqDTO.getPremioId()).orElse(null);
@@ -125,12 +113,27 @@ public class GanadorServiceImpl implements GanadorService {
             ganador.setId(ganadorId);
 
             ganadorDAO.save(ganador);
-
             return GanadorMapper.toDTO(ganador);
-
         } else {
             throw new ConflictException(GANADOR_EXISTS);
         }
+    }
+
+    private MovieDTO fetchMovieDTO(Long movieId) throws IOException {
+        MovieDTO movieDTO = tmdbService.getMovieById(movieId);
+        if (movieDTO == null) {
+            throw new NotFoundException(MOVIE_NOTFOUND);
+        }
+        return movieDTO;
+    }
+
+    private Movie getOrCreateMovie(MovieDTO movieDTO) {
+        return movieDAO.findById(movieDTO.getId())
+                .orElseGet(() -> {
+                    Movie nuevaMovie = MovieMapper.toEntity(movieDTO);
+                    movieDAO.insertIfAbsent(nuevaMovie);
+                    return movieDAO.findById(nuevaMovie.getId()).get();
+                });
     }
 
 }
