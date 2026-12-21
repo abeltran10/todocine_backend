@@ -15,4 +15,4 @@ CREATE INDEX idx_lista_usuario_nombre
 
 CREATE INDEX idx_lista_publicas
     ON lista (id)
-    WHERE publica = TRUE;
+    WHERE publica = 'S';

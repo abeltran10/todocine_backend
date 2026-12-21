@@ -22,12 +22,22 @@ CREATE TABLE usuariomovie (
 
 CREATE INDEX idx_usuariomovie_usuario_favoritos
     ON usuariomovie (usuario, movie)
-    WHERE favoritos = TRUE;
+    WHERE favoritos = 'S';
 
-CREATE INDEX idx_usuariomovie_usuario_vista
+-- Vistas y no vistas
+CREATE INDEX idx_usuariomovie_usuario_vista_true
     ON usuariomovie (usuario, movie)
-    WHERE vista = TRUE;
+    WHERE vista = 'S';
 
-CREATE INDEX idx_usuariomovie_usuario_voto
+CREATE INDEX idx_usuariomovie_usuario_vista_false
+    ON usuariomovie (usuario, movie)
+    WHERE vista <> 'S';
+
+-- Puntuadas y no puntuadas
+CREATE INDEX idx_usuariomovie_usuario_voto_notnull
     ON usuariomovie (usuario, movie)
     WHERE voto IS NOT NULL;
+
+CREATE INDEX idx_usuariomovie_usuario_voto_null
+    ON usuariomovie (usuario, movie)
+    WHERE voto IS NULL;
