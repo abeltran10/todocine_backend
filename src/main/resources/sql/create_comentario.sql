@@ -35,7 +35,7 @@ CREATE INDEX idx_comentario_movie_raiz_fecha
 
 CREATE INDEX idx_comentario_parent_fecha
     ON comentario (parent, fecha_creacion DESC)
-    WHERE parent_id IS NOT NULL;
+    WHERE parent IS NOT NULL;
 
 CREATE INDEX idx_comentario_usuario
     ON comentario (usuario)
