@@ -29,9 +29,7 @@ public class Comentario {
     private LocalDateTime fechaCreacion = LocalDateTime.now();
 
     @ManyToOne
-    @JoinColumn(name = "PARENT",
-            referencedColumnName = "ID",
-            foreignKey = @ForeignKey(name = "fk_comentario_parent"))
+    @JoinColumn(name = "PARENT", referencedColumnName = "ID")
     private Comentario parent;
 
     @OneToMany(mappedBy = "parent", fetch = FetchType.LAZY, cascade = CascadeType.REMOVE, orphanRemoval = true)

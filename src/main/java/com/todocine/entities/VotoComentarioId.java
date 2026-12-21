@@ -11,9 +11,7 @@ import java.util.Objects;
 public class VotoComentarioId {
 
     @ManyToOne
-    @JoinColumn(name = "COMENTARIO",
-            referencedColumnName = "ID",
-            foreignKey = @ForeignKey(name = "fk_voto_comentario_comentario"))
+    @JoinColumn(name = "COMENTARIO", referencedColumnName = "ID")
     private Comentario comentario;
 
     @ManyToOne
