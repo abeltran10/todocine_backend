@@ -6,13 +6,7 @@ import java.time.LocalDateTime;
 import java.util.Objects;
 
 @Entity
-@Table(
-        name = "ACTIVIDAD",
-        indexes = {
-                // Índice vital para que la consulta del timeline por usuario y fecha sea instantánea
-                @Index(name = "idx_actividad_usuario_fecha", columnList = "usuario, fecha_creacion DESC")
-        }
-)
+@Table(name = "ACTIVIDAD")
 public class Actividad {
 
     @Id
