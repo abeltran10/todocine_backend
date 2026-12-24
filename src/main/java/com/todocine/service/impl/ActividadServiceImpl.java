@@ -11,6 +11,7 @@ import com.todocine.entities.Usuario;
 import com.todocine.enums.TipoActividad;
 import com.todocine.service.ActividadService;
 import com.todocine.utils.Constants;
+import com.todocine.utils.mapper.ActividadMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -54,19 +55,25 @@ public class ActividadServiceImpl extends BaseServiceImpl implements ActividadSe
 
     @Override
     @Transactional(readOnly = true)
-    public ActividadDTO getActividadSeguidores(int page) {
+    public Paginator<ActividadDTO> getActividadSeguidores(int page) {
         Paginator<ActividadDTO> paginator = new Paginator<>();
         Pageable pageable = PageRequest.of(page - 1, TIMELINE_PAGE_SIZE);
 
         Usuario usuario = usuarioDAO.findById(getCurrentUsername())
                 .orElseThrow(() -> new ForbiddenException(USER_FORBIDDEN));
-
         List<Usuario> siguiendo = usuario.getSiguiendo();
 
         Page<Actividad> timeline = actividadDAO.findByUsuarioInOrderByFechaCreacionDesc(siguiendo, pageable);
-        List<ActividadDTO> actividadDTOS = timeline.getContent().stream().map(Acti)
+        List<ActividadDTO> actividadDTOS = timeline.getContent().stream().map(ActividadMapper::toDTO).toList();
 
-        return null;
+        if (!actividadDTOS.isEmpty()) {
+            paginator.setResults(actividadDTOS);
+            paginator.setPage(page);
+            paginator.setTotalPages(timeline.getTotalPages());
+            paginator.setTotalResults((int)timeline.getTotalElements());
+        }
+
+        return paginator;
     }
 
 

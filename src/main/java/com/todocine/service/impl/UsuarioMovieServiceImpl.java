@@ -187,12 +187,12 @@ public class UsuarioMovieServiceImpl extends BaseServiceImpl implements UsuarioM
     private String buildDetalleExtra(TipoActividad tipoActividad, UsuarioMovieDTO dto) {
         return switch (tipoActividad) {
             case FAVORITO_PELICULA -> dto.getFavoritos()
-                    ? "Película añadida a favoritos"
-                    : "Película eliminada de favoritos";
+                    ? "Ha añadido la película a favoritos"
+                    : "Ha eliminado la película de favoritos";
             case VISTA_PELICULA -> dto.getVista()
-                    ? "Película vista"
-                    : "Película no vista";
-            case PUNTUACION_PELICULA -> "Puntuación " + dto.getVoto() + "/5";
+                    ? "Ha visto la película"
+                    : "No ha visto la película";
+            case PUNTUACION_PELICULA -> "Ha puntuado la película: " + dto.getVoto() + "/5";
             default -> "";
         };
     }

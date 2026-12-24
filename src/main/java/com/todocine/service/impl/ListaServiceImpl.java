@@ -111,7 +111,7 @@ public class ListaServiceImpl extends BaseServiceImpl implements ListaService {
         listaDAO.save(lista);
 
         actividadService.guardarActividad(usuario, TipoActividad.CREACION_LISTA, lista.getId(), lista.getNombre(),
-                null, lista.getDescripcion());
+                null, "Ha creado la lista: " + lista.getDescripcion());
 
         return ListaMapper.toDTO(lista);
     }
@@ -140,7 +140,7 @@ public class ListaServiceImpl extends BaseServiceImpl implements ListaService {
 
         listaDAO.save(listaExistente);
 
-        actividadService.guardarActividad(usuario, tipoActividad, listaExistente.getId(), listaExistente.getNombre(),
+        actividadService.guardarActividad(usuario, tipoActividad, listaExistente.getId(), listaDTO.getNombre(),
                 null, detalleExtra);
 
         return ListaMapper.toDTO(listaExistente);
@@ -160,10 +160,10 @@ public class ListaServiceImpl extends BaseServiceImpl implements ListaService {
 
     private String buildDetalleExtra(Lista existing, ListaReqDTO dto, TipoActividad tipoActividad) {
         return switch (tipoActividad) {
-            case PUBLICAR_LISTA -> dto.getPublica() ? "Lista " + existing.getNombre() + " publicada" : "Lista " + existing.getNombre() + " ocultada";
-            case NOMBRE_DESC_LISTA -> "Editado el nombre y la descripción de la lista " + existing.getNombre() + " a " + dto.getNombre();
-            case NOMBRE_LISTA -> "Editado el nombre de la lista " + existing.getNombre() + " a " + dto.getNombre();
-            case DESCRIPCION_LISTA -> "Editada la descripción de la lista " + existing.getNombre() + ": " + dto.getDescripcion();
+            case PUBLICAR_LISTA -> dto.getPublica() ? "Ha publicado la lista" : "Ha ocultado la lista";
+            case NOMBRE_DESC_LISTA -> "Ha editado el nombre y la descripción de la lista";
+            case NOMBRE_LISTA -> "Ha editado el nombre de la lista: " + existing.getNombre() + " a " + dto.getNombre();
+            case DESCRIPCION_LISTA -> "Ha editada la descripción de la lista: " + existing.getNombre() + ": " + dto.getDescripcion();
             default -> "";
         };
     }
@@ -177,8 +177,8 @@ public class ListaServiceImpl extends BaseServiceImpl implements ListaService {
         if (!lista.getUsuario().getUsername().equals(getCurrentUsername()))
             throw new ForbiddenException(USER_FORBIDDEN);
 
-        actividadService.guardarActividad(lista.getUsuario(), TipoActividad.BORRADA_LISTA, null, lista.getNombre(),
-                null, "Lista eliminada");
+        actividadService.guardarActividad(lista.getUsuario(), TipoActividad.BORRADA_LISTA, lista.getId(), lista.getNombre(),
+                null, "Ha eliminado la lista: " + lista.getDescripcion());
 
         listaDAO.delete(lista);
     }
@@ -214,8 +214,8 @@ public class ListaServiceImpl extends BaseServiceImpl implements ListaService {
 
             listaDAO.save(lista);
 
-            actividadService.guardarActividad(lista.getUsuario(), TipoActividad.MOVIE_LISTA, lista.getId(), movie.getTitle(),
-                    movie.getPosterPath(), "Pelicula añadida a la lista " + lista.getNombre());
+            actividadService.guardarActividad(lista.getUsuario(), TipoActividad.MOVIE_LISTA, lista.getId(), lista.getNombre(),
+                    null, "Ha añadido la película " + movie.getTitle() + " a la lista");
 
             return MovieListaMapper.toDTO(movie);
 
@@ -237,8 +237,8 @@ public class ListaServiceImpl extends BaseServiceImpl implements ListaService {
             if (movie != null) lista.getMovies().remove(movie);
             else throw new NotFoundException(MOVIE_NOTFOUND);
 
-            actividadService.guardarActividad(lista.getUsuario(), TipoActividad.MOVIE_LISTA, lista.getId(), movie.getTitle(),
-                    movie.getPosterPath(), "Pelicula eliminada de la lista " + lista.getNombre());
+            actividadService.guardarActividad(lista.getUsuario(), TipoActividad.MOVIE_LISTA, lista.getId(), lista.getNombre(),
+                    null, "Ha eliminado la película " + movie.getTitle() + " de la lista");
 
             listaDAO.save(lista);
         } else {
