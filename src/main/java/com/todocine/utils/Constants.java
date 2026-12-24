@@ -67,4 +67,5 @@ public class Constants {
     public static final int MOVIELIST_PAGE_SIZE = 5;
     public static final int LISTAS_PAGE_SIZE = 9;
     public static final int FAVOURITES_PAGE_SIZE = 12;
+    public static final int TIMELINE_PAGE_SIZE = 15;
 }
