@@ -98,6 +98,7 @@ public class ValoracionListaServiceImpl extends BaseServiceImpl implements Valor
         String comentario = valoracionLista.getComentario() != null && !valoracionLista.getComentario().isBlank()
                 ? "; Comentario: " + valoracionLista.getComentario()
                 : "";
+
         return detalleExtra + puntuacion + comentario;
     }
 }
