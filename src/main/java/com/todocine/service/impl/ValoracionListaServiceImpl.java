@@ -67,10 +67,8 @@ public class ValoracionListaServiceImpl extends BaseServiceImpl implements Valor
             valoracionLista.setComentario(valoracionListaReqDTO.getComentario());
             valoracionLista.setPuntuacion(valoracionListaReqDTO.getPuntuacion());
 
-            String detalleExtra = buildDetalleExtra(exist, valoracionLista);
             actividadService.guardarActividad(usuario, TipoActividad.VALORACION_LISTA, lista.getId(), lista.getNombre(),
-                    null, detalleExtra);
-                            ;
+                    null, buildDetalleExtra(exist, valoracionLista));
 
             return ValoracionMapper.toDTO(valoracionListaDAO.save(valoracionLista));
 
