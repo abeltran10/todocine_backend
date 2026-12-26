@@ -69,8 +69,8 @@ public class ValoracionListaServiceImpl extends BaseServiceImpl implements Valor
 
             String detalleExtra = exist ?  "Ha editado la valoración de la lista." : "Ha añadido una valoración a la lista.";
             actividadService.guardarActividad(usuario, TipoActividad.VALORACION_LISTA, lista.getId(), lista.getNombre(),
-                    null, detalleExtra + " Comentario: " + valoracionLista.getComentario() +
-                            "; Puntuación: " +  valoracionLista.getPuntuacion() + "/5");
+                    null, detalleExtra + " Puntuación: " +  valoracionLista.getPuntuacion() + "/5;" +
+                            " Comentario: " + valoracionLista.getComentario());
 
             return ValoracionMapper.toDTO(valoracionListaDAO.save(valoracionLista));
 
