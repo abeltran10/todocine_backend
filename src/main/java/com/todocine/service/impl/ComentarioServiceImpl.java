@@ -108,8 +108,8 @@ public class ComentarioServiceImpl extends BaseServiceImpl implements Comentario
         comentarioDAO.save(comentario);
 
         actividadService.guardarActividad(new Usuario(getCurrentUsername()), TipoActividad.POST_COMENTARIO,
-                movie.getId(), comentario.getContenido(),
-                movie.getPosterPath(), "Ha comentado la película " + movie.getTitle());
+                movie.getId(), movie.getTitle(),
+                movie.getPosterPath(), "Ha añadido un comentario: " + comentario.getContenido());
 
         return ComentarioMapper.toDTO(comentario);
 
@@ -133,9 +133,9 @@ public class ComentarioServiceImpl extends BaseServiceImpl implements Comentario
         comentario.setContenido(comentarioReqDTO.getContenido());
 
         actividadService.guardarActividad(new Usuario(getCurrentUsername()), TipoActividad.UPDATE_COMENTARIO,
-                comentario.getMovie().getId(), comentario.getContenido(),
+                comentario.getMovie().getId(), comentario.getMovie().getTitle(),
                 comentario.getMovie().getPosterPath(),
-                "Ha editado el comentario para la película " + comentario.getMovie().getTitle());
+                "Ha editado el comentario: " + comentario.getContenido());
 
         return ComentarioMapper.toDTO(comentarioDAO.save(comentario));
 
@@ -176,8 +176,8 @@ public class ComentarioServiceImpl extends BaseServiceImpl implements Comentario
         comentarioDAO.save(comentario);
 
         actividadService.guardarActividad(new Usuario(getCurrentUsername()), TipoActividad.VOTO_COMENTARIO,
-                comentario.getMovie().getId(), comentario.getContenido(),
-                comentario.getMovie().getPosterPath(), "Ha votado " + nuevoTipo.getName() + " para el comentario");
+                comentario.getMovie().getId(), comentario.getMovie().getTitle(),
+                comentario.getMovie().getPosterPath(), "Ha votado " + nuevoTipo.getName() + " para el comentario: " + comentario.getContenido());
 
         return ComentarioMapper.toDTO(comentario);
     }
@@ -191,8 +191,8 @@ public class ComentarioServiceImpl extends BaseServiceImpl implements Comentario
             throw new ForbiddenException(USER_FORBIDDEN);
 
         actividadService.guardarActividad(comentario.getUsuario(), TipoActividad.BORRAR_COMENTARIO, comentario.getMovie().getId(),
-                comentario.getContenido(), comentario.getMovie().getPosterPath(),
-                "Ha eliminado el comentario");
+                comentario.getMovie().getTitle(), comentario.getMovie().getPosterPath(),
+                "Ha eliminado el comentario: " + comentario.getContenido());
 
         comentarioDAO.delete(comentario);
     }
