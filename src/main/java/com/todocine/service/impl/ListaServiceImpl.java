@@ -215,7 +215,7 @@ public class ListaServiceImpl extends BaseServiceImpl implements ListaService {
             listaDAO.save(lista);
 
             actividadService.guardarActividad(lista.getUsuario(), TipoActividad.MOVIE_LISTA, lista.getId(), lista.getNombre(),
-                    null, "Ha añadido la película " + movie.getTitle() + " a la lista");
+                    movie.getPosterPath(), "Ha añadido la película " + movie.getTitle() + " a la lista");
 
             return MovieListaMapper.toDTO(movie);
 
@@ -238,7 +238,7 @@ public class ListaServiceImpl extends BaseServiceImpl implements ListaService {
             else throw new NotFoundException(MOVIE_NOTFOUND);
 
             actividadService.guardarActividad(lista.getUsuario(), TipoActividad.MOVIE_LISTA, lista.getId(), lista.getNombre(),
-                    null, "Ha eliminado la película " + movie.getTitle() + " de la lista");
+                    movie.getPosterPath(), "Ha eliminado la película " + movie.getTitle() + " de la lista");
 
             listaDAO.save(lista);
         } else {
