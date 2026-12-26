@@ -20,7 +20,7 @@ public class Constants {
 
     public static final String USER_NOTFOUND = "No existe el usuario";
 
-    public static final String USER_FORBIDDEN = "El usuario no es el de la sesión";
+    public static final String USER_FORBIDDEN = "El usuario no tiene permiso para acceder al recurso";
 
     public static final String USER_EXISTS = "Un usuario con ese nombre ya existe";
 
