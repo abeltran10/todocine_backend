@@ -244,7 +244,6 @@ Registers a new list of movies associated with the specified user.
 | ---- | ----------- | ------ |
 | 201 | List created successfully | **application/json**: [ListaDTO](#listadto)<br> |
 | 400 | Invalid data. |  |
-| 403 | Access denied. |  |
 
 ##### Security
 
@@ -391,6 +390,66 @@ Removes the relationship between the movie and the list without deleting the mov
 | --------------- | ------ |
 | BearerAuth |  |
 
+
+### [GET] /listas/{id}/valoraciones
+**Get a list of users' opinions about one specific list**
+
+Returns a list of opinions.
+
+#### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ------ |
+| id | path | Unique identifier of the specific list of movies | Yes | long |
+
+#### Responses
+
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 200 | Opinions retrieved successfully | **application/json**: [ [ValoracionListaDTO](#valoracionlistadto) ]<br> |
+| 400 | Invalid data. |  |
+| 403 | Access denied. |  |
+| 404 | Not found. |  |
+
+##### Security
+
+| Security Schema | Scopes |
+| --------------- | ------ |
+| BearerAuth |  |
+
+### [PUT] /listas/{id}/valoraciones
+**Update or post an opinion**
+
+Updates or posts an opinion about the list
+
+#### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ------ |
+| id | path | Unique identifier of the specific list of movies | Yes | long |
+
+#### Request Body
+
+| Required | Schema |
+| -------- | ------ |
+|  Yes | **application/json**: [ValoracionListaReqDTO](#valoracionlistareqdto)<br> |
+
+#### Responses
+
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 200 | Opinion created or updated successfully | **application/json**: [ValoracionListaDTO](#valoracionlistadto)<br> |
+| 400 | Invalid data. |  |
+| 403 | Access denied. |  |
+| 404 | Not found. |  |
+
+##### Security
+
+| Security Schema | Scopes |
+| --------------- | ------ |
+| BearerAuth |  |
+
+
 ---
 
 ### [GET] /movies
@@ -513,6 +572,7 @@ Requires ADMIN role.
 | --------------- | ------ |
 | BearerAuth |  |
 
+---
 
 ### [GET] /premios/{id}
 **Get specific award**
@@ -538,6 +598,7 @@ Get award by unique identifier
 | Security Schema | Scopes |
 | --------------- | ------ |
 | BearerAuth |  |
+
 
 ### [GET] /premios/{id}/categorias
 **Get categories for a specific award**
@@ -565,65 +626,6 @@ Requires ADMIN role.
 | --------------- | ------ |
 | BearerAuth |  |
 
----
-
-### [GET] /listas/{id}/valoraciones
-**Get a list of users' opinions about one specific list**
-
-Returns a list of opinions.
-
-#### Parameters
-
-| Name | Located in | Description | Required | Schema |
-| ---- | ---------- | ----------- | -------- | ------ |
-| id | path | Unique identifier of the specific list of movies | Yes | long |
-
-#### Responses
-
-| Code | Description | Schema |
-| ---- | ----------- | ------ |
-| 200 | Opinions retrieved successfully | **application/json**: [ [ValoracionListaDTO](#valoracionlistadto) ]<br> |
-| 400 | Invalid data. |  |
-| 403 | Access denied. |  |
-| 404 | Not found. |  |
-
-##### Security
-
-| Security Schema | Scopes |
-| --------------- | ------ |
-| BearerAuth |  |
-
-### [PUT] /listas/{id}/valoraciones
-**Update or post an opinion**
-
-Updates or posts an opinion about the list
-
-#### Parameters
-
-| Name | Located in | Description | Required | Schema |
-| ---- | ---------- | ----------- | -------- | ------ |
-| id | path | Unique identifier of the specific list of movies | Yes | long |
-
-#### Request Body
-
-| Required | Schema |
-| -------- | ------ |
-|  Yes | **application/json**: [ValoracionListaReqDTO](#valoracionlistareqdto)<br> |
-
-#### Responses
-
-| Code | Description | Schema |
-| ---- | ----------- | ------ |
-| 200 | Opinion created or updated successfully | **application/json**: [ValoracionListaDTO](#valoracionlistadto)<br> |
-| 400 | Invalid data. |  |
-| 403 | Access denied. |  |
-| 404 | Not found. |  |
-
-##### Security
-
-| Security Schema | Scopes |
-| --------------- | ------ |
-| BearerAuth |  |
 
 ---
 
@@ -666,9 +668,8 @@ Updates or posts an opinion about the list
 
 | Code | Description | Schema |
 | ---- | ----------- | ------ |
-| 200 | Comment saved successfully | **application/json**: [ComentarioDTO](#comentariodto)<br> |
+| 200 | Comment saved uccessfully | **application/json**: [ComentarioDTO](#comentariodto)<br> |
 | 400 | Invalid data. |  |
-| 403 | Access denied. |  |
 | 404 | Not found. |  |
 | 409 | Resource already exists. |  |
 | 502 | External server error. |  |
@@ -710,33 +711,6 @@ Updates or posts an opinion about the list
 | BearerAuth |  |
 
 
-### [DELETE] /comentarios/{comentarioId}
-**Delete a comment**
-
-Delete a comment by comment ID
-
-#### Parameters
-
-| Name | Located in | Description | Required | Schema |
-| ---- | ---------- | ----------- | -------- | ------ |
-| comentarioId | path | Unique identifier of the comment | Yes | long |
-
-#### Responses
-
-| Code | Description |
-| ---- | ----------- |
-| 204 | Comment removed successfully |
-| 400 | Invalid data. |
-| 403 | Access denied. |
-| 404 | Not found. |
-
-##### Security
-
-| Security Schema | Scopes |
-| --------------- | ------ |
-| BearerAuth |  |
-
-
 ### [GET] /comentarios/{id}/replies
 **Get responses to a comment**
 
@@ -759,6 +733,7 @@ Delete a comment by comment ID
 | Security Schema | Scopes |
 | --------------- | ------ |
 | BearerAuth |  |
+
 
 ### [PUT] /comentarios/{id}/votos
 **Like or Dislike**
@@ -792,7 +767,34 @@ Like or dislike the comment
 | --------------- | ------ |
 | BearerAuth |  |
 
+### [DELETE] /comentarios/{comentarioId}
+**Delete a comment**
+
+Delete a comment by comment ID
+
+#### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ------ |
+| comentarioId | path | Unique identifier of the comment | Yes | long |
+
+#### Responses
+
+| Code | Description |
+| ---- | ----------- |
+| 204 | Comment removed successfully |
+| 400 | Invalid data. |
+| 403 | Access denied. |
+| 404 | Not found. |
+
+##### Security
+
+| Security Schema | Scopes |
+| --------------- | ------ |
+| BearerAuth |  |
+
 ---
+
 ### Schemas
 
 #### UsuarioReqDTO
@@ -945,7 +947,6 @@ Like or dislike the comment
 | id | long | Unique list ID | No |
 | nombre | string | List name | Yes |
 | descripcion | string | List description | Yes |
-| username | string | List owner | Yes |
 | publica | boolean | List visibility | No |
 
 #### MovieListaDTO
@@ -1005,7 +1006,6 @@ Like or dislike the comment
 | Name | Type | Description | Required |
 | ---- | ---- | ----------- | -------- |
 | id | long | Comment unique identifier | No |
-| username | string | Username | Yes |
 | movieId | long | Movie unique identifier | Yes |
 | contenido | string | Comment about a movie or response to comment | Yes |
 | parentId | long | Comment parent unique identifier | No |
