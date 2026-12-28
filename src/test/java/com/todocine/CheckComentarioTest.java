@@ -2,9 +2,8 @@ package com.todocine;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.todocine.dao.*;
-import com.todocine.dto.VotoComentarioDTO;
 import com.todocine.dto.request.ComentarioReqDTO;
-import com.todocine.dto.response.ComentarioDTO;
+import com.todocine.dto.response.VotoComentarioDTO;
 import com.todocine.entities.*;
 import com.todocine.enums.TipoVoto;
 import com.todocine.service.TMDBService;
@@ -22,12 +21,7 @@ import org.springframework.test.web.servlet.MockMvc;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
-import java.util.List;
-import java.util.Optional;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.mockito.Mockito.when;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.authentication;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
@@ -67,6 +61,9 @@ public class CheckComentarioTest {
     private ComentarioDAO comentarioDAO;
 
     @Autowired
+    private ActividadDAO actividadDAO;
+
+    @Autowired
     private TMDBService tmdbService;
 
     @Autowired
@@ -93,6 +90,9 @@ public class CheckComentarioTest {
         listaDAO.deleteAll();
         comentarioDAO.deleteAll();
         movieDAO.deleteAll();
+        actividadDAO.deleteAll();
+        usuarioDAO.deleteAll();
+
 
         usuario = new Usuario("test", "1234");
         usuario.setRol("USUARIO");
@@ -151,7 +151,6 @@ public class CheckComentarioTest {
     @Test
     void insertarComentario_raizOk() {
         ComentarioReqDTO req = new ComentarioReqDTO();
-        req.setUsername("test");
         req.setMovieId(13L);
         req.setContenido("Gran película");
 
@@ -174,29 +173,10 @@ public class CheckComentarioTest {
         }
     }
 
-    @Test
-    void insertarComentario_usuarioDistinto_lanzaForbidden() {
-        ComentarioReqDTO req = new ComentarioReqDTO();
-        req.setUsername("otroUsuario");
-        req.setMovieId(906126L);
-        req.setContenido("Intento no autorizado");
-
-
-        try {
-            mockMvc.perform(post("/comentarios")
-                            .contentType(MediaType.APPLICATION_JSON)
-                            .content(objectMapper.writeValueAsString(req))
-                            .with(authentication(new UsernamePasswordAuthenticationToken(usuario, usuario.getPassword(), usuario.getAuthorities()))))
-                    .andExpect(status().isForbidden());
-        } catch (Exception e) {
-            throw new RuntimeException(e);
-        }
-    }
 
     @Test
     void insertarComentario_duplicado_lanzaConflict() {
         ComentarioReqDTO req = new ComentarioReqDTO();
-        req.setUsername("test");
         req.setMovieId(906126L);
         req.setContenido("Repetido");
 

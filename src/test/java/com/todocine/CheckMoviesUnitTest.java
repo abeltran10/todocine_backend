@@ -1,13 +1,16 @@
 package com.todocine;
 
 import com.todocine.dao.MovieDAO;
+import com.todocine.dao.UsuarioMovieDAO;
 import com.todocine.dto.response.MovieDTO;
 import com.todocine.dto.response.MovieDetailDTO;
 import com.todocine.dto.response.Paginator;
+import com.todocine.entities.UserMovieId;
 import com.todocine.entities.Usuario;
 import com.todocine.service.TMDBService;
 import com.todocine.service.impl.MovieServiceImpl;
 import com.todocine.utils.Constants;
+import com.todocine.utils.mapper.MovieMapper;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
@@ -46,6 +49,9 @@ public class CheckMoviesUnitTest {
 
     @Mock
     private TMDBService tmdbService;
+
+    @Mock
+    private UsuarioMovieDAO usuarioMovieDAO;
 
 
     @InjectMocks
@@ -91,9 +97,13 @@ public class CheckMoviesUnitTest {
         MovieDTO movieDTO = new MovieDTO();
         movieDTO.setId(13L);
         movieDTO.setOriginalTitle("Fantasía");
+        movieDTO.setReleaseDate("1965-01-01");
+
+        UserMovieId userMovieId = new UserMovieId(usuario, MovieMapper.toEntity(movieDTO));
 
         try {
             Mockito.when(tmdbService.getMovieById(13L)).thenReturn(movieDTO);
+            Mockito.when(usuarioMovieDAO.findById(userMovieId)).thenReturn(Optional.empty());
             Mockito.when(movieDAO.findById(13L)).thenReturn(Optional.empty());
             MovieDetailDTO movieDetailDTO = movieService.getMovieDetailById(13L);
 

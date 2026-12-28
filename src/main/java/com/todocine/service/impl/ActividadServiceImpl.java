@@ -10,7 +10,6 @@ import com.todocine.entities.Actividad;
 import com.todocine.entities.Usuario;
 import com.todocine.enums.TipoActividad;
 import com.todocine.service.ActividadService;
-import com.todocine.utils.Constants;
 import com.todocine.utils.mapper.ActividadMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
@@ -21,7 +20,8 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
-import static com.todocine.utils.Constants.*;
+import static com.todocine.utils.Constants.TIMELINE_PAGE_SIZE;
+import static com.todocine.utils.Constants.USER_FORBIDDEN;
 
 @Service
 public class ActividadServiceImpl extends BaseServiceImpl implements ActividadService {

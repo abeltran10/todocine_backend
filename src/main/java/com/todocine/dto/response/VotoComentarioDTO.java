@@ -1,4 +1,4 @@
-package com.todocine.dto;
+package com.todocine.dto.response;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;

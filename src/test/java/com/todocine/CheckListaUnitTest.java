@@ -1,17 +1,17 @@
 package com.todocine;
 
+import com.abeltran.exceptions.ForbiddenException;
+import com.abeltran.exceptions.NotFoundException;
 import com.todocine.dao.ListaDAO;
 import com.todocine.dao.UsuarioDAO;
-import com.todocine.dto.response.ListaDTO;
 import com.todocine.dto.request.ListaReqDTO;
+import com.todocine.dto.response.ListaDTO;
 import com.todocine.dto.response.MovieListaDTO;
 import com.todocine.dto.response.Paginator;
 import com.todocine.entities.Lista;
 import com.todocine.entities.Movie;
-import com.todocine.enums.TipoActividad;
 import com.todocine.entities.Usuario;
-import com.abeltran.exceptions.ForbiddenException;
-import com.abeltran.exceptions.NotFoundException;
+import com.todocine.enums.TipoActividad;
 import com.todocine.service.ActividadService;
 import com.todocine.service.impl.ListaServiceImpl;
 import org.junit.jupiter.api.AfterEach;
@@ -32,7 +32,6 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.test.context.ActiveProfiles;
 
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 
@@ -143,11 +142,9 @@ public class CheckListaUnitTest {
         mockAuthenticatedUser(owner);
 
         ListaReqDTO reqDTO = new ListaReqDTO();
-        reqDTO.setUsername("abeltran");
         reqDTO.setNombre("Sci-Fi");
         reqDTO.setDescripcion("Clásicos");
 
-        when(usuarioDAO.findById("abeltran")).thenReturn(Optional.of(owner));
         when(listaDAO.save(any(Lista.class))).thenAnswer(invocation -> {
             Lista l = invocation.getArgument(0);
             l.setId(10L);
@@ -161,28 +158,13 @@ public class CheckListaUnitTest {
         assertEquals("Clásicos", created.getDescripcion());
         verify(listaDAO, times(1)).save(any(Lista.class));
         verify(actividadService, times(1)).guardarActividad(
-                eq(owner),
+                argThat(u -> u != null && owner.getUsername().equals(u.getUsername())),
                 eq(TipoActividad.CREACION_LISTA),
-                any(),
+                eq(10L),
                 eq("Sci-Fi"),
                 isNull(),
-                eq("Clásicos")
+                eq("Ha creado la lista: Clásicos")
         );
-    }
-
-    @Test
-    void createLista_usuarioDistinto_forbidden() {
-        LOG.info("createLista_usuarioDistinto_forbidden");
-        mockAuthenticatedUser(otherUser);
-
-        ListaReqDTO reqDTO = new ListaReqDTO();
-        reqDTO.setUsername("abeltran");
-        reqDTO.setNombre("Lista ajena");
-
-        when(usuarioDAO.findById("abeltran")).thenReturn(Optional.of(owner));
-
-        assertThrows(ForbiddenException.class, () -> listaService.createLista(reqDTO));
-        verify(listaDAO, never()).save(any());
     }
 
     // --- getMoviesByLista ---

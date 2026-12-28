@@ -1,10 +1,7 @@
 package com.todocine;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.todocine.dao.GanadorDAO;
-import com.todocine.dao.MovieDAO;
-import com.todocine.dao.UsuarioDAO;
-import com.todocine.dao.UsuarioMovieDAO;
+import com.todocine.dao.*;
 import com.todocine.dto.request.UsuarioReqDTO;
 import com.todocine.dto.response.UsuarioDTO;
 import com.todocine.entities.Usuario;
@@ -42,10 +39,35 @@ public class CheckUsuarioTest {
     private UsuarioDAO usuarioDAO;
 
     @Autowired
-    private GanadorDAO ganadorDAO;
+    private PremioDAO premioDAO;
+
+    @Autowired
+    private CategoriaDAO categoriaDAO;
+
+    @Autowired
+    private CategoriaPremioDAO categoriaPremioDAO;
 
     @Autowired
     private MovieDAO movieDAO;
+
+    @Autowired
+    private ValoracionListaDAO valoracionListaDAO;
+
+    @Autowired
+    private UsuarioMovieDAO favoritosDAO;
+
+    @Autowired
+    private GanadorDAO ganadorDAO;
+
+    @Autowired
+    private ListaDAO listaDAO;
+
+    @Autowired
+    private ComentarioDAO comentarioDAO;
+
+    @Autowired
+    private ActividadDAO actividadDAO;
+
 
     @Autowired
     private UsuarioMovieDAO usuarioMovieDAO;
@@ -63,10 +85,17 @@ public class CheckUsuarioTest {
 
     @BeforeAll
     void setUp() {
-        usuarioMovieDAO.deleteAll();
-        usuarioDAO.deleteAll();
         ganadorDAO.deleteAll();
+        categoriaPremioDAO.deleteAll();
+        categoriaDAO.deleteAll();
+        premioDAO.deleteAll();
+        favoritosDAO.deleteAll();
+        valoracionListaDAO.deleteAll();
+        listaDAO.deleteAll();
+        comentarioDAO.deleteAll();
         movieDAO.deleteAll();
+        actividadDAO.deleteAll();
+        usuarioDAO.deleteAll();
     }
 
     @BeforeEach

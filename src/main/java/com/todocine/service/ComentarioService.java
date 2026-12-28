@@ -1,7 +1,7 @@
 package com.todocine.service;
 
-import com.todocine.dto.VotoComentarioDTO;
 import com.todocine.dto.request.ComentarioReqDTO;
+import com.todocine.dto.request.VotoComentarioReqDTO;
 import com.todocine.dto.response.ComentarioDTO;
 
 import java.util.List;
@@ -15,7 +15,7 @@ public interface ComentarioService {
 
     ComentarioDTO updateComentario(Long comentarioId, ComentarioReqDTO comentarioReqDTO);
 
-    ComentarioDTO votarComentario(Long id, VotoComentarioDTO votoComentarioDTO);
+    ComentarioDTO votarComentario(Long id, VotoComentarioReqDTO votoComentarioDTO);
 
     void deleteComenatario(Long comentarioId);
 }

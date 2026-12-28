@@ -1,7 +1,7 @@
 package com.todocine;
 
 import com.todocine.dao.UsuarioDAO;
-import com.todocine.dao.UsuarioMovieRepo;
+import com.todocine.dao.UsuarioMovieDAO;
 import com.todocine.dto.response.MovieDTO;
 import com.todocine.dto.response.MovieDetailDTO;
 import com.todocine.dto.response.Paginator;
@@ -43,7 +43,7 @@ public class CheckUserMovieUnitTest {
     public static Logger LOG = LoggerFactory.getLogger(CheckUserMovieUnitTest.class);
 
     @Mock
-    private UsuarioMovieRepo usuarioMovieRepo;
+    private UsuarioMovieDAO usuarioMovieDAO;
 
     @Mock
     private UsuarioDAO usuarioDAO;
@@ -96,7 +96,7 @@ public class CheckUserMovieUnitTest {
         Paginator<UsuarioMovie> usuarioMovies = new Paginator<>();
         usuarioMovies.setResults(Arrays.asList(usuarioMovie));
 
-        Mockito.when(usuarioMovieRepo.getUserMoviesByFilter(usuarioDTO.getUsername(), null, null,21,  1)).thenReturn(usuarioMovies);
+        Mockito.when(usuarioMovieDAO.getUserMoviesByFilter(usuarioDTO.getUsername(), null, null,12,  1)).thenReturn(usuarioMovies);
 
         Paginator<MovieDetailDTO> paginator = usuarioMovieService.getUsuarioMovies(usuarioDTO.getUsername(), null, null, 1);
         assertNotNull(paginator);

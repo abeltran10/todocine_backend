@@ -1,12 +1,11 @@
 package com.todocine;
 
 import com.abeltran.exceptions.ConflictException;
-import com.abeltran.exceptions.ForbiddenException;
 import com.abeltran.exceptions.NotFoundException;
 import com.todocine.dao.ComentarioDAO;
 import com.todocine.dao.MovieDAO;
-import com.todocine.dto.VotoComentarioDTO;
 import com.todocine.dto.request.ComentarioReqDTO;
+import com.todocine.dto.request.VotoComentarioReqDTO;
 import com.todocine.dto.response.ComentarioDTO;
 import com.todocine.entities.*;
 import com.todocine.enums.TipoActividad;
@@ -23,7 +22,6 @@ import org.mockito.Mock;
 import org.mockito.Mockito;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContext;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -133,7 +131,6 @@ public class CheckComentarioUnitTest {
         mockAuthenticatedUser(usuario);
 
         ComentarioReqDTO req = new ComentarioReqDTO();
-        req.setUsername("test");
         req.setMovieId(906126L);
         req.setContenido("Gran película");
 
@@ -154,33 +151,18 @@ public class CheckComentarioUnitTest {
         verify(actividadService).guardarActividad(
                 any(Usuario.class),
                 eq(TipoActividad.POST_COMENTARIO),
-                eq(100L),
+                eq(906126L),
                 eq("La sociedad de la nieve"),
                 eq("/poster.jpg"),
-                eq("Comentario en la película 906126")
+                eq("Ha añadido un comentario: Gran película")
         );
     }
-
-    @Test
-    void insertarComentario_usuarioDistinto_lanzaForbidden() {
-        mockAuthenticatedUser(usuario);
-
-        ComentarioReqDTO req = new ComentarioReqDTO();
-        req.setUsername("otroUsuario");
-        req.setMovieId(906126L);
-        req.setContenido("Intento no autorizado");
-
-        assertThrows(ForbiddenException.class, () -> comentarioService.insertarComentario(req));
-        verify(comentarioDAO, never()).save(any());
-    }
-
 
     @Test
     void insertarComentario_duplicado_lanzaConflict() {
         mockAuthenticatedUser(usuario);
 
         ComentarioReqDTO req = new ComentarioReqDTO();
-        req.setUsername("test");
         req.setMovieId(906126L);
         req.setContenido("Repetido");
 
@@ -198,9 +180,8 @@ public class CheckComentarioUnitTest {
     void votarComentario_nuevoVotoOk() {
         mockAuthenticatedUser(usuario);
 
-        VotoComentarioDTO dto = new VotoComentarioDTO();
+        VotoComentarioReqDTO dto = new VotoComentarioReqDTO();
         dto.setComentarioId(10L);
-        dto.setUsername("test");
         dto.setVoto(TipoVoto.LIKE.getValue());
 
         when(comentarioDAO.findById(10L)).thenReturn(Optional.of(comentario));
@@ -215,10 +196,10 @@ public class CheckComentarioUnitTest {
         verify(actividadService).guardarActividad(
                 any(Usuario.class),
                 eq(TipoActividad.VOTO_COMENTARIO),
-                eq(10L),
+                eq(comentario.getMovie().getId()), // o el Long esperado, ej. 906126L
                 eq("La sociedad de la nieve"),
                 eq("/poster.jpg"),
-                eq("Voto para el comentario " + TipoVoto.LIKE.getName())
+                eq("Ha votado " + TipoVoto.LIKE.getName() + " para el comentario: " + comentario.getContenido())
         );
     }
 
@@ -231,9 +212,8 @@ public class CheckComentarioUnitTest {
         votoExistente.setTipo(TipoVoto.LIKE);
         comentario.getVotes().add(votoExistente);
 
-        VotoComentarioDTO dto = new VotoComentarioDTO();
+        VotoComentarioReqDTO dto = new VotoComentarioReqDTO();
         dto.setComentarioId(10L);
-        dto.setUsername("test");
         dto.setVoto(TipoVoto.DISLIKE.getValue());
 
         when(comentarioDAO.findById(10L)).thenReturn(Optional.of(comentario));

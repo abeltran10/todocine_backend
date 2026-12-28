@@ -7,9 +7,6 @@ public class ComentarioReqDTO {
 
     private Long id;
 
-    @NotBlank
-    private String username;
-
     @NotNull
     private Long movieId;
 
@@ -24,14 +21,6 @@ public class ComentarioReqDTO {
 
     public void setId(Long id) {
         this.id = id;
-    }
-
-    public String getUsername() {
-        return username;
-    }
-
-    public void setUsername(String username) {
-        this.username = username;
     }
 
     public Long getMovieId() {

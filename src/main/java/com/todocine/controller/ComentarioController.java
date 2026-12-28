@@ -1,7 +1,7 @@
 package com.todocine.controller;
 
-import com.todocine.dto.VotoComentarioDTO;
 import com.todocine.dto.request.ComentarioReqDTO;
+import com.todocine.dto.request.VotoComentarioReqDTO;
 import com.todocine.dto.response.ComentarioDTO;
 import com.todocine.service.ComentarioService;
 import jakarta.validation.Valid;
@@ -9,10 +9,8 @@ import jakarta.validation.constraints.NotNull;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
-
 
 import java.util.List;
 
@@ -33,7 +31,7 @@ public class ComentarioController {
 
     @PutMapping("/{id}/votos")
     public ResponseEntity<ComentarioDTO> votarComentario(@NotNull @PathVariable("id") Long id,
-                                                          @Valid @RequestBody VotoComentarioDTO votoComentarioDTO) {
+                                                          @Valid @RequestBody VotoComentarioReqDTO votoComentarioDTO) {
         return new ResponseEntity<>(comentarioService.votarComentario(id, votoComentarioDTO), HttpStatus.OK);
     }
 
