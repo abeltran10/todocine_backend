@@ -20,7 +20,7 @@ public class Constants {
 
     public static final String USER_NOTFOUND = "No existe el usuario";
 
-    public static final String USER_FORBIDDEN = "El usuario no es el de la sesión";
+    public static final String USER_FORBIDDEN = "El usuario no tiene permiso para acceder al recurso";
 
     public static final String USER_EXISTS = "Un usuario con ese nombre ya existe";
 
@@ -67,4 +67,5 @@ public class Constants {
     public static final int MOVIELIST_PAGE_SIZE = 5;
     public static final int LISTAS_PAGE_SIZE = 9;
     public static final int FAVOURITES_PAGE_SIZE = 12;
+    public static final int TIMELINE_PAGE_SIZE = 15;
 }
