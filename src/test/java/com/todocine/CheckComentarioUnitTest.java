@@ -4,8 +4,8 @@ import com.abeltran.exceptions.ConflictException;
 import com.abeltran.exceptions.NotFoundException;
 import com.todocine.dao.ComentarioDAO;
 import com.todocine.dao.MovieDAO;
+import com.todocine.dto.VotoComentarioDTO;
 import com.todocine.dto.request.ComentarioReqDTO;
-import com.todocine.dto.request.VotoComentarioReqDTO;
 import com.todocine.dto.response.ComentarioDTO;
 import com.todocine.entities.*;
 import com.todocine.enums.TipoActividad;
@@ -180,7 +180,8 @@ public class CheckComentarioUnitTest {
     void votarComentario_nuevoVotoOk() {
         mockAuthenticatedUser(usuario);
 
-        VotoComentarioReqDTO dto = new VotoComentarioReqDTO();
+        VotoComentarioDTO dto = new VotoComentarioDTO();
+        dto.setUsername("test");
         dto.setComentarioId(10L);
         dto.setVoto(TipoVoto.LIKE.getValue());
 
@@ -212,7 +213,8 @@ public class CheckComentarioUnitTest {
         votoExistente.setTipo(TipoVoto.LIKE);
         comentario.getVotes().add(votoExistente);
 
-        VotoComentarioReqDTO dto = new VotoComentarioReqDTO();
+        VotoComentarioDTO dto = new VotoComentarioDTO();
+        dto.setUsername("test");
         dto.setComentarioId(10L);
         dto.setVoto(TipoVoto.DISLIKE.getValue());
 

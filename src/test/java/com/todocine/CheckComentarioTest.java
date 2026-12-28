@@ -2,8 +2,8 @@ package com.todocine;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.todocine.dao.*;
+import com.todocine.dto.VotoComentarioDTO;
 import com.todocine.dto.request.ComentarioReqDTO;
-import com.todocine.dto.response.VotoComentarioDTO;
 import com.todocine.entities.*;
 import com.todocine.enums.TipoVoto;
 import com.todocine.service.TMDBService;
