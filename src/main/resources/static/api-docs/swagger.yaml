@@ -976,8 +976,9 @@ components:
 
     UsuarioMovieDTO:
       type: object
-      required: [ favoritos, vista]
+      required: [ movieId, favoritos, vista ]
       properties:
+        movieId: { type: integer, format: int64, description: "Movie ID" }
         favoritos: { type: boolean, description: "Favorite status" }
         vista: { type: boolean, description: "Watch status" }
         voto: { type: number, format: double, nullable: true, description: "Personal score" }
