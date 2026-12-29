@@ -201,6 +201,7 @@ Returns a paginated list of all movie lists created by a specific user.
 | --------------- | ------ |
 | BearerAuth |  |
 
+
 ---
 
 ### [GET] /listas
@@ -335,6 +336,36 @@ Permanently removes the list from the user's profile.
 | --------------- | ------ |
 | BearerAuth |  |
 
+### [GET] /listas/{id}/movies
+**Get paginated movies from the list**
+
+Returns paginated movies from the list.
+
+#### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ------ |
+| orderBy | query | Sorting field (e.g., title) | No | string |
+| direction | query | Sorting direction (e.g., asc) | No | string |
+| page | query | Requested page number | Yes | integer |
+| id | path | Unique identifier of the specific list of movies | Yes | long |
+
+#### Responses
+
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 200 | Movies from the list retrieved successfully | **application/json**: [Paginator](#paginator)<br> |
+| 400 | Invalid data. |  |
+| 403 | Access denied. |  |
+| 404 | Not found. |  |
+
+##### Security
+
+| Security Schema | Scopes |
+| --------------- | ------ |
+| BearerAuth |  |
+
+
 ### [POST] /listas/{listaId}/movies/{movieId}
 **Add movie to list**
 
@@ -440,7 +471,6 @@ Updates or posts an opinion about the list
 | ---- | ----------- | ------ |
 | 200 | Opinion created or updated successfully | **application/json**: [ValoracionListaDTO](#valoracionlistadto)<br> |
 | 400 | Invalid data. |  |
-| 403 | Access denied. |  |
 | 404 | Not found. |  |
 
 ##### Security
@@ -572,7 +602,6 @@ Requires ADMIN role.
 | --------------- | ------ |
 | BearerAuth |  |
 
----
 
 ### [GET] /premios/{id}
 **Get specific award**
@@ -625,7 +654,6 @@ Requires ADMIN role.
 | Security Schema | Scopes |
 | --------------- | ------ |
 | BearerAuth |  |
-
 
 ---
 
@@ -750,7 +778,7 @@ Like or dislike the comment
 
 | Required | Schema |
 | -------- | ------ |
-|  Yes | **application/json**: [VotoComentarioDTO](#votocomentariodto)<br> |
+|  Yes | **application/json**: [VotoComentarioReqDTO](#votocomentarioreqdto)<br> |
 
 #### Responses
 
@@ -758,7 +786,6 @@ Like or dislike the comment
 | ---- | ----------- | ------ |
 | 200 | Vote added successfully | **application/json**: [ComentarioDTO](#comentariodto)<br> |
 | 400 | Invalid data. |  |
-| 403 | Access denied. |  |
 | 404 | Not found. |  |
 
 ##### Security
@@ -794,7 +821,6 @@ Delete a comment by comment ID
 | BearerAuth |  |
 
 ---
-
 ### Schemas
 
 #### UsuarioReqDTO
@@ -865,7 +891,6 @@ Delete a comment by comment ID
 
 | Name | Type | Description | Required |
 | ---- | ---- | ----------- | -------- |
-| username | string | Username | Yes |
 | movieId | long | Movie ID | Yes |
 | favoritos | boolean | Favorite status | Yes |
 | vista | boolean | Watch status | Yes |
@@ -977,7 +1002,6 @@ Delete a comment by comment ID
 | listaId | long | Unique list ID | Yes |
 | puntuacion | double | Rating | Yes |
 | comentario | string | A comment about the list | No |
-| username | string | Opinion owner | Yes |
 | fecha | string | Opinion creation date | No |
 
 #### VotoComentarioDTO
@@ -985,6 +1009,13 @@ Delete a comment by comment ID
 | Name | Type | Description | Required |
 | ---- | ---- | ----------- | -------- |
 | username | string | Username | Yes |
+| comentarioId | long | Comment unique ID | Yes |
+| voto | integer | Type of vote (0 = DISLIKE, 1 = LIKE) | Yes |
+
+#### VotoComentarioReqDTO
+
+| Name | Type | Description | Required |
+| ---- | ---- | ----------- | -------- |
 | comentarioId | long | Comment unique ID | Yes |
 | voto | integer | Type of vote (0 = DISLIKE, 1 = LIKE) | Yes |
 
