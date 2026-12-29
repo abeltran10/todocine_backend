@@ -1,5 +1,9 @@
 package com.todocine.service.impl;
 
+import com.abeltran.exceptions.BadGatewayException;
+import com.abeltran.exceptions.BadRequestException;
+import com.abeltran.exceptions.ForbiddenException;
+import com.abeltran.exceptions.NotFoundException;
 import com.abeltran.service.impl.BaseServiceImpl;
 import com.todocine.dao.MovieDAO;
 import com.todocine.dao.UsuarioMovieDAO;
@@ -12,7 +16,6 @@ import com.todocine.entities.UserMovieId;
 import com.todocine.entities.Usuario;
 import com.todocine.entities.UsuarioMovie;
 import com.todocine.enums.TipoActividad;
-import com.abeltran.exceptions.*;
 import com.todocine.service.ActividadService;
 import com.todocine.service.TMDBService;
 import com.todocine.service.UsuarioMovieService;

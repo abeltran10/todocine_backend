@@ -1,9 +1,12 @@
 package com.todocine.service.impl;
 
+import com.abeltran.exceptions.BadGatewayException;
+import com.abeltran.exceptions.BadRequestException;
+import com.abeltran.exceptions.ForbiddenException;
+import com.abeltran.exceptions.NotFoundException;
 import com.abeltran.service.impl.BaseServiceImpl;
 import com.todocine.dao.ListaDAO;
 import com.todocine.dao.MovieDAO;
-import com.todocine.dao.UsuarioDAO;
 import com.todocine.dto.request.ListaReqDTO;
 import com.todocine.dto.response.ListaDTO;
 import com.todocine.dto.response.MovieDTO;
@@ -13,7 +16,6 @@ import com.todocine.entities.Lista;
 import com.todocine.entities.Movie;
 import com.todocine.entities.Usuario;
 import com.todocine.enums.TipoActividad;
-import com.abeltran.exceptions.*;
 import com.todocine.service.ActividadService;
 import com.todocine.service.ListaService;
 import com.todocine.service.TMDBService;
@@ -41,9 +43,6 @@ public class ListaServiceImpl extends BaseServiceImpl implements ListaService {
 
     @Autowired
     private MovieDAO movieDAO;
-
-    @Autowired
-    private UsuarioDAO usuarioDAO;
 
     @Autowired
     private TMDBService tmdbService;
@@ -96,11 +95,7 @@ public class ListaServiceImpl extends BaseServiceImpl implements ListaService {
     @Override
     @Transactional
     public ListaDTO createLista(ListaReqDTO listaDTO) {
-        Usuario usuario = usuarioDAO.findById(listaDTO.getUsername()).orElse(null);
-
-        if (usuario == null || !getCurrentUsername().equals(usuario.getUsername())) {
-            throw new ForbiddenException(USER_FORBIDDEN);
-        }
+        Usuario usuario = new Usuario(getCurrentUsername());
 
         Lista lista = new Lista();
         lista.setNombre(listaDTO.getNombre());
@@ -119,17 +114,15 @@ public class ListaServiceImpl extends BaseServiceImpl implements ListaService {
     @Override
     @Transactional
     public ListaDTO updateLista(Long id, ListaReqDTO listaDTO) {
-        Usuario usuario = usuarioDAO.findById(listaDTO.getUsername()).orElse(null);
-
-        if (usuario == null || !getCurrentUsername().equals(usuario.getUsername()))
-            throw new ForbiddenException(USER_FORBIDDEN);
-
         if (!id.equals(listaDTO.getId())) {
             throw new BadRequestException(ID_NOT_MATCH);
         }
 
         Lista listaExistente = listaDAO.findById(id)
                 .orElseThrow(() -> new NotFoundException(LISTA_NOT_FOUND));
+
+        if (!getCurrentUsername().equals(listaExistente.getUsuario().getUsername()))
+            throw new ForbiddenException(USER_FORBIDDEN);
 
         TipoActividad tipoActividad = getTipoActividad(listaExistente, listaDTO);
         String detalleExtra = buildDetalleExtra(listaExistente, listaDTO, tipoActividad);
@@ -140,7 +133,7 @@ public class ListaServiceImpl extends BaseServiceImpl implements ListaService {
 
         listaDAO.save(listaExistente);
 
-        actividadService.guardarActividad(usuario, tipoActividad, listaExistente.getId(), listaDTO.getNombre(),
+        actividadService.guardarActividad(listaExistente.getUsuario(), tipoActividad, listaExistente.getId(), listaDTO.getNombre(),
                 null, detalleExtra);
 
         return ListaMapper.toDTO(listaExistente);

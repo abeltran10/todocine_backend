@@ -1,7 +1,6 @@
 package com.todocine;
 
-import com.todocine.dao.MovieDAO;
-import com.todocine.dao.UsuarioDAO;
+import com.todocine.dao.*;
 import com.todocine.dto.response.MovieDTO;
 import com.todocine.entities.Movie;
 import com.todocine.entities.Usuario;
@@ -40,6 +39,33 @@ public class CheckMoviesTest {
     private UsuarioDAO usuarioDAO;
 
     @Autowired
+    private PremioDAO premioDAO;
+
+    @Autowired
+    private CategoriaDAO categoriaDAO;
+
+    @Autowired
+    private CategoriaPremioDAO categoriaPremioDAO;
+
+    @Autowired
+    private ValoracionListaDAO valoracionListaDAO;
+
+    @Autowired
+    private UsuarioMovieDAO favoritosDAO;
+
+    @Autowired
+    private GanadorDAO ganadorDAO;
+
+    @Autowired
+    private ListaDAO listaDAO;
+
+    @Autowired
+    private ComentarioDAO comentarioDAO;
+
+    @Autowired
+    private ActividadDAO actividadDAO;
+
+    @Autowired
     private TMDBService tmdbService;
 
     private Usuario usuario;
@@ -49,6 +75,16 @@ public class CheckMoviesTest {
 
     @BeforeAll
     void setUp() {
+        ganadorDAO.deleteAll();
+        categoriaPremioDAO.deleteAll();
+        categoriaDAO.deleteAll();
+        premioDAO.deleteAll();
+        favoritosDAO.deleteAll();
+        valoracionListaDAO.deleteAll();
+        listaDAO.deleteAll();
+        comentarioDAO.deleteAll();
+        movieDAO.deleteAll();
+        actividadDAO.deleteAll();
         usuarioDAO.deleteAll();
 
         usuario = new Usuario("test", "1234");

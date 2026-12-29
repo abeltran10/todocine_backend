@@ -1,5 +1,8 @@
 package com.todocine.service.impl;
 
+import com.abeltran.exceptions.BadRequestException;
+import com.abeltran.exceptions.ForbiddenException;
+import com.abeltran.exceptions.NotFoundException;
 import com.abeltran.service.impl.BaseServiceImpl;
 import com.todocine.dao.ListaDAO;
 import com.todocine.dao.UsuarioDAO;
@@ -11,7 +14,6 @@ import com.todocine.entities.Usuario;
 import com.todocine.entities.ValoracionLista;
 import com.todocine.entities.ValoracionListaId;
 import com.todocine.enums.TipoActividad;
-import com.abeltran.exceptions.*;
 import com.todocine.service.ActividadService;
 import com.todocine.service.ValoracionListaService;
 import com.todocine.utils.mapper.ValoracionMapper;
@@ -44,37 +46,39 @@ public class ValoracionListaServiceImpl extends BaseServiceImpl implements Valor
     public ValoracionListaDTO guardarValoracionLista(Long listaId, ValoracionListaReqDTO valoracionListaReqDTO) {
         ValoracionLista valoracionLista = null;
         boolean exist = true;
-        Usuario usuario = usuarioDAO.findById(valoracionListaReqDTO.getUsername()).orElse(null);
+        Usuario usuario = null;
 
         if (!listaId.equals(valoracionListaReqDTO.getListaId())) {
             throw new BadRequestException(ID_NOT_MATCH);
         }
 
-        if (usuario != null && getCurrentUsername().equals(usuario.getUsername())) {
-
-            Lista lista = listaDAO.findById(valoracionListaReqDTO.getListaId()).orElseThrow(() -> new NotFoundException(LISTA_NOT_FOUND));
-
-            ValoracionListaId id = new ValoracionListaId(usuario, lista);
-            valoracionLista = valoracionListaDAO.findById(id).orElse(null);
-
-            if (valoracionLista == null) {
-                valoracionLista = new ValoracionLista(id);
-                valoracionLista.setFecha(LocalDateTime.now());
-
-                exist = false;
-            }
-
-            valoracionLista.setComentario(valoracionListaReqDTO.getComentario());
-            valoracionLista.setPuntuacion(valoracionListaReqDTO.getPuntuacion());
-
-            actividadService.guardarActividad(usuario, TipoActividad.VALORACION_LISTA, lista.getId(), lista.getNombre(),
-                    null, buildDetalleExtra(exist, valoracionLista));
-
-            return ValoracionMapper.toDTO(valoracionListaDAO.save(valoracionLista));
-
-        } else {
+        if (!getCurrentUsername().equals(valoracionListaReqDTO.getUsername())) {
             throw new ForbiddenException(USER_FORBIDDEN);
         }
+
+        usuario = new Usuario(getCurrentUsername());
+
+        Lista lista = listaDAO.findById(valoracionListaReqDTO.getListaId()).orElseThrow(() -> new NotFoundException(LISTA_NOT_FOUND));
+
+        ValoracionListaId id = new ValoracionListaId(usuario, lista);
+        valoracionLista = valoracionListaDAO.findById(id).orElse(null);
+
+        if (valoracionLista == null) {
+            valoracionLista = new ValoracionLista(id);
+            valoracionLista.setFecha(LocalDateTime.now());
+
+            exist = false;
+        }
+
+        valoracionLista.setComentario(valoracionListaReqDTO.getComentario());
+        valoracionLista.setPuntuacion(valoracionListaReqDTO.getPuntuacion());
+
+        actividadService.guardarActividad(usuario, TipoActividad.VALORACION_LISTA, lista.getId(), lista.getNombre(),
+                null, buildDetalleExtra(exist, valoracionLista));
+
+        return ValoracionMapper.toDTO(valoracionListaDAO.save(valoracionLista));
+
+
     }
 
     @Override

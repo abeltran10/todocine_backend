@@ -50,12 +50,24 @@ public class CheckGanadorTest {
     private UsuarioMovieDAO favoritosDAO;
 
     @Autowired
-    private GanadorDAO ganadorDAO;
+    private ValoracionListaDAO valoracionListaDAO;
 
-    private Long premioId;
+    @Autowired
+    private ListaDAO listaDAO;
+
+    @Autowired
+    private ComentarioDAO comentarioDAO;
+
+    @Autowired
+    private ActividadDAO actividadDAO;
+
+    @Autowired
+    private GanadorDAO ganadorDAO;
 
     @Autowired
     private UsuarioDAO usuarioDAO;
+
+    private Long premioId;
 
     private Usuario usuario;
 
@@ -69,7 +81,13 @@ public class CheckGanadorTest {
         categoriaDAO.deleteAll();
         premioDAO.deleteAll();
         favoritosDAO.deleteAll();
+        valoracionListaDAO.deleteAll();
+        listaDAO.deleteAll();
+        comentarioDAO.deleteAll();
         movieDAO.deleteAll();
+        actividadDAO.deleteAll();
+        usuarioDAO.deleteAll();
+
 
         Movie movie = null;
 

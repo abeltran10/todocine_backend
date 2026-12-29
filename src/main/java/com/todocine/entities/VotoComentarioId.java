@@ -1,7 +1,6 @@
 package com.todocine.entities;
 
 import jakarta.persistence.Embeddable;
-import jakarta.persistence.ForeignKey;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 

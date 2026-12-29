@@ -1,5 +1,6 @@
 package com.todocine.service.impl;
 
+import com.abeltran.exceptions.*;
 import com.abeltran.service.impl.BaseServiceImpl;
 import com.todocine.dao.ComentarioDAO;
 import com.todocine.dao.MovieDAO;
@@ -10,7 +11,6 @@ import com.todocine.dto.response.MovieDTO;
 import com.todocine.entities.*;
 import com.todocine.enums.TipoActividad;
 import com.todocine.enums.TipoVoto;
-import com.abeltran.exceptions.*;
 import com.todocine.service.ActividadService;
 import com.todocine.service.ComentarioService;
 import com.todocine.service.TMDBService;
@@ -18,7 +18,6 @@ import com.todocine.utils.Constants;
 import com.todocine.utils.mapper.ComentarioMapper;
 import com.todocine.utils.mapper.MovieMapper;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -70,9 +69,6 @@ public class ComentarioServiceImpl extends BaseServiceImpl implements Comentario
     @Transactional
     public ComentarioDTO insertarComentario(ComentarioReqDTO comentarioReqDTO) {
         Comentario parent = null;
-
-        if (!getCurrentUsername().equals(comentarioReqDTO.getUsername()))
-            throw new ForbiddenException(USER_FORBIDDEN);
 
         Movie movie = getMovie(comentarioReqDTO.getMovieId());
 

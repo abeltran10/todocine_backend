@@ -23,6 +23,7 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.test.context.ActiveProfiles;
 
+import java.time.LocalDate;
 import java.util.Arrays;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -47,6 +48,7 @@ public class CheckGanadorUnitarioTest {
     static void setUp() {
         Movie movie1 = new Movie(123L);
         movie1.setTitle("La sociedad de la nieve");
+        movie1.setReleaseDate(LocalDate.of(2024, 1, 1));
 
 
         Categoria categoria2 = new Categoria();

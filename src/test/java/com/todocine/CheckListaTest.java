@@ -1,12 +1,9 @@
 package com.todocine;
 
-import com.abeltran.exceptions.ForbiddenException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.todocine.dao.*;
 import com.todocine.dto.request.ListaReqDTO;
 import com.todocine.dto.response.MovieDTO;
-import com.todocine.dto.response.MovieListaDTO;
-import com.todocine.dto.response.Paginator;
 import com.todocine.entities.Lista;
 import com.todocine.entities.Movie;
 import com.todocine.entities.Usuario;
@@ -26,12 +23,7 @@ import org.springframework.test.web.servlet.MockMvc;
 import java.io.IOException;
 import java.time.LocalDate;
 import java.util.List;
-import java.util.Optional;
 
-import static org.junit.jupiter.api.Assertions.*;
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.Mockito.*;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.authentication;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
@@ -78,6 +70,9 @@ public class CheckListaTest {
     private UsuarioDAO usuarioDAO;
 
     @Autowired
+    private ActividadDAO actividadDAO;
+
+    @Autowired
     private MockMvc mockMvc;
 
     private Usuario usuario;
@@ -99,6 +94,8 @@ public class CheckListaTest {
         listaDAO.deleteAll();
         comentarioDAO.deleteAll();
         movieDAO.deleteAll();
+        actividadDAO.deleteAll();
+        usuarioDAO.deleteAll();
 
         Movie movie = null;
 
@@ -147,7 +144,6 @@ public class CheckListaTest {
     @Test
     void crearLista() {
         ListaReqDTO reqDTO = new ListaReqDTO();
-        reqDTO.setUsername("test");
         reqDTO.setNombre("Sci-Fi");
         reqDTO.setDescripcion("Clásicos");
 
@@ -158,25 +154,6 @@ public class CheckListaTest {
                             .with(authentication(new UsernamePasswordAuthenticationToken(usuario, usuario.getPassword(), usuario.getAuthorities()))))
                     .andExpect(status().isCreated())
                     .andExpect(jsonPath("$.nombre").value("Sci-Fi"));
-        } catch (Exception e) {
-            throw new RuntimeException(e);
-        }
-    }
-
-    @Test
-    void createLista_usuarioDistinto_forbidden() {
-
-        ListaReqDTO reqDTO = new ListaReqDTO();
-        reqDTO.setUsername("abeltran");
-        reqDTO.setNombre("Sci-Fi");
-        reqDTO.setDescripcion("Clásicos");
-
-        try {
-            mockMvc.perform(post("/listas")
-                            .contentType(MediaType.APPLICATION_JSON)
-                            .content(objectMapper.writeValueAsString(reqDTO))
-                            .with(authentication(new UsernamePasswordAuthenticationToken(usuario, usuario.getPassword(), usuario.getAuthorities()))))
-                    .andExpect(status().isForbidden());
         } catch (Exception e) {
             throw new RuntimeException(e);
         }

@@ -1,6 +1,9 @@
 package com.todocine.service.impl;
 
 
+import com.abeltran.exceptions.BadGatewayException;
+import com.abeltran.exceptions.BadRequestException;
+import com.abeltran.exceptions.NotFoundException;
 import com.abeltran.service.impl.BaseServiceImpl;
 import com.todocine.dao.ComentarioDAO;
 import com.todocine.dao.MovieDAO;
@@ -8,8 +11,10 @@ import com.todocine.dao.UsuarioMovieDAO;
 import com.todocine.dto.response.MovieDTO;
 import com.todocine.dto.response.MovieDetailDTO;
 import com.todocine.dto.response.Paginator;
-import com.todocine.entities.*;
-import com.abeltran.exceptions.*;
+import com.todocine.entities.Movie;
+import com.todocine.entities.UserMovieId;
+import com.todocine.entities.Usuario;
+import com.todocine.entities.UsuarioMovie;
 import com.todocine.service.MovieService;
 import com.todocine.service.TMDBService;
 import com.todocine.utils.mapper.MovieMapper;
@@ -20,7 +25,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.io.IOException;
-import java.util.List;
 import java.util.Map;
 
 import static com.todocine.utils.Constants.*;

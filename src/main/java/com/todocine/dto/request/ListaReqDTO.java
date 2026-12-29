@@ -12,9 +12,6 @@ public class ListaReqDTO {
     @NotBlank
     private String descripcion;
 
-    @NotBlank
-    private String username;
-
     private Boolean publica;
 
     public ListaReqDTO() {
@@ -46,14 +43,6 @@ public class ListaReqDTO {
 
     public void setDescripcion(String descripcion) {
         this.descripcion = descripcion;
-    }
-
-    public String getUsername() {
-        return username;
-    }
-
-    public void setUsername(String username) {
-        this.username = username;
     }
 
     public Boolean getPublica() {
