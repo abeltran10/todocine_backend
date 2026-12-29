@@ -1,7 +1,7 @@
 package com.todocine.service;
 
-import com.todocine.dto.request.VotoComentarioReqDTO;
 import com.todocine.dto.request.ComentarioReqDTO;
+import com.todocine.dto.request.VotoComentarioReqDTO;
 import com.todocine.dto.response.ComentarioDTO;
 
 import java.util.List;

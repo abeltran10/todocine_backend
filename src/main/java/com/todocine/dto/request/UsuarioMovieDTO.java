@@ -28,7 +28,10 @@ public class UsuarioMovieDTO {
     public Long getMovieId() {
         return movieId;
     }
-    public void setMovieId(Long movieId) {}
+
+    public void setMovieId(Long movieId) {
+        this.movieId = movieId;
+    }
 
     public Boolean getFavoritos() {
         return favoritos;

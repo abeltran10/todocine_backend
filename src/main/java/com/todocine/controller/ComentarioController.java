@@ -1,7 +1,7 @@
 package com.todocine.controller;
 
-import com.todocine.dto.request.VotoComentarioReqDTO;
 import com.todocine.dto.request.ComentarioReqDTO;
+import com.todocine.dto.request.VotoComentarioReqDTO;
 import com.todocine.dto.response.ComentarioDTO;
 import com.todocine.service.ComentarioService;
 import jakarta.validation.Valid;
