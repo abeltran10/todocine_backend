@@ -90,12 +90,12 @@ public class UsuarioMovieServiceImpl extends BaseServiceImpl implements UsuarioM
     @Override
     @Transactional
     public MovieDetailDTO updateUsuarioMovie(String username, Long movieId, UsuarioMovieDTO usuarioMovieDTO) {
-        if (!username.equals(usuarioMovieDTO.getUsername()) || !movieId.equals(usuarioMovieDTO.getMovieId())) {
-            throw new BadRequestException(ID_NOT_MATCH);
-        }
-
         if (!getCurrentUsername().equals(username)) {
             throw new ForbiddenException(USER_FORBIDDEN);
+        }
+
+        if (!movieId.equals(usuarioMovieDTO.getMovieId())) {
+            throw new BadRequestException(ID_NOT_MATCH);
         }
 
         try {
@@ -177,7 +177,7 @@ public class UsuarioMovieServiceImpl extends BaseServiceImpl implements UsuarioM
 
     private UsuarioMovie upsertUsuarioMovie(UsuarioMovie existing, UsuarioMovieDTO dto) {
         if (existing == null) {
-            return UsuarioMovieMapper.toEntity(dto);
+            return UsuarioMovieMapper.toEntity(dto, getCurrentUsername());
         }
         existing.setFavoritos(dto.getFavoritos());
         existing.setVista(dto.getVista());

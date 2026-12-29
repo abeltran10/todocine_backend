@@ -4,8 +4,8 @@ import com.abeltran.exceptions.*;
 import com.abeltran.service.impl.BaseServiceImpl;
 import com.todocine.dao.ComentarioDAO;
 import com.todocine.dao.MovieDAO;
-import com.todocine.dto.VotoComentarioDTO;
 import com.todocine.dto.request.ComentarioReqDTO;
+import com.todocine.dto.request.VotoComentarioReqDTO;
 import com.todocine.dto.response.ComentarioDTO;
 import com.todocine.dto.response.MovieDTO;
 import com.todocine.entities.*;
@@ -139,19 +139,15 @@ public class ComentarioServiceImpl extends BaseServiceImpl implements Comentario
 
     @Override
     @Transactional
-    public ComentarioDTO votarComentario(Long id, VotoComentarioDTO votoComentarioDTO) {
-        if (!id.equals(votoComentarioDTO.getComentarioId())) {
+    public ComentarioDTO votarComentario(Long id, VotoComentarioReqDTO votoComentarioReqDTO) {
+        if (!id.equals(votoComentarioReqDTO.getComentarioId())) {
             throw new BadRequestException(ID_NOT_MATCH);
         }
 
-        if (!getCurrentUsername().equals(votoComentarioDTO.getUsername())) {
-            throw new ForbiddenException(Constants.USER_FORBIDDEN);
-        }
-
-        Comentario comentario = comentarioDAO.findById(votoComentarioDTO.getComentarioId())
+        Comentario comentario = comentarioDAO.findById(votoComentarioReqDTO.getComentarioId())
                 .orElseThrow(() -> new NotFoundException(COMMENT_NOTEXISTS));
 
-        TipoVoto nuevoTipo = TipoVoto.LIKE.getValue() == votoComentarioDTO.getVoto()
+        TipoVoto nuevoTipo = TipoVoto.LIKE.getValue() == votoComentarioReqDTO.getVoto()
                 ? TipoVoto.LIKE
                 : TipoVoto.DISLIKE;
 

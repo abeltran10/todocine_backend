@@ -2,8 +2,8 @@ package com.todocine;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.todocine.dao.*;
-import com.todocine.dto.VotoComentarioDTO;
 import com.todocine.dto.request.ComentarioReqDTO;
+import com.todocine.dto.request.VotoComentarioReqDTO;
 import com.todocine.entities.*;
 import com.todocine.enums.TipoVoto;
 import com.todocine.service.TMDBService;
@@ -194,9 +194,8 @@ public class CheckComentarioTest {
 
     @Test
     void votarComentario_nuevoVotoOk() {
-        VotoComentarioDTO req = new VotoComentarioDTO();
+        VotoComentarioReqDTO req = new VotoComentarioReqDTO();
         req.setComentarioId(comentario.getId());
-        req.setUsername("test");
         req.setVoto(TipoVoto.LIKE.getValue());
 
         try {
@@ -220,9 +219,8 @@ public class CheckComentarioTest {
 
         comentarioDAO.save(comentario);
 
-        VotoComentarioDTO req = new VotoComentarioDTO();
+        VotoComentarioReqDTO req = new VotoComentarioReqDTO();
         req.setComentarioId(comentario.getId());
-        req.setUsername("test");
         req.setVoto(TipoVoto.DISLIKE.getValue());
 
         try {

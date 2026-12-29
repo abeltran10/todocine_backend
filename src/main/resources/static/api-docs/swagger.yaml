@@ -691,8 +691,6 @@ paths:
                 $ref: '#/components/schemas/ValoracionListaDTO'
         '400':
           $ref: '#/components/responses/BadRequest'
-        '403':
-          $ref: '#/components/responses/Forbidden'
         '404':
           $ref: '#/components/responses/NotFound'
 
@@ -841,7 +839,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/VotoComentarioDTO'
+              $ref: '#/components/schemas/VotoComentarioReqDTO'
       responses:
         '200':
           description: "Vote added successfully"
@@ -851,8 +849,6 @@ paths:
                 $ref: '#/components/schemas/ComentarioDTO'
         '400':
           $ref: '#/components/responses/BadRequest'
-        '403':
-          $ref: '#/components/responses/Forbidden'
         '404':
           $ref: '#/components/responses/NotFound'
 
@@ -980,9 +976,8 @@ components:
 
     UsuarioMovieDTO:
       type: object
-      required: [username, movieId, favoritos, vista]
+      required: [ movieId, favoritos, vista ]
       properties:
-        username: { type: string, description: "Username" }
         movieId: { type: integer, format: int64, description: "Movie ID" }
         favoritos: { type: boolean, description: "Favorite status" }
         vista: { type: boolean, description: "Watch status" }
@@ -1100,12 +1095,11 @@ components:
 
     ValoracionListaReqDTO:
       type: object
-      required: [ listaId, puntuacion, username ]
+      required: [ listaId, puntuacion ]
       properties:
         listaId: { type: integer, format: int64, description: "Unique list ID" }
         puntuacion: { type: double, description: "Rating" }
         comentario: { type: string, description: "A comment about the list" }
-        username: { type: string, description: "Opinion owner" }
         fecha: { type: string, description: "Opinion creation date" }
 
     VotoComentarioDTO:
@@ -1113,6 +1107,13 @@ components:
       required: [ username, comentarioId, voto ]
       properties:
         username: { type: string, description: "Username" }
+        comentarioId: { type: integer, format: int64, description: "Comment unique ID" }
+        voto: { type: integer, format: int32, description: "Type of vote (0 = DISLIKE, 1 = LIKE)" }
+
+    VotoComentarioReqDTO:
+      type: object
+      required: [ comentarioId, voto ]
+      properties:
         comentarioId: { type: integer, format: int64, description: "Comment unique ID" }
         voto: { type: integer, format: int32, description: "Type of vote (0 = DISLIKE, 1 = LIKE)" }
 

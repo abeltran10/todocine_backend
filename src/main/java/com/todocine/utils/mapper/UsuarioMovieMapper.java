@@ -8,8 +8,8 @@ import com.todocine.entities.UsuarioMovie;
 
 public class UsuarioMovieMapper {
 
-    public static UsuarioMovie toEntity(UsuarioMovieDTO usuarioMovieDTO) {
-        Usuario usuario = new Usuario(usuarioMovieDTO.getUsername());
+    public static UsuarioMovie toEntity(UsuarioMovieDTO usuarioMovieDTO, String username) {
+        Usuario usuario = new Usuario(username);
         Movie movie = new Movie(usuarioMovieDTO.getMovieId());
 
         UsuarioMovie usuarioMovie = new UsuarioMovie(new UserMovieId(usuario, movie));
@@ -20,12 +20,4 @@ public class UsuarioMovieMapper {
         return usuarioMovie;
     }
 
-    public static UsuarioMovieDTO toDTO(UsuarioMovie usuarioMovie) {
-        UsuarioMovieDTO usuarioMovieDTO = new UsuarioMovieDTO(usuarioMovie.getId().getUsuario().getUsername(), usuarioMovie.getId().getMovie().getId());
-        usuarioMovieDTO.setFavoritos(usuarioMovie.getFavoritos());
-        usuarioMovieDTO.setVista(usuarioMovie.getVista());
-        usuarioMovieDTO.setVoto(usuarioMovie.getVoto());
-
-        return usuarioMovieDTO;
-    }
 }

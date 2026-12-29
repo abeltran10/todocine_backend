@@ -1,8 +1,10 @@
-package com.todocine.dto;
+package com.todocine.dto.response;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 
+@JsonIgnoreProperties(ignoreUnknown = true)
 public class VotoComentarioDTO {
 
     @NotBlank
@@ -15,11 +17,6 @@ public class VotoComentarioDTO {
     private Integer voto;
 
     public VotoComentarioDTO() {
-    }
-
-    public VotoComentarioDTO(String username, Long comentarioId) {
-        this.username = username;
-        this.comentarioId = comentarioId;
     }
 
     public String getUsername() {
