@@ -7,10 +7,6 @@ import jakarta.validation.constraints.NotNull;
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class UsuarioMovieDTO {
 
-    @JsonProperty("username")
-    @NotNull
-    private String username;
-
     @JsonProperty("movieId")
     @NotNull
     private Long movieId;
@@ -29,26 +25,10 @@ public class UsuarioMovieDTO {
     public UsuarioMovieDTO() {
     }
 
-    public UsuarioMovieDTO(String username, Long movieId) {
-        this.username = username;
-        this.movieId = movieId;
-    }
-
-    public String getUsername() {
-        return username;
-    }
-
-    public void setUsername(String username) {
-        this.username = username;
-    }
-
     public Long getMovieId() {
         return movieId;
     }
-
-    public void setMovieId(Long movieId) {
-        this.movieId = movieId;
-    }
+    public void setMovieId(Long movieId) {}
 
     public Boolean getFavoritos() {
         return favoritos;

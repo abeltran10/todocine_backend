@@ -1,20 +1,33 @@
 package com.todocine.dto.response;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+
+@JsonIgnoreProperties(ignoreUnknown = true)
 public class ActividadDTO {
+
+    @NotNull
     private Long id;
 
+    @NotBlank
     private String username;
 
+    @NotBlank
     private String tipo;
 
+    @NotNull
     private Long referenciaId;
 
+    @NotBlank
     private String tituloReferencia;
 
     private String posterPath;
 
+    @NotBlank
     private String detalleExtra;
 
+    @NotBlank
     private String fechaCreacion;
 
     public ActividadDTO() {

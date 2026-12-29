@@ -1,6 +1,6 @@
 package com.todocine.controller;
 
-import com.todocine.dto.VotoComentarioDTO;
+import com.todocine.dto.request.VotoComentarioReqDTO;
 import com.todocine.dto.request.ComentarioReqDTO;
 import com.todocine.dto.response.ComentarioDTO;
 import com.todocine.service.ComentarioService;
@@ -31,8 +31,8 @@ public class ComentarioController {
 
     @PutMapping("/{id}/votos")
     public ResponseEntity<ComentarioDTO> votarComentario(@NotNull @PathVariable("id") Long id,
-                                                          @Valid @RequestBody VotoComentarioDTO votoComentarioDTO) {
-        return new ResponseEntity<>(comentarioService.votarComentario(id, votoComentarioDTO), HttpStatus.OK);
+                                                         @Valid @RequestBody VotoComentarioReqDTO votoComentarioReqDTO) {
+        return new ResponseEntity<>(comentarioService.votarComentario(id, votoComentarioReqDTO), HttpStatus.OK);
     }
 
     @PostMapping
