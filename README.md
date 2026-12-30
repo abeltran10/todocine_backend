@@ -862,12 +862,14 @@ Delete a comment by comment ID
 | ---- | ----------- | ------ |
 | 200 | Whether user is followed or not | **application/json**: [SeguidorDTO](#seguidordto)<br> |
 | 400 | Invalid data. |  |
+| 404 | Not found. |  |
 
 ##### Security
 
 | Security Schema | Scopes |
 | --------------- | ------ |
 | BearerAuth |  |
+
 
 ### [PUT] /usuarios/{username}/seguidos
 **Update following state**
