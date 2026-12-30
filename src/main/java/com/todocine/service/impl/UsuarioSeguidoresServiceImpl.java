@@ -46,9 +46,7 @@ public class UsuarioSeguidoresServiceImpl extends BaseServiceImpl implements Usu
                 usuario.getSiguiendo().add(siguiendo);
             }
         } else {
-            if (usuario.getSiguiendo().contains(siguiendo)) {
-                usuario.getSiguiendo().remove(siguiendo);
-            }
+            usuario.getSiguiendo().remove(siguiendo);
         }
 
         usuarioDAO.save(usuario);
