@@ -9,6 +9,7 @@ import com.todocine.entities.Usuario;
 import com.todocine.service.UsuarioSeguidoresService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import static com.todocine.utils.Constants.USER_NOTFOUND;
 
@@ -19,6 +20,7 @@ public class UsuarioSeguidoresServiceImpl extends BaseServiceImpl implements Usu
     private UsuarioDAO usuarioDAO;
 
     @Override
+    @Transactional(readOnly = true)
     public SeguidorDTO getSiguiendo(String username) {
         Usuario usuario = usuarioDAO.findById(getCurrentUsername()).orElseThrow(() -> new RuntimeException("Usuario no encontrado"));
 
@@ -34,6 +36,7 @@ public class UsuarioSeguidoresServiceImpl extends BaseServiceImpl implements Usu
     }
 
     @Override
+    @Transactional
     public SeguidorDTO updateSiguiendo(String username, SeguidorReqDTO seguidorReqDTO) {
         Usuario siguiendo = usuarioDAO.findById(username).orElseThrow(() -> new NotFoundException(USER_NOTFOUND));
 
