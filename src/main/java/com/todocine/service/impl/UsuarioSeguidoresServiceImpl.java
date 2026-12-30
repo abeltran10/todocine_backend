@@ -39,7 +39,6 @@ public class UsuarioSeguidoresServiceImpl extends BaseServiceImpl implements Usu
     @Transactional
     public SeguidorDTO updateSiguiendo(String username, SeguidorReqDTO seguidorReqDTO) {
         Usuario siguiendo = usuarioDAO.findById(username).orElseThrow(() -> new NotFoundException(USER_NOTFOUND));
-
         Usuario usuario = usuarioDAO.findById(getCurrentUsername()).orElseThrow(() -> new RuntimeException("Usuario no encontrado"));
 
         if (seguidorReqDTO.getSiguiendo() != null && seguidorReqDTO.getSiguiendo()) {
