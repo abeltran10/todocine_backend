@@ -1211,6 +1211,19 @@ components:
         contenido: { type: string, description: "Comment about a movie or response to comment" }
         parentId: { type: integer, format: int64, nullable: true, description: "Comment parent unique identifier" }
 
+    ActividadDTO:
+      type: object
+      required: [ id, username, tipo, referenciaId, tituloReferencia, posterPath, detalleExtra, fechaCreacion ]
+      properties:
+        id: { type: integer, format: int64, description: "Activity unique identifier" }
+        username: { type: string, description: "Username" }
+        tipo: { type: string, description: "Activity type"}
+        referenciaId: { type: integer, format: int64, description: "Reference to modified object"  }
+        tituloReferencia: { type: string, description: "Reference to modified object title" }
+        posterPath: { type: string, description: "Poster if movie is referenced" }
+        detalleExtra: { type: string, description: "Activity description" }
+        fechaCreacion: { type: string, description: "Activity creation date" }
+
     SeguidorReqDTO:
       type: object
       required: [ siguiendo ]

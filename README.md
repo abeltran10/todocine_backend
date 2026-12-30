@@ -820,7 +820,86 @@ Delete a comment by comment ID
 | --------------- | ------ |
 | BearerAuth |  |
 
+
 ---
+
+### [GET] /timeline
+**Followed users' activity**
+
+#### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ------ |
+| page | query | Page number | Yes | integer |
+
+#### Responses
+
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 200 | List of followed user's activity. | **application/json**: [Paginator](#paginator)<br> |
+| 400 | Invalid data. |  |
+
+##### Security
+
+| Security Schema | Scopes |
+| --------------- | ------ |
+| BearerAuth |  |
+
+---
+
+### [GET] /usuarios/{username}/seguidos
+**Returns whether username is followed or not**
+
+#### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ------ |
+| username | path | Username | Yes | string |
+
+#### Responses
+
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 200 | Whether user is followed or not | **application/json**: [SeguidorDTO](#seguidordto)<br> |
+| 400 | Invalid data. |  |
+
+##### Security
+
+| Security Schema | Scopes |
+| --------------- | ------ |
+| BearerAuth |  |
+
+### [PUT] /usuarios/{username}/seguidos
+**Update following state**
+
+#### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ------ |
+| username | path | Username | Yes | string |
+
+#### Request Body
+
+| Required | Schema |
+| -------- | ------ |
+|  Yes | **application/json**: [SeguidorReqDTO](#seguidorreqdto)<br> |
+
+#### Responses
+
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 200 | Following state updated | **application/json**: [SeguidorDTO](#seguidordto)<br> |
+| 400 | Invalid data. |  |
+| 404 | Not found. |  |
+
+##### Security
+
+| Security Schema | Scopes |
+| --------------- | ------ |
+| BearerAuth |  |
+
+---
+
 ### Schemas
 
 #### UsuarioReqDTO
@@ -1041,6 +1120,34 @@ Delete a comment by comment ID
 | contenido | string | Comment about a movie or response to comment | Yes |
 | parentId | long | Comment parent unique identifier | No |
 
+
+#### ActividadDTO
+
+| Name | Type | Description | Required |
+| ---- | ---- | ----------- | -------- |
+| id | long | Activity unique identifier | Yes |
+| username | string | Username | Yes |
+| tipo | string | Activity type | Yes |
+| referenciaId | long | Reference to modified object | Yes |
+| tituloReferencia | string | Reference to modified object title | Yes |
+| posterPath | string | Poster if movie is referenced | Yes |
+| detalleExtra | string | Activity description | Yes |
+| fechaCreacion | string | Activity creation date | Yes |
+
+#### SeguidorReqDTO
+
+| Name | Type | Description | Required |
+| ---- | ---- | ----------- | -------- |
+| siguiendo | boolean | State to update | Yes |
+
+#### SeguidorDTO
+
+| Name | Type | Description   | Required |
+| ---- | ---- |---------------| -------- |
+| username | string | Username      | Yes |
+| siguiendo | boolean | State updated | Yes |
+
+---
 
 ## Entity-Relation Diagram
 
