@@ -877,6 +877,75 @@ paths:
         '404':
           $ref: '#/components/responses/NotFound'
 
+  /timeline:
+    get:
+      summary: "Folled users' activity"
+      tags: [ "Activity" ]
+      security:
+        - BearerAuth: [ ]
+      parameters:
+        - name: "page"
+          description: "Page number"
+          in: query
+          required: true
+          schema: { type: integer }
+      responses:
+        '200':
+          description: "List of followed user's activity."
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Paginator'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+
+  /usuarios/{username}/seguidos:
+    parameters:
+      - name: "username"
+        in: path
+        required: true
+        schema:
+          type: string
+        description: "Username"
+    get:
+      summary: "Returns whether username is followed or not"
+      tags: [ "User followed" ]
+      security:
+        - BearerAuth: [ ]
+      responses:
+        '200':
+          description: "Whether user is followed or not"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SeguidorDTO'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+
+    put:
+      tags: [ "Update following state" ]
+      summary: "Update following state"
+      description: "Update following state"
+      security:
+        - BearerAuth: [ ]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SeguidorReqDTO'
+      responses:
+        '200':
+          description: "Following state updated"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SeguidorDTO'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
 components:
   securitySchemes:
     BearerAuth:
@@ -1142,3 +1211,16 @@ components:
         contenido: { type: string, description: "Comment about a movie or response to comment" }
         parentId: { type: integer, format: int64, nullable: true, description: "Comment parent unique identifier" }
 
+    SeguidorReqDTO:
+      type: object
+      required: [ siguiendo ]
+      properties:
+        siguiendo: { type: boolean, description: "State to update" }
+
+
+    SeguidorDTO:
+      type: object
+      required: [ username, siguiendo ]
+      properties:
+        username: { type: string, description: "Username" }
+        siguiendo: { type: boolean, description: "State to update" }
