@@ -53,7 +53,7 @@ RETURN NULL;
 END;
 $$;
 
-DROP TRIGGER IF EXISTS trg_actividad_usuariomovie ON ON usuariomovie;
+DROP TRIGGER IF EXISTS trg_actividad_usuariomovie ON usuariomovie;
 
 CREATE TRIGGER trg_actividad_usuariomovie
     AFTER INSERT OR UPDATE ON usuariomovie
@@ -102,7 +102,7 @@ ELSIF TG_OP = 'UPDATE' THEN
             VALUES (v_usuario, 'UPDATE_COMENTARIO', v_movie_id, v_titulo, v_poster, left(COALESCE(NEW.contenido, ''), 500));
 END IF;
 RETURN NEW;
-
+END IF;
 RETURN NULL;
 END;
 $$;
@@ -150,7 +150,7 @@ END IF;
             VALUES (v_usuario, 'DESCRIPCION_LISTA', NEW.id, NEW.nombre, NULL, left(COALESCE(NEW.descripcion, ''), 500));
 END IF;
 RETURN NEW;
-
+END IF;
 RETURN NULL;
 END;
 $$;
@@ -164,7 +164,7 @@ CREATE TRIGGER trg_actividad_lista
 
 
 -- LISTAMOVIE (solo registrar actividad al añadir película a una lista)
-CREATE OR REPLACE FUNCTION fn_trg_actividad_listamovie()
+CREATE OR REPLACE FUNCTION fn_trg_actividad_listamovies()
 RETURNS TRIGGER
 LANGUAGE plpgsql
 AS $$
@@ -201,12 +201,12 @@ RETURN NEW;
 END;
 $$;
 
-DROP TRIGGER IF EXISTS trg_actividad_listamovie ON ON listamovie;
+DROP TRIGGER IF EXISTS trg_actividad_listamovies ON listamovies;
 
-CREATE TRIGGER trg_actividad_listamovie
-    AFTER INSERT ON listamovie
+CREATE TRIGGER trg_actividad_listamovies
+    AFTER INSERT ON listamovies
     FOR EACH ROW
-    EXECUTE FUNCTION fn_trg_actividad_listamovie();
+    EXECUTE FUNCTION fn_trg_actividad_listamovies();
 
 -- VALORACIONLISTA (valorar / actualizar)
 CREATE OR REPLACE FUNCTION fn_trg_actividad_valoracionlista()
