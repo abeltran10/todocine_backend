@@ -4,6 +4,7 @@ left to right direction
 
 actor "User" as U
 actor "Admin" as A
+actor "System" as S
 
 rectangle "Todo Cine System" {
 
@@ -34,6 +35,9 @@ rectangle "Todo Cine System" {
         (Manage Comments) ..> (Delete Comments) : <<include>>
 
         U -- (Vote Comments)
+        U -- (Follow Other Users)
+        U -- (Watch Activity of Followed Users)
+        S -- (Save User's Activity)
     }
 
     package "Awards & History" {

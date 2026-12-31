@@ -1,5 +1,6 @@
 package com.todocine.service.impl;
 
+import com.abeltran.exceptions.BadRequestException;
 import com.abeltran.exceptions.NotFoundException;
 import com.abeltran.service.impl.BaseServiceImpl;
 import com.todocine.dao.UsuarioDAO;
@@ -11,7 +12,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import static com.todocine.utils.Constants.USER_NOTFOUND;
+import static com.todocine.utils.Constants.*;
 
 @Service
 public class UsuarioSeguidoresServiceImpl extends BaseServiceImpl implements UsuarioSeguidoresService {
@@ -43,9 +44,13 @@ public class UsuarioSeguidoresServiceImpl extends BaseServiceImpl implements Usu
         if (seguidorReqDTO.getSiguiendo() != null && seguidorReqDTO.getSiguiendo()) {
             if (!usuario.getSiguiendo().contains(siguiendo)) {
                 siguiendo.getSeguidores().add(usuario);
+            } else {
+                throw new BadRequestException(ALREADY_FOLLOWED_USER);
             }
         } else {
-            siguiendo.getSeguidores().remove(usuario);
+            boolean eliminado = siguiendo.getSeguidores().remove(usuario);
+
+            if (!eliminado) throw new BadRequestException(ALREADY_UNFOLLOWED_USER);
         }
 
         usuarioDAO.save(usuario);
