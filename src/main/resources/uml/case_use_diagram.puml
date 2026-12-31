@@ -37,7 +37,7 @@ rectangle "Todo Cine System" {
         U -- (Vote Comments)
         U -- (Follow Other Users)
         U -- (Watch Activity of Followed Users)
-        S -- (Save User's Activity)
+
     }
 
     package "Awards & History" {
@@ -62,6 +62,11 @@ rectangle "Todo Cine System" {
         U -- (Manage Opinions About Lists)
         (Manage Opinions About Lists) ..> (View Opinions About a List) : <<include>>
         (Manage Opinions About Lists) ..> (Post & Update Opinions About a List) : <<include>>
+    }
+
+    package "Activity" {
+        S -- (Save User Activity)
+
     }
 }
 
