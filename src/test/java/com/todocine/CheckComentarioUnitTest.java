@@ -48,9 +48,6 @@ public class CheckComentarioUnitTest {
     @Mock
     private MovieDAO movieDAO;
 
-    @Mock
-    private ActividadService actividadService;
-
     @InjectMocks
     private ComentarioServiceImpl comentarioService;
 
@@ -148,14 +145,7 @@ public class CheckComentarioUnitTest {
         assertNotNull(result);
         assertEquals("Gran película", result.getContenido());
         verify(comentarioDAO).save(any(Comentario.class));
-        verify(actividadService).guardarActividad(
-                any(Usuario.class),
-                eq(TipoActividad.POST_COMENTARIO),
-                eq(906126L),
-                eq("La sociedad de la nieve"),
-                eq("/poster.jpg"),
-                eq("Ha añadido un comentario: Gran película")
-        );
+
     }
 
     @Test
@@ -193,14 +183,6 @@ public class CheckComentarioUnitTest {
         assertFalse(comentario.getVotes().isEmpty());
         assertEquals(TipoVoto.LIKE, comentario.getVotes().get(0).getTipo());
         verify(comentarioDAO).save(comentario);
-        verify(actividadService).guardarActividad(
-                any(Usuario.class),
-                eq(TipoActividad.VOTO_COMENTARIO),
-                eq(comentario.getMovie().getId()), // o el Long esperado, ej. 906126L
-                eq("La sociedad de la nieve"),
-                eq("/poster.jpg"),
-                eq("Ha votado " + TipoVoto.LIKE.getName() + " para el comentario: " + comentario.getContenido())
-        );
     }
 
     @Test

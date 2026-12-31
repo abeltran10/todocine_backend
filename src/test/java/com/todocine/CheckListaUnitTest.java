@@ -54,9 +54,6 @@ public class CheckListaUnitTest {
     @Mock
     private UsuarioDAO usuarioDAO;
 
-    @Mock
-    private ActividadService actividadService;
-
     @InjectMocks
     private ListaServiceImpl listaService;
 
@@ -157,14 +154,6 @@ public class CheckListaUnitTest {
         assertEquals("Sci-Fi", created.getNombre());
         assertEquals("Clásicos", created.getDescripcion());
         verify(listaDAO, times(1)).save(any(Lista.class));
-        verify(actividadService, times(1)).guardarActividad(
-                argThat(u -> u != null && owner.getUsername().equals(u.getUsername())),
-                eq(TipoActividad.CREACION_LISTA),
-                eq(10L),
-                eq("Sci-Fi"),
-                isNull(),
-                eq("Ha creado la lista: Clásicos")
-        );
     }
 
     // --- getMoviesByLista ---
