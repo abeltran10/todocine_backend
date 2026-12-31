@@ -53,6 +53,8 @@ RETURN NULL;
 END;
 $$;
 
+DROP TRIGGER IF EXISTS trg_actividad_usuariomovie ON ON usuariomovie;
+
 CREATE TRIGGER trg_actividad_usuariomovie
     AFTER INSERT OR UPDATE ON usuariomovie
     FOR EACH ROW
@@ -105,6 +107,8 @@ RETURN NULL;
 END;
 $$;
 
+DROP TRIGGER IF EXISTS trg_actividad_comentario ON comentario;
+
 CREATE TRIGGER trg_actividad_comentario
     AFTER INSERT OR UPDATE ON comentario
     FOR EACH ROW
@@ -151,8 +155,10 @@ RETURN NULL;
 END;
 $$;
 
+DROP TRIGGER IF EXISTS trg_actividad_lista ON lista;
+
 CREATE TRIGGER trg_actividad_lista
-    AFTER INSERT OR UPDATE OR DELETE ON lista
+    AFTER INSERT OR UPDATE ON lista
     FOR EACH ROW
     EXECUTE FUNCTION fn_trg_actividad_lista();
 
@@ -194,6 +200,8 @@ VALUES (
 RETURN NEW;
 END;
 $$;
+
+DROP TRIGGER IF EXISTS trg_actividad_listamovie ON ON listamovie;
 
 CREATE TRIGGER trg_actividad_listamovie
     AFTER INSERT ON listamovie
@@ -275,3 +283,58 @@ CREATE TRIGGER trg_actividad_valoracionlista
     AFTER INSERT OR UPDATE ON valoracionlista
     FOR EACH ROW
     EXECUTE FUNCTION fn_trg_actividad_valoracionlista();
+
+
+
+-- VOTOCOMENTARIO (registrar votos nuevos o cambios de voto en comentarios)
+CREATE OR REPLACE FUNCTION fn_trg_actividad_votocomentario()
+RETURNS TRIGGER
+LANGUAGE plpgsql
+AS $$
+DECLARE
+v_comentario_id BIGINT := COALESCE(NEW.comentario_id, OLD.comentario_id);
+    v_usuario       VARCHAR(255);
+    v_movie_id      BIGINT;
+    v_titulo        VARCHAR(255);
+    v_poster        VARCHAR(255);
+    v_contenido     TEXT;
+    v_tipo_voto     TEXT;
+    v_detalle       TEXT;
+BEGIN
+    SELECT c.movie_id, c.contenido, m.title, m.poster_path
+    INTO v_movie_id, v_contenido, v_titulo, v_poster
+    FROM comentario c
+             JOIN movie m ON m.id = c.movie_id
+    WHERE c.id = v_comentario_id;
+
+    v_usuario := COALESCE(NEW.usuario, OLD.usuario);
+
+    IF TG_OP = 'INSERT' THEN
+        v_tipo_voto := COALESCE(NULLIF(NEW.tipo, ''), 'voto');
+        v_detalle := 'Ha votado ' || v_tipo_voto || ' para el comentario: ' || COALESCE(v_contenido, '');
+
+INSERT INTO actividad (usuario, tipo, referencia_id, titulo_referencia, poster_path, detalle_extra)
+VALUES (v_usuario, 'VOTO_COMENTARIO', v_movie_id, v_titulo, v_poster, left(v_detalle, 500));
+RETURN NEW;
+
+ELSIF TG_OP = 'UPDATE' THEN
+        IF NEW.tipo IS DISTINCT FROM OLD.tipo THEN
+            v_tipo_voto := COALESCE(NULLIF(NEW.tipo, ''), 'voto');
+            v_detalle := 'Ha votado ' || v_tipo_voto || ' para el comentario: ' || COALESCE(v_contenido, '');
+
+INSERT INTO actividad (usuario, tipo, referencia_id, titulo_referencia, poster_path, detalle_extra)
+VALUES (v_usuario, 'VOTO_COMENTARIO', v_movie_id, v_titulo, v_poster, left(v_detalle, 500));
+END IF;
+RETURN NEW;
+END IF;
+
+RETURN NULL;
+END;
+$$;
+
+DROP TRIGGER IF EXISTS trg_actividad_votocomentario ON votocomentario;
+
+CREATE TRIGGER trg_actividad_votocomentario
+    AFTER INSERT OR UPDATE ON votocomentario
+                        FOR EACH ROW
+                        EXECUTE FUNCTION fn_trg_actividad_votocomentario();
