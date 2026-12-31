@@ -1238,4 +1238,4 @@ components:
       required: [ username, siguiendo ]
       properties:
         username: { type: string, description: "Username" }
-        siguiendo: { type: boolean, description: "State to update" }
+        siguiendo: { type: boolean, description: "State updated" }
