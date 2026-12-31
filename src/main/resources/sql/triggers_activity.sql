@@ -26,7 +26,7 @@ IF TG_OP = 'INSERT' THEN
             VALUES (v_usuario, 'VISTA_PELICULA', v_movie_id, v_titulo, v_poster, 'Marcada como vista');
         ELSIF NEW.puntuacion IS NOT NULL THEN
             INSERT INTO actividad (usuario, tipo, referencia_id, titulo_referencia, poster_path, detalle_extra)
-            VALUES (v_usuario, 'PUNTUACION_PELICULA', v_movie_id, v_titulo, v_poster, 'Puntuación: ' || NEW.puntuacion::text);
+            VALUES (v_usuario, 'PUNTUACION_PELICULA', v_movie_id, v_titulo, v_poster, 'Puntuación: ' || NEW.puntuacion::text || '/5');
         END IF;
         RETURN NEW;
 
@@ -43,7 +43,7 @@ ELSIF TG_OP = 'UPDATE' THEN
 
         IF NEW.puntuacion IS DISTINCT FROM OLD.puntuacion AND NEW.puntuacion IS NOT NULL THEN
             INSERT INTO actividad (usuario, tipo, referencia_id, titulo_referencia, poster_path, detalle_extra)
-            VALUES (v_usuario, 'PUNTUACION_PELICULA', v_movie_id, v_titulo, v_poster, 'Puntuación: ' || NEW.puntuacion::text);
+            VALUES (v_usuario, 'PUNTUACION_PELICULA', v_movie_id, v_titulo, v_poster, 'Puntuación: ' || NEW.puntuacion::text | '/5');
         END IF;
         RETURN NEW;
 
@@ -214,12 +214,10 @@ RETURNS TRIGGER
 LANGUAGE plpgsql
 AS $$
 DECLARE
-    v_lista_id      BIGINT := COALESCE(NEW.lista_id, OLD.lista_id);
+v_lista_id      BIGINT := COALESCE(NEW.lista_id, OLD.lista_id);
     v_usuario       VARCHAR(255) := COALESCE(
-        NULLIF(current_setting('app.current_user', true), ''),
         NEW.usuario,
-        OLD.usuario
-    );
+        OLD.usuario);
     v_lista_nombre  VARCHAR(255);
     v_puntuacion    TEXT;
     v_comentario    TEXT;
@@ -230,12 +228,10 @@ INTO v_lista_nombre
 FROM lista l
 WHERE l.id = v_lista_id;
 
-IF TG_OP = 'INSERT' THEN
-        v_puntuacion := COALESCE(
-            NULLIF(to_jsonb(NEW)->>'puntuacion', ''),
-            NULLIF(to_jsonb(NEW)->>'valor', '')
-        );
-        v_comentario := NULLIF(btrim(COALESCE(to_jsonb(NEW)->>'comentario', '')), '');
+v_comentario := NULLIF(btrim(COALESCE(NEW.comentario, '')), '');
+
+    IF TG_OP = 'INSERT' THEN
+        v_puntuacion := NULLIF(btrim(COALESCE(NEW.puntuacion::text, '')), '');
 
         v_detalle := 'Valoración: ' || COALESCE(v_puntuacion, 'registrada');
         IF v_comentario IS NOT NULL THEN
@@ -247,26 +243,22 @@ VALUES (v_usuario, 'VALORACION_LISTA', v_lista_id, v_lista_nombre, NULL, left(v_
 RETURN NEW;
 
 ELSIF TG_OP = 'UPDATE' THEN
-        v_puntuacion := COALESCE(
-            NULLIF(to_jsonb(NEW)->>'puntuacion', ''),
-            NULLIF(to_jsonb(NEW)->>'valor', '')
-        );
-        v_comentario := NULLIF(btrim(COALESCE(to_jsonb(NEW)->>'comentario', '')), '');
+        v_puntuacion := NULLIF(btrim(COALESCE(NEW.puntuacion::text, '')), '');
 
         v_detalle := 'Valoración actualizada';
         IF v_puntuacion IS NOT NULL THEN
             v_detalle := v_detalle || ': ' || v_puntuacion;
-        END IF;
+END IF;
 
-        IF (to_jsonb(NEW)->>'comentario') IS DISTINCT FROM (to_jsonb(OLD)->>'comentario') THEN
+        IF NEW.comentario IS DISTINCT FROM OLD.comentario THEN
             IF v_comentario IS NOT NULL THEN
                 v_detalle := v_detalle || ' — Comentario: ' || v_comentario;
-        ELSE
+ELSE
                 v_detalle := v_detalle || ' — Comentario eliminado';
-        END IF;
+END IF;
         ELSIF v_comentario IS NOT NULL THEN
             v_detalle := v_detalle || ' — Comentario: ' || v_comentario;
-        END IF;
+END IF;
 
 INSERT INTO actividad (usuario, tipo, referencia_id, titulo_referencia, poster_path, detalle_extra)
 VALUES (v_usuario, 'VALORACION_LISTA', v_lista_id, v_lista_nombre, NULL, left(v_detalle, 500));
@@ -281,8 +273,8 @@ DROP TRIGGER IF EXISTS trg_actividad_valoracionlista ON valoracionlista;
 
 CREATE TRIGGER trg_actividad_valoracionlista
     AFTER INSERT OR UPDATE ON valoracionlista
-    FOR EACH ROW
-    EXECUTE FUNCTION fn_trg_actividad_valoracionlista();
+                        FOR EACH ROW
+                        EXECUTE FUNCTION fn_trg_actividad_valoracionlista();
 
 
 
