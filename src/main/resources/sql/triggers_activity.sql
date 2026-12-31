@@ -214,7 +214,7 @@ RETURNS TRIGGER
 LANGUAGE plpgsql
 AS $$
 DECLARE
-v_lista_id      BIGINT := COALESCE(NEW.lista_id, OLD.lista_id);
+    v_lista_id      BIGINT := COALESCE(NEW.lista_id, OLD.lista_id);
     v_usuario       VARCHAR(255) := COALESCE(
         NEW.usuario,
         OLD.usuario);
@@ -236,11 +236,11 @@ v_comentario := NULLIF(btrim(COALESCE(NEW.comentario, '')), '');
         v_detalle := 'Valoración: ' || COALESCE(v_puntuacion, 'registrada');
         IF v_comentario IS NOT NULL THEN
             v_detalle := v_detalle || ' — Comentario: ' || v_comentario;
-END IF;
+        END IF;
 
-INSERT INTO actividad (usuario, tipo, referencia_id, titulo_referencia, poster_path, detalle_extra)
-VALUES (v_usuario, 'VALORACION_LISTA', v_lista_id, v_lista_nombre, NULL, left(v_detalle, 500));
-RETURN NEW;
+        INSERT INTO actividad (usuario, tipo, referencia_id, titulo_referencia, poster_path, detalle_extra)
+        VALUES (v_usuario, 'VALORACION_LISTA', v_lista_id, v_lista_nombre, NULL, left(v_detalle, 500));
+        RETURN NEW;
 
 ELSIF TG_OP = 'UPDATE' THEN
         v_puntuacion := NULLIF(btrim(COALESCE(NEW.puntuacion::text, '')), '');
@@ -248,22 +248,22 @@ ELSIF TG_OP = 'UPDATE' THEN
         v_detalle := 'Valoración actualizada';
         IF v_puntuacion IS NOT NULL THEN
             v_detalle := v_detalle || ': ' || v_puntuacion;
-END IF;
+        END IF;
 
         IF NEW.comentario IS DISTINCT FROM OLD.comentario THEN
             IF v_comentario IS NOT NULL THEN
                 v_detalle := v_detalle || ' — Comentario: ' || v_comentario;
-ELSE
-                v_detalle := v_detalle || ' — Comentario eliminado';
-END IF;
+            ELSE
+                            v_detalle := v_detalle || ' — Comentario eliminado';
+            END IF;
         ELSIF v_comentario IS NOT NULL THEN
             v_detalle := v_detalle || ' — Comentario: ' || v_comentario;
-END IF;
+        END IF;
 
-INSERT INTO actividad (usuario, tipo, referencia_id, titulo_referencia, poster_path, detalle_extra)
-VALUES (v_usuario, 'VALORACION_LISTA', v_lista_id, v_lista_nombre, NULL, left(v_detalle, 500));
-RETURN NEW;
-END IF;
+            INSERT INTO actividad (usuario, tipo, referencia_id, titulo_referencia, poster_path, detalle_extra)
+            VALUES (v_usuario, 'VALORACION_LISTA', v_lista_id, v_lista_nombre, NULL, left(v_detalle, 500));
+            RETURN NEW;
+        END IF;
 
 RETURN NULL;
 END;
