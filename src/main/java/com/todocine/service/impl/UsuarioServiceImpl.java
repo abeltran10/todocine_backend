@@ -107,7 +107,6 @@ public class UsuarioServiceImpl extends BaseServiceImpl implements UsuarioServic
         if (getCurrentUsername().equals(usuarioReqDTO.getUsername())) {
             try {
                 usuario = usuarioDAO.findById(username).get();
-
                 usuario.setPassword(passwordEncoder.encode(usuarioReqDTO.getPassword()));
 
                 usuarioDAO.save(usuario);

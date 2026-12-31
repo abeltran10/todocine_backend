@@ -44,7 +44,6 @@ public class ComentarioServiceImpl extends BaseServiceImpl implements Comentario
     @Transactional(readOnly = true)
     public List<ComentarioDTO> getComentariosByMovie(Long id) {
         Movie movie = getMovie(id);
-
         if (movie == null) {
             throw new NotFoundException(MOVIE_NOTFOUND);
         }
@@ -66,9 +65,7 @@ public class ComentarioServiceImpl extends BaseServiceImpl implements Comentario
     @Transactional
     public ComentarioDTO insertarComentario(ComentarioReqDTO comentarioReqDTO) {
         Comentario parent = null;
-
         Movie movie = getMovie(comentarioReqDTO.getMovieId());
-
         if (movie == null)
                 throw new NotFoundException(MOVIE_NOTFOUND);
 

@@ -142,36 +142,27 @@ public class ListaServiceImpl extends BaseServiceImpl implements ListaService {
     @Override
     @Transactional
     public MovieListaDTO addMovieToList(Long listaId, Long movieId) {
-
         Lista lista = listaDAO.findById(listaId)
                 .orElseThrow(() -> new NotFoundException(LISTA_NOT_FOUND));
 
         if (getCurrentUsername().equals(lista.getUsuario().getUsername())) {
             Movie movie = movieDAO.findById(movieId).orElse(null);
-
             if (movie == null) {
                 try {
                     MovieDTO movieDTO = tmdbService.getMovieById(movieId);
-
                     if (movieDTO.getId() == null) {
                         throw new NotFoundException(MOVIE_NOTFOUND);
                     }
-
                     movie = createMovie(movieDTO);
-
                 } catch (IOException e) {
                     throw new BadGatewayException(TMDB_ERROR);
                 }
             }
-
             if (!lista.getMovies().contains(movie)) {
                 lista.getMovies().add(movie);
             }
-
             listaDAO.save(lista);
-
             return MovieListaMapper.toDTO(movie);
-
         } else {
             throw new ForbiddenException(USER_FORBIDDEN);
         }
@@ -227,9 +218,7 @@ public class ListaServiceImpl extends BaseServiceImpl implements ListaService {
                 .orElseThrow(() -> new NotFoundException(LISTA_NOT_FOUND));
 
         if (getCurrentUsername().equals(lista.getUsuario().getUsername()) || lista.getPublica()) {
-
             Paginator<Movie> moviePage = listaDAO.getMoviesByListaId(listaId, orderBy, direction, MOVIELIST_PAGE_SIZE, pagina);
-
             if (!moviePage.getResults().isEmpty()) {
                 movieListaDTOS = moviePage.getResults().stream()
                         .map(MovieListaMapper::toDTO)

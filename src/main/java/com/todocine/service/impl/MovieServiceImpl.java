@@ -64,7 +64,6 @@ public class MovieServiceImpl extends BaseServiceImpl implements MovieService {
                 }
 
                 UserMovieId userMovieId = new UserMovieId(new Usuario(getCurrentUsername()), movie);
-
                 UsuarioMovie usuarioMovie = usuarioMovieDAO.findById(userMovieId).orElse(null);
 
                 if (usuarioMovie != null) {

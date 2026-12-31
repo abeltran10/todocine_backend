@@ -38,8 +38,7 @@ public class ActividadServiceImpl extends BaseServiceImpl implements ActividadSe
         Paginator<ActividadDTO> paginator = new Paginator<>();
         Pageable pageable = PageRequest.of(page - 1, TIMELINE_PAGE_SIZE);
 
-        Usuario usuario = usuarioDAO.findById(getCurrentUsername())
-                .orElseThrow(() -> new ForbiddenException(USER_FORBIDDEN));
+        Usuario usuario = usuarioDAO.findById(getCurrentUsername()).get();
         List<Usuario> siguiendo = usuario.getSiguiendo();
 
         Page<Actividad> timeline = actividadDAO.findByUsuarioInOrderByFechaCreacionDesc(siguiendo, pageable);
