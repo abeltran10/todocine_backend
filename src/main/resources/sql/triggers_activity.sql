@@ -185,14 +185,14 @@ INTO v_titulo, v_poster
 FROM movie m
 WHERE m.id = NEW.movie_id;
 
-v_detalle := left('Añadida a lista: ' || COALESCE(v_lista_nombre, ''), 500);
+v_detalle := left('Añadida a lista: ' || COALESCE(v_titulo, ''), 500);
 
 INSERT INTO actividad (usuario, tipo, referencia_id, titulo_referencia, poster_path, detalle_extra)
 VALUES (
            v_usuario,
            'MOVIE_LISTA',
            NEW.lista_id,
-           v_titulo,
+           v_lista_nombre,
            v_poster,
            v_detalle
        );

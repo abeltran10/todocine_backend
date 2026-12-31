@@ -24,12 +24,10 @@ CREATE TABLE actividad (
                                                       'NOMBRE_DESC_LISTA',
                                                       'NOMBRE_LISTA',
                                                       'DESCRIPCION_LISTA',
-                                                      'BORRADA_LISTA',
                                                       'MOVIE_LISTA',
                                                       'VALORACION_LISTA',
                                                       'POST_COMENTARIO',
-                                                      'UPDATE_COMENTARIO',
-                                                      'BORRAR_COMENTARIO'
+                                                      'UPDATE_COMENTARIO'
                                           ))
 );
 
