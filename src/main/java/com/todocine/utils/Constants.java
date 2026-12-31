@@ -44,6 +44,10 @@ public class Constants {
 
     public static final String ALREADY_ADDED_COMMENT = "No puedes volver a comentar la película o responder al mismo mensaje";
 
+    public static final String ALREADY_FOLLOWED_USER = "Usuario ya estaba seguido";
+
+    public static final String ALREADY_UNFOLLOWED_USER = "Usuario ya no estaba seguido";
+
 
     //FILTERS FAVORITOS
 

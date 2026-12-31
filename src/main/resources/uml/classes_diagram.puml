@@ -10,6 +10,8 @@ package "Controllers" {
     class ListaController
     class ComentarioController
     class MovieComentarioController
+    class ActividadController
+    class UsuarioSeguidoresController
 }
 
 package "Services (Interfaces)" {
@@ -24,6 +26,7 @@ package "Services (Interfaces)" {
     interface ValoracionListaService
     interface ComentarioService
     interface ActividadService
+    interface UsuarioSeguidoresService
 }
 
 package "Service Implementations" {
@@ -38,6 +41,7 @@ package "Service Implementations" {
     class ValoracionListaServiceImpl
     class ComentarioServiceImpl
     class ActividadServiceImpl
+    class UsuarioServidoresServiceImpl
 }
 
 package "DAOs / Repositories" {
@@ -56,6 +60,8 @@ package "DAOs / Repositories" {
     interface ListaRepo
     interface ComentarioDAO
     interface ActividadDAO
+    interface MovieRepo
+    class MovieRepoImpl
 }
 
 package "Entities" {
@@ -89,8 +95,12 @@ package "DTOs" {
     class ValoracionListaReqDTO
     class ValoracionListaDTO
     class ComentarioDTO
+    class VotoComentarioReqDTO
     class VotoComentarioDTO
     class ComentarioReqDTO
+    class ActividadDTO
+    class SeguidorReqDTO
+    class SeguidorDTO
 }
 
 ' -------------------------
@@ -116,6 +126,8 @@ ComentarioServiceImpl ..|> ComentarioService
 
 ActividadServiceImpl ..|> ActividadService
 
+UsuarioSeguidoresServiceImpl ..|> UsuarioSeguidoresService
+
 ' -------------------------
 ' CONTROLLER -> SERVICE
 ' -------------------------
@@ -131,6 +143,8 @@ ListaController --> ListaService
 ListaController --> ValoracionListaService
 ComentarioController -> ComentarioService
 MovieComentarioController -> ComentarioService
+ActividadController -> ActividadService
+UsuarioSeguidoresController -> UsuarioSeguidoresService
 
 ' -------------------------
 ' SERVICE IMPL -> DAO
@@ -154,7 +168,7 @@ ValoracionListaServiceImpl --> UsuarioDAO
 ActividadServiceImpl --> ActividadDAO
 ComentarioServiceImpl --> ComentarioDAO
 ComentarioServiceImpl --> MovieDAO
-
+UsuarioSeguidoresServiceImpl --> UsuarioDAO
 
 ' -------------------------
 ' SERVICE IMPL -> DTO
@@ -182,6 +196,11 @@ ValoracionListaServiceImpl ..> ValoracionListaDTO: returns
 ComentarioServiceImpl ..> ComentarioReqDTO: handles
 ComentarioServiceImpl ..> ComentarioDTO: returns
 ComentarioServiceImpl ..> VotoComentarioDTO: handles
+
+ActividadServiceImpl ..> ActividadDTO: returns
+
+UsuarioSeguidoresServiceImpl ..> SeguidorReqDTO: handles
+UsuarioSeguidoresServiceImpl ..> SeguidorDTO: returns
 
 ' -------------------------
 ' ENTITY RELATIONSHIPS (ORM)
