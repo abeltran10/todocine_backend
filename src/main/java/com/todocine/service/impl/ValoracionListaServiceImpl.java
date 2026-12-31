@@ -35,12 +35,6 @@ public class ValoracionListaServiceImpl extends BaseServiceImpl implements Valor
     @Autowired
     private ListaDAO listaDAO;
 
-    @Autowired
-    private UsuarioDAO usuarioDAO;
-
-    @Autowired
-    private ActividadService actividadService;
-
     @Override
     @Transactional
     public ValoracionListaDTO guardarValoracionLista(Long listaId, ValoracionListaReqDTO valoracionListaReqDTO) {
@@ -69,9 +63,6 @@ public class ValoracionListaServiceImpl extends BaseServiceImpl implements Valor
         valoracionLista.setComentario(valoracionListaReqDTO.getComentario());
         valoracionLista.setPuntuacion(valoracionListaReqDTO.getPuntuacion());
 
-        actividadService.guardarActividad(usuario, TipoActividad.VALORACION_LISTA, lista.getId(), lista.getNombre(),
-                null, buildDetalleExtra(exist, valoracionLista));
-
         return ValoracionMapper.toDTO(valoracionListaDAO.save(valoracionLista));
 
 
@@ -88,15 +79,5 @@ public class ValoracionListaServiceImpl extends BaseServiceImpl implements Valor
 
         return valoracionListaList.stream().map(ValoracionMapper::toDTO).toList();
 
-    }
-
-    private String buildDetalleExtra(boolean exist, ValoracionLista valoracionLista) {
-        String detalleExtra = exist ?  "Ha editado la valoración de la lista." : "Ha añadido una valoración a la lista.";
-        String puntuacion = " Puntuación: " +  valoracionLista.getPuntuacion() + "/5";
-        String comentario = valoracionLista.getComentario() != null && !valoracionLista.getComentario().isBlank()
-                ? "; Comentario: " + valoracionLista.getComentario()
-                : "";
-
-        return detalleExtra + puntuacion + comentario;
     }
 }

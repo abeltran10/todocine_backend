@@ -39,9 +39,6 @@ public class ComentarioServiceImpl extends BaseServiceImpl implements Comentario
     @Autowired
     private MovieDAO movieDAO;
 
-    @Autowired
-    private ActividadService actividadService;
-
 
     @Override
     @Transactional(readOnly = true)
@@ -103,10 +100,6 @@ public class ComentarioServiceImpl extends BaseServiceImpl implements Comentario
 
         comentarioDAO.save(comentario);
 
-        actividadService.guardarActividad(new Usuario(getCurrentUsername()), TipoActividad.POST_COMENTARIO,
-                movie.getId(), movie.getTitle(),
-                movie.getPosterPath(), "Ha añadido un comentario: " + comentario.getContenido());
-
         return ComentarioMapper.toDTO(comentario);
 
     }
@@ -127,11 +120,6 @@ public class ComentarioServiceImpl extends BaseServiceImpl implements Comentario
             throw new BadRequestException(COMMENT_WRONG_MOVIE);
 
         comentario.setContenido(comentarioReqDTO.getContenido());
-
-        actividadService.guardarActividad(new Usuario(getCurrentUsername()), TipoActividad.UPDATE_COMENTARIO,
-                comentario.getMovie().getId(), comentario.getMovie().getTitle(),
-                comentario.getMovie().getPosterPath(),
-                "Ha editado el comentario: " + comentario.getContenido());
 
         return ComentarioMapper.toDTO(comentarioDAO.save(comentario));
 
@@ -167,10 +155,6 @@ public class ComentarioServiceImpl extends BaseServiceImpl implements Comentario
 
         comentarioDAO.save(comentario);
 
-        actividadService.guardarActividad(new Usuario(getCurrentUsername()), TipoActividad.VOTO_COMENTARIO,
-                comentario.getMovie().getId(), comentario.getMovie().getTitle(),
-                comentario.getMovie().getPosterPath(), "Ha votado " + nuevoTipo.getName() + " para el comentario: " + comentario.getContenido());
-
         return ComentarioMapper.toDTO(comentario);
     }
 
@@ -181,10 +165,6 @@ public class ComentarioServiceImpl extends BaseServiceImpl implements Comentario
 
         if (!getCurrentUsername().equals(comentario.getUsuario().getUsername()))
             throw new ForbiddenException(USER_FORBIDDEN);
-
-        actividadService.guardarActividad(comentario.getUsuario(), TipoActividad.BORRAR_COMENTARIO, comentario.getMovie().getId(),
-                comentario.getMovie().getTitle(), comentario.getMovie().getPosterPath(),
-                "Ha eliminado el comentario: " + comentario.getContenido());
 
         comentarioDAO.delete(comentario);
     }

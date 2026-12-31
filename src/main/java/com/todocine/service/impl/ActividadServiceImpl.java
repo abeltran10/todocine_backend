@@ -33,27 +33,6 @@ public class ActividadServiceImpl extends BaseServiceImpl implements ActividadSe
     private UsuarioDAO usuarioDAO;
 
     @Override
-    @Transactional
-    public void guardarActividad(Usuario usuario,
-                                 TipoActividad tipoActividad,
-                                 Long referenciaId,
-                                 String titulo,
-                                 String posterPath,
-                                 String detalleExtra) {
-
-        Actividad actividad = new Actividad();
-
-        actividad.setUsuario(usuario);
-        actividad.setTipo(tipoActividad);
-        actividad.setReferenciaId(referenciaId);
-        actividad.setTituloReferencia(titulo);
-        actividad.setPosterPath(posterPath);
-        actividad.setDetalleExtra(detalleExtra);
-
-        actividadDAO.save(actividad);
-    }
-
-    @Override
     @Transactional(readOnly = true)
     public Paginator<ActividadDTO> getActividadSeguidores(int page) {
         Paginator<ActividadDTO> paginator = new Paginator<>();
