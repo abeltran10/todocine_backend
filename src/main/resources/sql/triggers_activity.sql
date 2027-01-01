@@ -61,7 +61,7 @@ CREATE TRIGGER trg_actividad_usuariomovie
     EXECUTE FUNCTION fn_trg_actividad_usuariomovie();
 
 
--- COMENTARIO (post, respuesta, update, borrar)
+-- COMENTARIO (post, respuesta, update)
 CREATE OR REPLACE FUNCTION fn_trg_actividad_comentario()
 RETURNS TRIGGER
 LANGUAGE plpgsql
