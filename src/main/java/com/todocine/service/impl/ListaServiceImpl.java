@@ -158,9 +158,7 @@ public class ListaServiceImpl extends BaseServiceImpl implements ListaService {
                     throw new BadGatewayException(TMDB_ERROR);
                 }
             }
-            if (!lista.getMovies().contains(movie)) {
-                lista.getMovies().add(movie);
-            }
+            lista.getMovies().add(movie);
             listaDAO.save(lista);
             return MovieListaMapper.toDTO(movie);
         } else {

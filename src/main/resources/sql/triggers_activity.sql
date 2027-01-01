@@ -1,16 +1,20 @@
--- USUARIOMOVIE (favorito, puntuación, vista)
+-- USUARIOMOVIE (favorito, vista, puntuación con flags 'S' / 'N')
 CREATE OR REPLACE FUNCTION fn_trg_actividad_usuariomovie()
 RETURNS TRIGGER
 LANGUAGE plpgsql
 AS $$
 DECLARE
-    v_usuario VARCHAR(255);
+v_usuario  VARCHAR(255);
     v_movie_id BIGINT;
-    v_titulo VARCHAR(255);
-    v_poster VARCHAR(255);
+    v_titulo   VARCHAR(255);
+    v_poster   VARCHAR(255);
+    v_fav_new  TEXT;
+    v_fav_old  TEXT;
+    v_vis_new  TEXT;
+    v_vis_old  TEXT;
 BEGIN
-    v_usuario := COALESCE(NEW.usuario, OLD.usuario);
-    v_movie_id := COALESCE(NEW.movie_id, OLD.movie_id);
+    v_movie_id := COALESCE(NEW.movie, OLD.movie);
+    v_usuario  := COALESCE(NEW.usuario, OLD.usuario);
 
 SELECT m.title, m.poster_path
 INTO v_titulo, v_poster
@@ -18,35 +22,48 @@ FROM movie m
 WHERE m.id = v_movie_id;
 
 IF TG_OP = 'INSERT' THEN
-        IF COALESCE(NEW.favorito, false) THEN
+        v_fav_new := upper(btrim(COALESCE(NEW.favoritos::text, 'N')));
+        v_vis_new := upper(btrim(COALESCE(NEW.vista::text, 'N')));
+
+        IF v_fav_new = 'S' THEN
             INSERT INTO actividad (usuario, tipo, referencia_id, titulo_referencia, poster_path, detalle_extra)
             VALUES (v_usuario, 'FAVORITO_PELICULA', v_movie_id, v_titulo, v_poster, 'Marcada como favorita');
-        ELSIF COALESCE(NEW.vista, false) THEN
+        END IF;
+
+        IF v_vis_new = 'S' THEN
             INSERT INTO actividad (usuario, tipo, referencia_id, titulo_referencia, poster_path, detalle_extra)
             VALUES (v_usuario, 'VISTA_PELICULA', v_movie_id, v_titulo, v_poster, 'Marcada como vista');
-        ELSIF NEW.puntuacion IS NOT NULL THEN
-            INSERT INTO actividad (usuario, tipo, referencia_id, titulo_referencia, poster_path, detalle_extra)
-            VALUES (v_usuario, 'PUNTUACION_PELICULA', v_movie_id, v_titulo, v_poster, 'Puntuación: ' || NEW.puntuacion::text || '/5');
         END IF;
-        RETURN NEW;
+
+        IF NEW.voto IS NOT NULL THEN
+            INSERT INTO actividad (usuario, tipo, referencia_id, titulo_referencia, poster_path, detalle_extra)
+            VALUES (v_usuario, 'PUNTUACION_PELICULA', v_movie_id, v_titulo, v_poster, 'Puntuación: ' || NEW.voto::text || '/5');
+        END IF;
+
+    RETURN NEW;
 
 ELSIF TG_OP = 'UPDATE' THEN
-        IF NEW.favorito IS DISTINCT FROM OLD.favorito AND COALESCE(NEW.favorito, false) THEN
+        v_fav_new := upper(btrim(COALESCE(NEW.favoritos::text, 'N')));
+        v_fav_old := upper(btrim(COALESCE(OLD.favoritos::text, 'N')));
+        v_vis_new := upper(btrim(COALESCE(NEW.vista::text, 'N')));
+        v_vis_old := upper(btrim(COALESCE(OLD.vista::text, 'N')));
+
+        IF v_fav_new IS DISTINCT FROM v_fav_old AND v_fav_new = 'S' THEN
             INSERT INTO actividad (usuario, tipo, referencia_id, titulo_referencia, poster_path, detalle_extra)
             VALUES (v_usuario, 'FAVORITO_PELICULA', v_movie_id, v_titulo, v_poster, 'Marcada como favorita');
         END IF;
 
-        IF NEW.vista IS DISTINCT FROM OLD.vista AND COALESCE(NEW.vista, false) THEN
+        IF v_vis_new IS DISTINCT FROM v_vis_old AND v_vis_new = 'S' THEN
             INSERT INTO actividad (usuario, tipo, referencia_id, titulo_referencia, poster_path, detalle_extra)
             VALUES (v_usuario, 'VISTA_PELICULA', v_movie_id, v_titulo, v_poster, 'Marcada como vista');
         END IF;
 
-        IF NEW.puntuacion IS DISTINCT FROM OLD.puntuacion AND NEW.puntuacion IS NOT NULL THEN
+        IF NEW.voto IS DISTINCT FROM OLD.voto AND NEW.voto IS NOT NULL THEN
             INSERT INTO actividad (usuario, tipo, referencia_id, titulo_referencia, poster_path, detalle_extra)
-            VALUES (v_usuario, 'PUNTUACION_PELICULA', v_movie_id, v_titulo, v_poster, 'Puntuación: ' || NEW.puntuacion::text | '/5');
+            VALUES (v_usuario, 'PUNTUACION_PELICULA', v_movie_id, v_titulo, v_poster, 'Puntuación: ' || NEW.voto::text || '/5');
         END IF;
-        RETURN NEW;
 
+    RETURN NEW;
 END IF;
 
 RETURN NULL;
@@ -57,8 +74,8 @@ DROP TRIGGER IF EXISTS trg_actividad_usuariomovie ON usuariomovie;
 
 CREATE TRIGGER trg_actividad_usuariomovie
     AFTER INSERT OR UPDATE ON usuariomovie
-    FOR EACH ROW
-    EXECUTE FUNCTION fn_trg_actividad_usuariomovie();
+                        FOR EACH ROW
+                        EXECUTE FUNCTION fn_trg_actividad_usuariomovie();
 
 
 -- COMENTARIO (post, respuesta, update)
@@ -75,8 +92,8 @@ DECLARE
     v_contenido TEXT;
 BEGIN
     v_usuario := COALESCE(NEW.usuario, OLD.usuario);
-    v_movie_id := COALESCE(NEW.movie_id, OLD.movie_id);
-    v_parent_id := COALESCE(NEW.parent_id, OLD.parent_id);
+    v_movie_id := COALESCE(NEW.movie, OLD.movie);
+    v_parent_id := COALESCE(NEW.parent, OLD.parent);
     v_contenido := COALESCE(NEW.contenido, OLD.contenido);
 
 SELECT m.title, m.poster_path
@@ -124,6 +141,8 @@ DECLARE
     v_usuario VARCHAR(255) := COALESCE(NEW.usuario, OLD.usuario);
     v_nombre_cambio BOOLEAN;
     v_desc_cambio BOOLEAN;
+    v_publica_new VARCHAR(1);
+    v_publica_old VARCHAR(1);
 BEGIN
     IF TG_OP = 'INSERT' THEN
         INSERT INTO actividad (usuario, tipo, referencia_id, titulo_referencia, poster_path, detalle_extra)
@@ -131,10 +150,13 @@ BEGIN
 RETURN NEW;
 
 ELSIF TG_OP = 'UPDATE' THEN
-        IF NEW.publica IS DISTINCT FROM OLD.publica AND COALESCE(NEW.publica, false) THEN
+        v_publica_new := upper(btrim(COALESCE(NEW.publica::text, 'N')));
+        v_publica_old := upper(btrim(COALESCE(OLD.publica::text, 'N')));
+
+        IF v_publica_new IS DISTINCT FROM v_publica_old AND v_publica_new = 'S' THEN
             INSERT INTO actividad (usuario, tipo, referencia_id, titulo_referencia, poster_path, detalle_extra)
             VALUES (v_usuario, 'PUBLICAR_LISTA', NEW.id, NEW.nombre, NULL, 'Lista publicada: ' || COALESCE(NEW.nombre, ''));
-END IF;
+        END IF;
 
         v_nombre_cambio := NEW.nombre IS DISTINCT FROM OLD.nombre;
         v_desc_cambio := NEW.descripcion IS DISTINCT FROM OLD.descripcion;
@@ -191,7 +213,7 @@ INSERT INTO actividad (usuario, tipo, referencia_id, titulo_referencia, poster_p
 VALUES (
            v_usuario,
            'MOVIE_LISTA',
-           NEW.lista_id,
+           NEW.lista,
            v_lista_nombre,
            v_poster,
            v_detalle
@@ -214,7 +236,7 @@ RETURNS TRIGGER
 LANGUAGE plpgsql
 AS $$
 DECLARE
-    v_lista_id      BIGINT := COALESCE(NEW.lista_id, OLD.lista_id);
+    v_lista_id      BIGINT := COALESCE(NEW.lista, OLD.lista);
     v_usuario       VARCHAR(255) := COALESCE(
         NEW.usuario,
         OLD.usuario);
@@ -284,7 +306,7 @@ RETURNS TRIGGER
 LANGUAGE plpgsql
 AS $$
 DECLARE
-v_comentario_id BIGINT := COALESCE(NEW.comentario_id, OLD.comentario_id);
+v_comentario_id BIGINT := COALESCE(NEW.comentario, OLD.comentario);
     v_usuario       VARCHAR(255);
     v_movie_id      BIGINT;
     v_titulo        VARCHAR(255);

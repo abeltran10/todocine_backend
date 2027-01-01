@@ -3,9 +3,7 @@ package com.todocine.entities;
 import com.abeltran.utils.BooleanToSiNoConverter;
 import jakarta.persistence.*;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Objects;
+import java.util.*;
 
 @Entity
 @Table(name = "LISTA")
@@ -19,13 +17,13 @@ public class Lista {
 
     private String descripcion;
 
-    @ManyToMany(fetch = FetchType.LAZY, cascade = {CascadeType.PERSIST, CascadeType.MERGE})
+    @ManyToMany(fetch = FetchType.LAZY)
     @JoinTable(
             name = "LISTAMOVIES",
             joinColumns = @JoinColumn(name = "lista", referencedColumnName = "ID"),
             inverseJoinColumns = @JoinColumn(name = "movie", referencedColumnName = "ID")
     )
-    private List<Movie> movies = new ArrayList<>();
+    private Set<Movie> movies = new HashSet<>();
 
     @ManyToOne
     @JoinColumn(name = "usuario", referencedColumnName = "USERNAME")
@@ -68,11 +66,11 @@ public class Lista {
         this.descripcion = descripcion;
     }
 
-    public List<Movie> getMovies() {
+    public Set<Movie> getMovies() {
         return movies;
     }
 
-    public void setMovies(List<Movie> movies) {
+    public void setMovies(Set<Movie> movies) {
         this.movies = movies;
     }
 

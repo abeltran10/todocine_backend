@@ -19,6 +19,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
+import java.util.Set;
 
 import static com.todocine.utils.Constants.TIMELINE_PAGE_SIZE;
 import static com.todocine.utils.Constants.USER_FORBIDDEN;
@@ -39,7 +40,7 @@ public class ActividadServiceImpl extends BaseServiceImpl implements ActividadSe
         Pageable pageable = PageRequest.of(page - 1, TIMELINE_PAGE_SIZE);
 
         Usuario usuario = usuarioDAO.findById(getCurrentUsername()).get();
-        List<Usuario> siguiendo = usuario.getSiguiendo();
+        Set<Usuario> siguiendo = usuario.getSiguiendo();
 
         Page<Actividad> timeline = actividadDAO.findByUsuarioInOrderByFechaCreacionDesc(siguiendo, pageable);
         List<ActividadDTO> actividadDTOS = timeline.getContent().stream().map(ActividadMapper::toDTO).toList();

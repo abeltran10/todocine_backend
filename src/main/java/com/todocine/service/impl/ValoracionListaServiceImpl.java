@@ -39,7 +39,6 @@ public class ValoracionListaServiceImpl extends BaseServiceImpl implements Valor
     @Transactional
     public ValoracionListaDTO guardarValoracionLista(Long listaId, ValoracionListaReqDTO valoracionListaReqDTO) {
         ValoracionLista valoracionLista = null;
-        boolean exist = true;
         Usuario usuario = null;
 
         if (!listaId.equals(valoracionListaReqDTO.getListaId())) {
@@ -56,8 +55,6 @@ public class ValoracionListaServiceImpl extends BaseServiceImpl implements Valor
         if (valoracionLista == null) {
             valoracionLista = new ValoracionLista(id);
             valoracionLista.setFecha(LocalDateTime.now());
-
-            exist = false;
         }
 
         valoracionLista.setComentario(valoracionListaReqDTO.getComentario());

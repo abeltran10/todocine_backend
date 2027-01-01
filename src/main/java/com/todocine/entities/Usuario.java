@@ -37,10 +37,10 @@ public class Usuario implements UserDetails {
             joinColumns = @JoinColumn(name = "usuario", referencedColumnName = "USERNAME"),
             inverseJoinColumns = @JoinColumn(name = "seguidor", referencedColumnName = "USERNAME")
     )
-    private List<Usuario> seguidores = new ArrayList<>();
+    private Set<Usuario> seguidores = new HashSet<>();
 
     @ManyToMany(fetch = FetchType.LAZY, mappedBy = "seguidores")
-    private List<Usuario> siguiendo = new ArrayList<>();
+    private Set<Usuario> siguiendo = new HashSet<>();
 
     public Usuario() {
     }
@@ -152,19 +152,19 @@ public class Usuario implements UserDetails {
         this.rol = rol;
     }
 
-    public List<Usuario> getSeguidores() {
+    public Set<Usuario> getSeguidores() {
         return seguidores;
     }
 
-    public void setSeguidores(List<Usuario> seguidores) {
+    public void setSeguidores(Set<Usuario> seguidores) {
         this.seguidores = seguidores;
     }
 
-    public List<Usuario> getSiguiendo() {
+    public Set<Usuario> getSiguiendo() {
         return siguiendo;
     }
 
-    public void setSiguiendo(List<Usuario> siguiendo) {
+    public void setSiguiendo(Set<Usuario> siguiendo) {
         this.siguiendo = siguiendo;
     }
 
