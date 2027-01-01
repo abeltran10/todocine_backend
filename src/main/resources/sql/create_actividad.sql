@@ -19,7 +19,6 @@ CREATE TABLE actividad (
                                                       'VISTA_PELICULA',
                                                       'RESPUESTA_COMENTARIO',
                                                       'VOTO_COMENTARIO',
-                                                      'CREACION_LISTA',
                                                       'PUBLICAR_LISTA',
                                                       'NOMBRE_DESC_LISTA',
                                                       'NOMBRE_LISTA',
