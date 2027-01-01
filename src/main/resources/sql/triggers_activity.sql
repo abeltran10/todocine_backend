@@ -144,12 +144,8 @@ DECLARE
     v_publica_new VARCHAR(1);
     v_publica_old VARCHAR(1);
 BEGIN
-    IF TG_OP = 'INSERT' THEN
-        INSERT INTO actividad (usuario, tipo, referencia_id, titulo_referencia, poster_path, detalle_extra)
-        VALUES (v_usuario, 'CREACION_LISTA', NEW.id, NEW.nombre, NULL, left(COALESCE(NEW.descripcion, ''), 500));
-RETURN NEW;
 
-ELSIF TG_OP = 'UPDATE' THEN
+    IF TG_OP = 'UPDATE' THEN
         v_publica_new := upper(btrim(COALESCE(NEW.publica::text, 'N')));
         v_publica_old := upper(btrim(COALESCE(OLD.publica::text, 'N')));
 
@@ -180,7 +176,7 @@ $$;
 DROP TRIGGER IF EXISTS trg_actividad_lista ON lista;
 
 CREATE TRIGGER trg_actividad_lista
-    AFTER INSERT OR UPDATE ON lista
+    AFTER UPDATE ON lista
     FOR EACH ROW
     EXECUTE FUNCTION fn_trg_actividad_lista();
 
