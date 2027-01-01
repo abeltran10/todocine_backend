@@ -9,9 +9,7 @@ import com.todocine.dto.request.VotoComentarioReqDTO;
 import com.todocine.dto.response.ComentarioDTO;
 import com.todocine.dto.response.MovieDTO;
 import com.todocine.entities.*;
-import com.todocine.enums.TipoActividad;
 import com.todocine.enums.TipoVoto;
-import com.todocine.service.ActividadService;
 import com.todocine.service.ComentarioService;
 import com.todocine.service.TMDBService;
 import com.todocine.utils.Constants;
@@ -86,7 +84,7 @@ public class ComentarioServiceImpl extends BaseServiceImpl implements Comentario
             throw new ConflictException(ALREADY_ADDED_COMMENT);
         }
 
-        movie = this.insertIfAbsent(movie);
+        movie = createMovie(movie);
 
         Comentario comentario = new Comentario();
         comentario.setMovie(movie);
@@ -179,7 +177,7 @@ public class ComentarioServiceImpl extends BaseServiceImpl implements Comentario
                 });
     }
 
-    private Movie insertIfAbsent(Movie movie) {
+    private Movie createMovie(Movie movie) {
         movieDAO.insertIfAbsent(movie);
         return movieDAO.findById(movie.getId()).get();
 
