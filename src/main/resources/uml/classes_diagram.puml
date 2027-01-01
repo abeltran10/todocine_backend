@@ -229,12 +229,7 @@ Usuario "1" *-- "many" Actividad
 MovieServiceImpl --> TMDBService : uses
 UsuarioMovieServiceImpl --> TMDBService : uses
 ListaServiceImpl --> TMDBService: uses
-ListaServiceImpl --> ActividadService: uses
 ComentarioServiceImpl --> TMDBService: uses
-ComentarioServiceImpl --> ActividadService: uses
-UsuarioMovieServiceImpl --> ActividadService: uses
-ValoracionListaServiceImpl --> ActividadService: uses
-
 
 
 @enduml
