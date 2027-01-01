@@ -293,7 +293,7 @@ v_comentario_id BIGINT := COALESCE(NEW.comentario_id, OLD.comentario_id);
     v_tipo_voto     TEXT;
     v_detalle       TEXT;
 BEGIN
-    SELECT c.movie_id, c.contenido, m.title, m.poster_path
+    SELECT c.movie, c.contenido, m.title, m.poster_path
     INTO v_movie_id, v_contenido, v_titulo, v_poster
     FROM comentario c
              JOIN movie m ON m.id = c.movie
