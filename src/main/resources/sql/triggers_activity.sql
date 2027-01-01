@@ -178,12 +178,12 @@ BEGIN
 SELECT l.usuario, l.nombre
 INTO v_usuario, v_lista_nombre
 FROM lista l
-WHERE l.id = NEW.lista_id;
+WHERE l.id = NEW.lista;
 
 SELECT m.title, m.poster_path
 INTO v_titulo, v_poster
 FROM movie m
-WHERE m.id = NEW.movie_id;
+WHERE m.id = NEW.movie;
 
 v_detalle := left('Añadida a lista: ' || COALESCE(v_titulo, ''), 500);
 
@@ -296,7 +296,7 @@ BEGIN
     SELECT c.movie_id, c.contenido, m.title, m.poster_path
     INTO v_movie_id, v_contenido, v_titulo, v_poster
     FROM comentario c
-             JOIN movie m ON m.id = c.movie_id
+             JOIN movie m ON m.id = c.movie
     WHERE c.id = v_comentario_id;
 
     v_usuario := COALESCE(NEW.usuario, OLD.usuario);
