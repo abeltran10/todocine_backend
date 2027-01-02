@@ -19,6 +19,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
+import java.util.Set;
 
 import static com.todocine.utils.Constants.TIMELINE_PAGE_SIZE;
 import static com.todocine.utils.Constants.USER_FORBIDDEN;
@@ -33,35 +34,13 @@ public class ActividadServiceImpl extends BaseServiceImpl implements ActividadSe
     private UsuarioDAO usuarioDAO;
 
     @Override
-    @Transactional
-    public void guardarActividad(Usuario usuario,
-                                 TipoActividad tipoActividad,
-                                 Long referenciaId,
-                                 String titulo,
-                                 String posterPath,
-                                 String detalleExtra) {
-
-        Actividad actividad = new Actividad();
-
-        actividad.setUsuario(usuario);
-        actividad.setTipo(tipoActividad);
-        actividad.setReferenciaId(referenciaId);
-        actividad.setTituloReferencia(titulo);
-        actividad.setPosterPath(posterPath);
-        actividad.setDetalleExtra(detalleExtra);
-
-        actividadDAO.save(actividad);
-    }
-
-    @Override
     @Transactional(readOnly = true)
     public Paginator<ActividadDTO> getActividadSeguidores(int page) {
         Paginator<ActividadDTO> paginator = new Paginator<>();
         Pageable pageable = PageRequest.of(page - 1, TIMELINE_PAGE_SIZE);
 
-        Usuario usuario = usuarioDAO.findById(getCurrentUsername())
-                .orElseThrow(() -> new ForbiddenException(USER_FORBIDDEN));
-        List<Usuario> siguiendo = usuario.getSiguiendo();
+        Usuario usuario = usuarioDAO.findById(getCurrentUsername()).get();
+        Set<Usuario> siguiendo = usuario.getSiguiendo();
 
         Page<Actividad> timeline = actividadDAO.findByUsuarioInOrderByFechaCreacionDesc(siguiendo, pageable);
         List<ActividadDTO> actividadDTOS = timeline.getContent().stream().map(ActividadMapper::toDTO).toList();

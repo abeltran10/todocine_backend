@@ -47,9 +47,6 @@ public class ListaServiceImpl extends BaseServiceImpl implements ListaService {
     @Autowired
     private TMDBService tmdbService;
 
-    @Autowired
-    private ActividadService actividadService;
-
     @Override
     public Paginator<ListaDTO> getListasUser(String username, Integer page) {
         Paginator<ListaDTO> paginator = new Paginator<>();
@@ -105,9 +102,6 @@ public class ListaServiceImpl extends BaseServiceImpl implements ListaService {
 
         listaDAO.save(lista);
 
-        actividadService.guardarActividad(usuario, TipoActividad.CREACION_LISTA, lista.getId(), lista.getNombre(),
-                null, "Ha creado la lista: " + lista.getDescripcion());
-
         return ListaMapper.toDTO(lista);
     }
 
@@ -124,41 +118,13 @@ public class ListaServiceImpl extends BaseServiceImpl implements ListaService {
         if (!getCurrentUsername().equals(listaExistente.getUsuario().getUsername()))
             throw new ForbiddenException(USER_FORBIDDEN);
 
-        TipoActividad tipoActividad = getTipoActividad(listaExistente, listaDTO);
-        String detalleExtra = buildDetalleExtra(listaExistente, listaDTO, tipoActividad);
-
         listaExistente.setNombre(listaDTO.getNombre());
         listaExistente.setDescripcion(listaDTO.getDescripcion());
         listaExistente.setPublica(listaDTO.getPublica() != null && listaDTO.getPublica());
 
         listaDAO.save(listaExistente);
 
-        actividadService.guardarActividad(listaExistente.getUsuario(), tipoActividad, listaExistente.getId(), listaDTO.getNombre(),
-                null, detalleExtra);
-
         return ListaMapper.toDTO(listaExistente);
-    }
-
-    private TipoActividad getTipoActividad(Lista existing, ListaReqDTO dto) {
-        boolean changedNombre = !existing.getNombre().equals(dto.getNombre());
-        boolean changedDesc = !existing.getDescripcion().equals(dto.getDescripcion());
-
-        if (changedNombre && changedDesc) return TipoActividad.NOMBRE_DESC_LISTA;
-        else if (changedNombre) return TipoActividad.NOMBRE_LISTA;
-        else if (changedDesc) return TipoActividad.DESCRIPCION_LISTA;
-
-        return TipoActividad.PUBLICAR_LISTA;
-
-    }
-
-    private String buildDetalleExtra(Lista existing, ListaReqDTO dto, TipoActividad tipoActividad) {
-        return switch (tipoActividad) {
-            case PUBLICAR_LISTA -> dto.getPublica() ? "Ha publicado la lista" : "Ha ocultado la lista";
-            case NOMBRE_DESC_LISTA -> "Ha editado el nombre y la descripción de la lista";
-            case NOMBRE_LISTA -> "Ha editado el nombre de la lista: " + existing.getNombre() + " a " + dto.getNombre();
-            case DESCRIPCION_LISTA -> "Ha editada la descripción de la lista: " + existing.getNombre() + ": " + dto.getDescripcion();
-            default -> "";
-        };
     }
 
     @Override
@@ -170,48 +136,31 @@ public class ListaServiceImpl extends BaseServiceImpl implements ListaService {
         if (!lista.getUsuario().getUsername().equals(getCurrentUsername()))
             throw new ForbiddenException(USER_FORBIDDEN);
 
-        actividadService.guardarActividad(lista.getUsuario(), TipoActividad.BORRADA_LISTA, lista.getId(), lista.getNombre(),
-                null, "Ha eliminado la lista: " + lista.getDescripcion());
-
         listaDAO.delete(lista);
     }
 
     @Override
     @Transactional
     public MovieListaDTO addMovieToList(Long listaId, Long movieId) {
-
         Lista lista = listaDAO.findById(listaId)
                 .orElseThrow(() -> new NotFoundException(LISTA_NOT_FOUND));
 
         if (getCurrentUsername().equals(lista.getUsuario().getUsername())) {
             Movie movie = movieDAO.findById(movieId).orElse(null);
-
             if (movie == null) {
                 try {
                     MovieDTO movieDTO = tmdbService.getMovieById(movieId);
-
                     if (movieDTO.getId() == null) {
                         throw new NotFoundException(MOVIE_NOTFOUND);
                     }
-
                     movie = createMovie(movieDTO);
-
                 } catch (IOException e) {
                     throw new BadGatewayException(TMDB_ERROR);
                 }
             }
-
-            if (!lista.getMovies().contains(movie)) {
-                lista.getMovies().add(movie);
-            }
-
+            lista.getMovies().add(movie);
             listaDAO.save(lista);
-
-            actividadService.guardarActividad(lista.getUsuario(), TipoActividad.MOVIE_LISTA, lista.getId(), lista.getNombre(),
-                    movie.getPosterPath(), "Ha añadido la película " + movie.getTitle() + " a la lista");
-
             return MovieListaMapper.toDTO(movie);
-
         } else {
             throw new ForbiddenException(USER_FORBIDDEN);
         }
@@ -229,9 +178,6 @@ public class ListaServiceImpl extends BaseServiceImpl implements ListaService {
 
             if (movie != null) lista.getMovies().remove(movie);
             else throw new NotFoundException(MOVIE_NOTFOUND);
-
-            actividadService.guardarActividad(lista.getUsuario(), TipoActividad.MOVIE_LISTA, lista.getId(), lista.getNombre(),
-                    movie.getPosterPath(), "Ha eliminado la película " + movie.getTitle() + " de la lista");
 
             listaDAO.save(lista);
         } else {
@@ -270,9 +216,7 @@ public class ListaServiceImpl extends BaseServiceImpl implements ListaService {
                 .orElseThrow(() -> new NotFoundException(LISTA_NOT_FOUND));
 
         if (getCurrentUsername().equals(lista.getUsuario().getUsername()) || lista.getPublica()) {
-
             Paginator<Movie> moviePage = listaDAO.getMoviesByListaId(listaId, orderBy, direction, MOVIELIST_PAGE_SIZE, pagina);
-
             if (!moviePage.getResults().isEmpty()) {
                 movieListaDTOS = moviePage.getResults().stream()
                         .map(MovieListaMapper::toDTO)

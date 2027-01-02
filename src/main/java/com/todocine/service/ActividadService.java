@@ -7,8 +7,5 @@ import com.todocine.enums.TipoActividad;
 
 public interface ActividadService {
 
-    void guardarActividad(Usuario usuario, TipoActividad tipoActividad, Long referenciaId, String titulo,
-                          String posterPath, String detalleExtra);
-
     Paginator<ActividadDTO> getActividadSeguidores(int page);
 }

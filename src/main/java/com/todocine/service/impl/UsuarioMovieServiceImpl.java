@@ -47,8 +47,6 @@ public class UsuarioMovieServiceImpl extends BaseServiceImpl implements UsuarioM
     @Autowired
     private MovieDAO movieDAO;
 
-    @Autowired
-    ActividadService actividadService;
 
     @Override
     @Transactional(readOnly = true)
@@ -106,7 +104,6 @@ public class UsuarioMovieServiceImpl extends BaseServiceImpl implements UsuarioM
             UserMovieId userMovieId = new UserMovieId(usuario, movie);
             UsuarioMovie existingUsuarioMovie = usuarioMovieDAO.findById(userMovieId).orElse(null);
 
-            TipoActividad tipoActividad = resolveTipoActividad(existingUsuarioMovie, usuarioMovieDTO);
             UsuarioMovie usuarioMovie = upsertUsuarioMovie(existingUsuarioMovie, usuarioMovieDTO);
 
             // Dispara el trigger AFTER INSERT OR UPDATE en la misma transacción
@@ -117,17 +114,6 @@ public class UsuarioMovieServiceImpl extends BaseServiceImpl implements UsuarioM
 
             movieDTO.setVotosMediaTC(movie.getVotosMediaTC());
             movieDTO.setTotalVotosTC(movie.getTotalVotosTC());
-
-            String detalleExtra = buildDetalleExtra(tipoActividad, usuarioMovieDTO);
-
-            actividadService.guardarActividad(
-                    usuario,
-                    tipoActividad,
-                    movie.getId(),
-                    movie.getTitle(),
-                    movie.getPosterPath(),
-                    detalleExtra
-            );
 
             return new MovieDetailDTO(
                     movieDTO,
@@ -157,24 +143,6 @@ public class UsuarioMovieServiceImpl extends BaseServiceImpl implements UsuarioM
                 });
     }
 
-    private TipoActividad resolveTipoActividad(UsuarioMovie existing, UsuarioMovieDTO dto) {
-        boolean favDto = dto.getFavoritos();
-        boolean vistaDto = dto.getVista();
-
-        if (existing == null) {
-            if (favDto) return TipoActividad.FAVORITO_PELICULA;
-            if (vistaDto) return TipoActividad.VISTA_PELICULA;
-            return TipoActividad.PUNTUACION_PELICULA;
-        }
-
-        boolean prevFav = existing.getFavoritos();
-        boolean prevVista = existing.getVista();
-
-        if (favDto != prevFav) return TipoActividad.FAVORITO_PELICULA;
-        if (vistaDto != prevVista) return TipoActividad.VISTA_PELICULA;
-        return TipoActividad.PUNTUACION_PELICULA;
-    }
-
     private UsuarioMovie upsertUsuarioMovie(UsuarioMovie existing, UsuarioMovieDTO dto) {
         if (existing == null) {
             return UsuarioMovieMapper.toEntity(dto, getCurrentUsername());
@@ -185,19 +153,6 @@ public class UsuarioMovieServiceImpl extends BaseServiceImpl implements UsuarioM
             existing.setVoto(dto.getVoto());
         }
         return existing;
-    }
-
-    private String buildDetalleExtra(TipoActividad tipoActividad, UsuarioMovieDTO dto) {
-        return switch (tipoActividad) {
-            case FAVORITO_PELICULA -> dto.getFavoritos()
-                    ? "Ha añadido la película a favoritos"
-                    : "Ha eliminado la película de favoritos";
-            case VISTA_PELICULA -> dto.getVista()
-                    ? "Ha visto la película"
-                    : "No ha visto la película";
-            case PUNTUACION_PELICULA -> "Ha puntuado la película: " + dto.getVoto() + "/5";
-            default -> "";
-        };
     }
 
 }

@@ -23,7 +23,7 @@ public class UsuarioSeguidoresServiceImpl extends BaseServiceImpl implements Usu
     @Override
     @Transactional(readOnly = true)
     public SeguidorDTO getSiguiendo(String username) {
-        Usuario usuario = usuarioDAO.findById(getCurrentUsername()).orElseThrow(RuntimeException::new);
+        Usuario usuario = usuarioDAO.findById(getCurrentUsername()).get();
         Usuario siguiendo = usuarioDAO.findById(username).orElseThrow(() -> new NotFoundException(USER_NOTFOUND));
 
         boolean follow = usuario.getSiguiendo().contains(siguiendo);
@@ -39,7 +39,7 @@ public class UsuarioSeguidoresServiceImpl extends BaseServiceImpl implements Usu
     @Transactional
     public SeguidorDTO updateSiguiendo(String username, SeguidorReqDTO seguidorReqDTO) {
         Usuario siguiendo = usuarioDAO.findById(username).orElseThrow(() -> new NotFoundException(USER_NOTFOUND));
-        Usuario usuario = usuarioDAO.findById(getCurrentUsername()).orElseThrow(RuntimeException::new);
+        Usuario usuario = usuarioDAO.findById(getCurrentUsername()).get();
 
         if (seguidorReqDTO.getSiguiendo() != null && seguidorReqDTO.getSiguiendo()) {
             if (!usuario.getSiguiendo().contains(siguiendo)) {

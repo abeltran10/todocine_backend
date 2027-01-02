@@ -23,6 +23,7 @@ import org.springframework.test.web.servlet.MockMvc;
 import java.io.IOException;
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Set;
 
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.authentication;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
@@ -169,7 +170,7 @@ public class CheckListaTest {
 
         movieDAO.save(movie);
 
-        lista.setMovies(List.of(movie));
+        lista.setMovies(Set.of(movie));
 
         listaDAO.save(lista);
 
@@ -191,7 +192,7 @@ public class CheckListaTest {
         movie.setReleaseDate(LocalDate.now());
         movieDAO.save(movie);
 
-        lista.setMovies(List.of(movie));
+        lista.setMovies(Set.of(movie));
         lista.setPublica(false);
         listaDAO.save(lista);
 

@@ -9,9 +9,7 @@ import com.todocine.dto.request.VotoComentarioReqDTO;
 import com.todocine.dto.response.ComentarioDTO;
 import com.todocine.dto.response.MovieDTO;
 import com.todocine.entities.*;
-import com.todocine.enums.TipoActividad;
 import com.todocine.enums.TipoVoto;
-import com.todocine.service.ActividadService;
 import com.todocine.service.ComentarioService;
 import com.todocine.service.TMDBService;
 import com.todocine.utils.Constants;
@@ -39,15 +37,11 @@ public class ComentarioServiceImpl extends BaseServiceImpl implements Comentario
     @Autowired
     private MovieDAO movieDAO;
 
-    @Autowired
-    private ActividadService actividadService;
-
 
     @Override
     @Transactional(readOnly = true)
     public List<ComentarioDTO> getComentariosByMovie(Long id) {
         Movie movie = getMovie(id);
-
         if (movie == null) {
             throw new NotFoundException(MOVIE_NOTFOUND);
         }
@@ -69,9 +63,7 @@ public class ComentarioServiceImpl extends BaseServiceImpl implements Comentario
     @Transactional
     public ComentarioDTO insertarComentario(ComentarioReqDTO comentarioReqDTO) {
         Comentario parent = null;
-
         Movie movie = getMovie(comentarioReqDTO.getMovieId());
-
         if (movie == null)
                 throw new NotFoundException(MOVIE_NOTFOUND);
 
@@ -92,7 +84,7 @@ public class ComentarioServiceImpl extends BaseServiceImpl implements Comentario
             throw new ConflictException(ALREADY_ADDED_COMMENT);
         }
 
-        movie = this.insertIfAbsent(movie);
+        movie = createMovie(movie);
 
         Comentario comentario = new Comentario();
         comentario.setMovie(movie);
@@ -102,10 +94,6 @@ public class ComentarioServiceImpl extends BaseServiceImpl implements Comentario
         comentario.setFechaCreacion(LocalDateTime.now());
 
         comentarioDAO.save(comentario);
-
-        actividadService.guardarActividad(new Usuario(getCurrentUsername()), TipoActividad.POST_COMENTARIO,
-                movie.getId(), movie.getTitle(),
-                movie.getPosterPath(), "Ha añadido un comentario: " + comentario.getContenido());
 
         return ComentarioMapper.toDTO(comentario);
 
@@ -127,11 +115,6 @@ public class ComentarioServiceImpl extends BaseServiceImpl implements Comentario
             throw new BadRequestException(COMMENT_WRONG_MOVIE);
 
         comentario.setContenido(comentarioReqDTO.getContenido());
-
-        actividadService.guardarActividad(new Usuario(getCurrentUsername()), TipoActividad.UPDATE_COMENTARIO,
-                comentario.getMovie().getId(), comentario.getMovie().getTitle(),
-                comentario.getMovie().getPosterPath(),
-                "Ha editado el comentario: " + comentario.getContenido());
 
         return ComentarioMapper.toDTO(comentarioDAO.save(comentario));
 
@@ -167,10 +150,6 @@ public class ComentarioServiceImpl extends BaseServiceImpl implements Comentario
 
         comentarioDAO.save(comentario);
 
-        actividadService.guardarActividad(new Usuario(getCurrentUsername()), TipoActividad.VOTO_COMENTARIO,
-                comentario.getMovie().getId(), comentario.getMovie().getTitle(),
-                comentario.getMovie().getPosterPath(), "Ha votado " + nuevoTipo.getName() + " para el comentario: " + comentario.getContenido());
-
         return ComentarioMapper.toDTO(comentario);
     }
 
@@ -181,10 +160,6 @@ public class ComentarioServiceImpl extends BaseServiceImpl implements Comentario
 
         if (!getCurrentUsername().equals(comentario.getUsuario().getUsername()))
             throw new ForbiddenException(USER_FORBIDDEN);
-
-        actividadService.guardarActividad(comentario.getUsuario(), TipoActividad.BORRAR_COMENTARIO, comentario.getMovie().getId(),
-                comentario.getMovie().getTitle(), comentario.getMovie().getPosterPath(),
-                "Ha eliminado el comentario: " + comentario.getContenido());
 
         comentarioDAO.delete(comentario);
     }
@@ -202,7 +177,7 @@ public class ComentarioServiceImpl extends BaseServiceImpl implements Comentario
                 });
     }
 
-    private Movie insertIfAbsent(Movie movie) {
+    private Movie createMovie(Movie movie) {
         movieDAO.insertIfAbsent(movie);
         return movieDAO.findById(movie.getId()).get();
 
