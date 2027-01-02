@@ -18,7 +18,7 @@ public class ActividadMapper {
         actividadDTO.setUsername(actividad.getUsuario().getUsername());
         actividadDTO.setDetalleExtra(actividad.getDetalleExtra());
 
-        DateTimeFormatter formato = DateTimeFormatter.ofPattern("yyyy-MM-dd");
+        DateTimeFormatter formato = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
         String fecha = actividad.getFechaCreacion().format(formato);
         actividadDTO.setFechaCreacion(fecha);
 

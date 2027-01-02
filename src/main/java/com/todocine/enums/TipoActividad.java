@@ -13,7 +13,8 @@ public enum TipoActividad {
     MOVIE_LISTA(9, "MOVIE_LISTA"),
     VALORACION_LISTA(10, "VALORACION_LISTA"),
     POST_COMENTARIO(11, "POST_COMENTARIO"),
-    UPDATE_COMENTARIO(12, "UPDATE_COMENTARIO");
+    UPDATE_COMENTARIO(12, "UPDATE_COMENTARIO"),
+    PUBLICAR_LISTA(13, "PUBLICAR_LISTA");
 
     private final int value;
     private final String name;
